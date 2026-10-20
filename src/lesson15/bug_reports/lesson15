@@ -1,0 +1,27 @@
+(Все баги выдуманы)
+ID: 1
+Summary: Некорректный тип клавиатуры для Email поля
+Description:
+STR:
+Открой сайт <sitename.com>
+Нажми [Sign In]
+Нажми на поле Email
+Actual result: Показывается клавиатура с типом ABC
+Expected result: Показывается клавиатура с типом Email
+Severity: Minor
+Priority: Low
+
+ID: 2
+Summary: Ссылка для сброса пароля не экспайрится после сброса
+Description:
+Preconditions:
+Пользователь запросил сброс пароля через настройки
+Ссылка для сброса пароля пришла на почту
+STR:
+Нажми на ссылку в письме
+Поменяй пароль
+Нажми на ссылку еще раз
+Actual result: Ссылка позволяет сбрасывать пароль несколько раз
+Expected result: Ссылка экспайрится после первого сброса
+Severity: High
+Priority: High
