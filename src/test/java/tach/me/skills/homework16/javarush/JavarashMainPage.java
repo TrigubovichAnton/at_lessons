@@ -1,4 +1,4 @@
-package tach.me.skills.homework16.horisont;
+package tach.me.skills.homework16.javarush;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.chrome.ChromeDriver;
