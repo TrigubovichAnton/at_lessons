@@ -15,15 +15,16 @@ public class Test_homework_16 {
         driver.get("https://yandex.by");
     }
 
-
+    @AfterMethod
+    public void closeBrowser() {
+        driver.quit();
+    }
 
     @Test(testName = "Поиск на русском языке")
     public void russianSearchTest() {
-        String expectedText = "/search?";
         driver.findElement(By.xpath("//*[@id=\"text\"]")).sendKeys("погода в Минске", Keys.ENTER);
         String result = driver.getCurrentUrl();
-        Assert.assertEquals(result.contains("/search/"), true, "После отправки запроса должна открыться страница поиска"
-        );
+        Assert.assertTrue(result.contains("/search/"), "После отправки запроса должна открыться страница поиска");
 
     }
 }
