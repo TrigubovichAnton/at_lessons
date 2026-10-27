@@ -25,6 +25,7 @@ public class Lesson17Test {
 
     ChromeDriver driver = new ChromeDriver();
 
+    @Test
     public void browsersTest() throws MalformedURLException {
         // 1. Chrome
         ChromeOptions chromeOptions = new ChromeOptions();
@@ -96,6 +97,7 @@ public class Lesson17Test {
         driver.quit(); // Closes all browser windows opened by the WebDriver session and ends the session
     }
 
+    @Test
     public void findByTest() {
         WebElement elementById = driver.findElement(By.id("elementId"));
         WebElement elementByName = driver.findElement(By.name("elementName"));
@@ -114,6 +116,7 @@ public class Lesson17Test {
         WebElement childElement = parentElement.findElement(By.className("childElementClass"));
     }
 
+    @Test
     public void webElementTest() {
         WebElement element = driver.findElement(By.id("someId"));
         WebElement inputField = driver.findElement(By.name("username"));
@@ -166,6 +169,7 @@ public class Lesson17Test {
         List<WebElement> allSelectedOptions = select.getAllSelectedOptions();
     }
 
+    @Test
     public void actionTest() {
         Actions actions = new Actions(driver);
 
