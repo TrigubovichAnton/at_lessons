@@ -2,6 +2,7 @@ package tach.me.skills.homework16.javarush;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -15,6 +16,8 @@ public class JavarashMainPage {
 
     @BeforeMethod
     public void openBrowser() {
+//        ChromeOptions chromeOptions = new ChromeOptions();
+//        chromeOptions.addArguments("--headless=new");
         driver = new ChromeDriver();
         driver.manage().window().maximize(); //открыть окно на весь экран
         driver.get("https://javarush.com/");
