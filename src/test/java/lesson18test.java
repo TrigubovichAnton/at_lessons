@@ -20,7 +20,7 @@ public class lesson18test {
     public void test(){
 driver.get("https://www.saucedemo.com/");
 WebElement Byid = driver.findElement(By.id("login_credentials"));
-WebElement ByclassName =  driver.findElement(By.className("login_credentials"));
+WebElement ByclassName =   driver.findElement(By.className("login_credentials"));
 WebElement Byname =  driver.findElement(By.name("login-button"));
     }
 
