@@ -36,5 +36,24 @@ WebElement CssByname =  driver.findElement(By.cssSelector("#login_button_contain
         WebElement CssBytagname =  driver.findElement(By.cssSelector("div"));
         WebElement CssBytatribyte =  driver.findElement(By.cssSelector("[rel='manifest']"));
     }
+    @Test(testName = "CssSelector2")
+    public void test2(){
+        driver.get("https://www.saucedemo.com/");
+        WebElement  tilda=  driver.findElement(By.cssSelector("[content~='Sauce']"));
+        WebElement I =  driver.findElement(By.cssSelector("[data-test|='login']"));
+        WebElement start =  driver.findElement(By.cssSelector("[id^='login']"));
+        WebElement end =  driver.findElement(By.cssSelector("[id$='button']"));
+        WebElement half =  driver.findElement(By.cssSelector("[id*='button']"));
+
+    }
+    @Test(testName = "Xpath")
+    public void test3(){
+        driver.get("https://www.saucedemo.com/");
+        WebElement  byId=  driver.findElement(By.xpath("//*[@id='login_credentials']"));
+        WebElement byclassname =  driver.findElement(By.xpath("//*[@class='login_credentials_wrap-inner']"));
+        WebElement byname =  driver.findElement(By.xpath("//*[@name='login-button']"));
+
+
+    }
 }
 
