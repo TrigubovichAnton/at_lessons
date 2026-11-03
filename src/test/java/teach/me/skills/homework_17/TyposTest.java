@@ -6,7 +6,6 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import java.util.List;
-import java.util.WeakHashMap;
 
 public class TyposTest extends TheInternetTests{
 
