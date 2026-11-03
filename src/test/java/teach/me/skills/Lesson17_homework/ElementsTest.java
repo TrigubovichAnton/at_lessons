@@ -7,7 +7,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-public class elements {
+public class ElementsTest {
     private ChromeDriver driver;
 
     @BeforeMethod
@@ -21,8 +21,8 @@ public class elements {
         driver.quit();
     }
 
-    @Test(testName = "Поиск элемента")
-    public void Add_remove_elements() {
+    @Test(testName = "Добавление и удаление элемента")
+    public void ElementsCheckTest() {
         driver.findElement(By.xpath("//*[@id=\"content\"]/div/button")).click();
         driver.findElement(By.xpath("//*[@id=\"content\"]/div/button")).click();
         driver.findElement(By.xpath("//button[text()='Delete']")).click();

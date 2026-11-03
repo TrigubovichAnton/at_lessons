@@ -7,10 +7,9 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import java.net.MalformedURLException;
 import java.util.List;
 
-public class Checkboxes {
+public class CheckboxesTest {
 
     private ChromeDriver driver;
 
@@ -26,7 +25,7 @@ public class Checkboxes {
     }
 
     @Test(testName = "Проверка чекбоксов")
-    public void Checkboxes_check() {
+    public void checkboxesCheckTest() {
         List<WebElement> checkboxes =
                 driver.findElements(By.cssSelector("[type='checkbox']"));
         WebElement first = checkboxes.get(0);
