@@ -13,8 +13,6 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-import static java.util.concurrent.TimeUnit.SECONDS;
-
 public class Lesson16Test {
 
     ChromeDriver driver;
@@ -55,7 +53,7 @@ public class Lesson16Test {
     public void radioButtonsTest() {
 //        Radio Buttons
 
-        driver.findElement(By.xpath("//*[text() = 'Key Presses']")).click();
+        driver.findElement(By.xpath("//*[text() = 'Key Presses']")).getText();
         driver.findElement(By.id("target")).sendKeys("123qweasd", Keys.BACK_SPACE);
         String result = driver.findElement(By.id("result")).getText();
         System.out.println(result);
