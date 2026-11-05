@@ -12,6 +12,7 @@ import java.time.Duration;
 public class Lesson20test {
     @Test
     public void Test(){
+
         ChromeDriver driver = new ChromeDriver();
         driver.get("https://the-internet.herokuapp.com/dynamic_loading");
         driver.findElement(By.xpath("//*[@id='content']/div/a[1]")).click();
