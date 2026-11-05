@@ -52,8 +52,25 @@ WebElement CssByname =  driver.findElement(By.cssSelector("#login_button_contain
         WebElement  byId=  driver.findElement(By.xpath("//*[@id='login_credentials']"));
         WebElement byclassname =  driver.findElement(By.xpath("//*[@class='login_credentials_wrap-inner']"));
         WebElement byname =  driver.findElement(By.xpath("//*[@name='login-button']"));
-
-
+    }
+    @Test(testName = "SearchForText")
+    public void test4(){
+        driver.get("https://www.saucedemo.com/");
+        driver.findElement(By.xpath("//*[text()='secret_sauce']"));
+        driver.findElement(By.xpath("//*[contains(text(),'secret_')]"));
+    }
+    @Test(testName = "SearchForPosition")
+    public void test5(){
+        driver.get("https://www.saucedemo.com/");
+        driver.findElement(By.xpath("//br[1]"));
+        driver.findElement(By.xpath("//br[last()]"));
+    }
+    @Test(testName = "Search")
+    public void test6(){
+        driver.get("https://www.saucedemo.com/");
+        driver.findElement(By.xpath("//*[contains(@class,'login_log')]"));
+        driver.findElement(By.xpath("//*[starts-with(@class,'login_l')]"));
+        driver.findElement(By.xpath("//*[substring-before(@class,'_logo')]"));
     }
 }
 
