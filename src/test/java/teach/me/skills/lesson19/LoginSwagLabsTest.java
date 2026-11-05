@@ -1,5 +1,6 @@
 package teach.me.skills.lesson19;
 
+import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -30,5 +31,14 @@ public class LoginSwagLabsTest extends BaseTest {
                 productsPage.isHeaderLabelDisplayed(),
                 "Хэдер лэйбл должен присутствовать на странице"
         );
+    }
+
+    @Test
+    public void iframeTest(){
+        driver.get("https://the-internet.herokuapp.com/iframe");
+        driver.switchTo().frame(driver.findElement(By.id("mce_0_ifr")));
+        System.out.println(driver.findElement(By.id("tinymce")).getText());
+        driver.switchTo().defaultContent();
+        System.out.println(driver.findElement(By.cssSelector(".example h3")).getText());
     }
 }

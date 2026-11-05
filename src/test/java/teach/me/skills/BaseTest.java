@@ -1,10 +1,14 @@
 package teach.me.skills;
 
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
+import java.io.File;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
@@ -18,14 +22,19 @@ public abstract class BaseTest {
 
     @BeforeMethod
     public void init() {
+        System.out.println(getPathToDownloadsFolder());
         ChromeOptions chromeOptions = new ChromeOptions();
         Map<String, Object> expOptions = new HashMap<>();
+        expOptions.put("download.default_directory", getPathToDownloadsFolder());
+        expOptions.put("download.prompt_for_download", false);
+        expOptions.put("download.directory_upgrade", true);
+        expOptions.put("plugins.always_open_pdf_externally", true);
         expOptions.put("profile.password_manager_leak_detection", false);
         chromeOptions.setExperimentalOption("prefs", expOptions);
         driver = new ChromeDriver(chromeOptions);
         driver.manage().window().maximize();
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     }
 
     @AfterMethod
@@ -35,5 +44,24 @@ public abstract class BaseTest {
 
     public void openPage(String pageUrl) {
         driver.get(pageUrl);
+    }
+
+    private String getPathToDownloadsFolder() {
+        String relativePath = "src/test/resources/downloads";
+
+        File downloads = new File(relativePath);
+        return downloads.getAbsolutePath();
+    }
+
+    public static void waitForJQueryAjax(WebDriver driver) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+        wait.until(webDriver -> {
+            JavascriptExecutor js = (JavascriptExecutor) webDriver;
+            // Проверяем, загружен ли jQuery, и равны ли активные запросы нулю
+            return (Boolean) js.executeScript(
+                    "return (window.jQuery !== undefined) && (jQuery.active === 0);"
+            );
+        });
     }
 }

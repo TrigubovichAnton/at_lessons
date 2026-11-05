@@ -1,4 +1,4 @@
-package teach.me.skills;
+package teach.me.skills.lesson16;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -29,6 +29,7 @@ public class Lesson16Test {
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("id")));
         wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[text() = 'Key Presses']")));
 
     }

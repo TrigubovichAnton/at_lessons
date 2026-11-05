@@ -1,0 +1,5 @@
+<span data-component="text" class="prc-Button-Label-FWkx3">
+ New pull request
+ </span>
+
+span[data-component^='t']
