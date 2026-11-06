@@ -10,20 +10,26 @@ import org.testng.annotations.Test;
 public class Automation {
 
     @Test
-    public void radioButtonsTest(){
+    public void radioButtonsTest() {
         ChromeDriver driver = new ChromeDriver();
         driver.get("https://the-internet.herokuapp.com");
         driver.findElement(By.xpath("//*[ text() = 'Radio Buttons']")).click();
         driver.findElement(By.xpath("//*[ text() = 'Green']")).click();
-        String result = driver.findElement(By.id("result")).getText();
-        driver.findElement(By.xpath("//*[ text() = 'Tennis']")).click();
+        driver.findElement(By.xpath("//*[@value() ='tennis']")).click();
         driver.quit();
-        Assert.assertEquals();
+    }
+
+        @Test
+        public void radioButtonsNegative() {
+            ChromeDriver driver = new ChromeDriver();
+            driver.get("https://the-internet.herokuapp.com");
+            driver.findElement(By.xpath("//*[ text() = 'Radio Buttons']")).click();
+            driver.findElement(By.xpath("//*[ text() = 'Black']")).click();
+            driver.findElement(By.xpath("//*[@value() ='hockey']")).click();
+            driver.quit();
 
 
-
-
+        }
 
     }
 
-}
