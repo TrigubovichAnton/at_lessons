@@ -1,6 +1,7 @@
 package tach.me.skills.homework16.javarush;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
@@ -9,10 +10,11 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class JavarashMainPage {
     ChromeDriver driver;
-    ArrayList<String> listFastFilter = new ArrayList<>();
+
 
     @BeforeMethod
     public void openBrowser() {
@@ -23,56 +25,66 @@ public class JavarashMainPage {
         driver.get("https://javarush.com/");
     }
 
+    //Метод со списком ожидаемых результатов
+    public ArrayList<String> expectedResultList() {
+        //Создаем коллецию жидаемых результатов и наполняем ее с помощью add()
+        ArrayList<String> expectedResultList = new ArrayList<>();
+        expectedResultList.add("О курсах");
+        expectedResultList.add("Особенности");
+        expectedResultList.add("Формат обучения");
+        expectedResultList.add("Отзывы");
+        expectedResultList.add("Наши выпускники1");
+        return expectedResultList;
+    }
+
+    /*
+    Метод в котором мы циклом проходим по элементам из коллекции List<WebElement>
+    и с помощью метода getText заолняем коллекцмю actualResiltList
+     */
+    public ArrayList<String> actualResultList() {
+        //Создаем коллекцию в которую будем складывать названия элементов, которые будем подучать по интелсу из коллекции listFastFilter
+        ArrayList<String> actualResultList = new ArrayList<>();
+        //Создаем коллекцию из всех элементов быстрого фильтра
+        List<WebElement> listFastFilter = driver.findElements(By.cssSelector(".header__page-nav.svelte-b5iurl li a"));
+        //Циклом запилаем текст из элемента
+        for (WebElement item : listFastFilter) {
+            actualResultList.add(item.getText());
+        }
+        return actualResultList;
+    }
+
     @Test(testName = "Проверка названий быстрого фильтра в header")
     public void checkMainPage() {
-        listFastFilter.add("О курсах");
-        listFastFilter.add("Особенности");
-        listFastFilter.add("Формат обучения");
-        listFastFilter.add("Отзывы");
-        listFastFilter.add("Наши выпускники");
-
-        //Циклом проходим по всем элементам из ArrayList
-        for (int index = 0; index < listFastFilter.size(); index++) {
-            String expectedResult = listFastFilter.get(index);
-            //в xpath подставляем текст элемента
-            String actualResult = driver.findElement(By.xpath("//div[@id='header']//a[contains(text(), \'" + expectedResult + "\')]")).getText();
-            Assert.assertEquals(expectedResult, actualResult);
+        //Создаем переменную в которую будем складывать ошибки
+        int count = 0;
+        for (int index = 0; index < expectedResultList().size(); index++) {
+            if (!actualResultList().get(index).equals(expectedResultList().get(index))) {
+                System.out.println("Actual: " + actualResultList().get(index) + " " + "Expected: " + expectedResultList().get(index));
+                count++;
+            }
         }
+        //Проверяем соответствут ли ожидание нулю
+        Assert.assertEquals(count, 0, "Названия всех элементов должны быть равны");
     }
 
     @Test(testName = "Проверка перехода в рездел 'Курсы'")
     public void goToEducation() {
-        String elementLinnkEducation = "//div[contains(text(), 'Курсы')]";
-        driver.findElement(By.xpath(elementLinnkEducation)).isDisplayed();
-        driver.findElement(By.xpath(elementLinnkEducation)).click();
-        driver.findElement(By.xpath("//div/span[contains(text(), 'Курсы программирования')]")).isDisplayed();
-        String expextedResult = driver.findElement(By.xpath("//div/h1")).getText();
         String actualResult = "Курсы программирования\n" +
                 "от платформы JavaRush";
+        WebElement elementLinnkEducation = driver.findElement(By.xpath("//div[contains(text(), 'Курсы')]"));
+        elementLinnkEducation.isDisplayed();
+        elementLinnkEducation.click();
+        driver.findElement(By.xpath("//div/span[contains(text(), 'Курсы программирования')]")).isDisplayed();
+        String expextedResult = driver.findElement(By.xpath("//div/h1")).getText();
 
         Assert.assertEquals(expextedResult, actualResult);
     }
 
     @Test(testName = "Проверка названий быстрого фильтра в header путем сравнения коллекций")
     public void checkMainPageFromEquals() {
-        ArrayList<String> actualResultList = new ArrayList<>();
-        ArrayList<String> expectedResultList = new ArrayList<>();
-        actualResultList.add("О курсах");
-        actualResultList.add("Особенности");
-        actualResultList.add("Формат обучения");
-        actualResultList.add("Отзывы");
-        actualResultList.add("Наши выпускники");
-
-        //Циклом проходим по всем элементам из ArrayList
-        for (int index = 0; index < actualResultList.size(); index++) {
-            String expectedResult = actualResultList.get(index);
-            //в xpath подставляем текст элемента
-            expectedResultList.add(driver.findElement(By.xpath("//div[@id='header']//a[contains(text(), \'" + expectedResult + "\')]")).getText());
-        }
-        boolean isEquals = actualResultList.equals(expectedResultList);
-        Assert.assertEquals(isEquals, true, "Коллекции не равны");
-
+        Assert.assertEquals(actualResultList(), expectedResultList(), "Коллекции должны быть равны");
     }
+
     @AfterMethod
     public void closeBrowser() {
         driver.quit();
