@@ -25,6 +25,7 @@ public class Lesson16Test {
 
     @Test(testName =  "Проверка нажатия кнопки")
     public void keyPressTest(){
+
         String expectedResult = "You entered: BACK_SPACE";
 
         driver.findElement(By.xpath("//*[text() = 'Key Presses']")).click();
