@@ -32,7 +32,7 @@ public class DropdownTest {
         Assert.assertEquals(elements.size(),3,"Неверное количество элементов в списке");
         select.selectByValue(value1);
         Assert.assertEquals(select.getFirstSelectedOption().getAttribute("value"),value1,"Первый элемент не выбран");
-        select.selectByValue("2");
+        select.selectByValue(value2);
         Assert.assertEquals(select.getFirstSelectedOption().getAttribute("value"),value2,"Второй элемент не авбран");
     }
 }
