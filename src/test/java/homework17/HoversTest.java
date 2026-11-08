@@ -9,11 +9,10 @@ import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
-public class Hovers {
+public class HoversTest {
     ChromeDriver driver;
     @BeforeTest
     public void init(){
-
         driver=new ChromeDriver();
     }
     @AfterTest
@@ -21,16 +20,16 @@ public class Hovers {
         driver.quit();
     }
     @Test(testName = "g. * Hovers")
-    public void g(){
+    public void selectProfileTest(){
         driver.get("https://the-internet.herokuapp.com/hovers");
         WebElement avatar = driver.findElement(By.xpath("(//img[@src='/img/avatar-blank.jpg'])[1]"));
         Actions actions = new Actions(driver);
         actions.moveToElement(avatar).perform();
         WebElement user1 = driver.findElement(By.xpath("//*[text()='name: user1']"));
-        Assert.assertEquals(user1.getText(),"name: user1","error");
-        WebElement click = driver.findElement(By.xpath("//*[@href='/users/1']"));
-        click.click();
+        Assert.assertEquals(user1.getText(),"name: user1","Текст имени пользователя не совпадает");
+        WebElement ViewProfileLink = driver.findElement(By.xpath("//*[@href='/users/1']"));
+        ViewProfileLink.click();
         WebElement title =  driver.findElement(By.xpath("//*[text()='Not Found']"));
-        Assert.assertEquals(title.getText(),"Not Found","error");
+        Assert.assertEquals(title.getText(),"Not Found","Ошибка Not Found не появилась");
     }
 }

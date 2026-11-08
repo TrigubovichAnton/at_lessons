@@ -8,11 +8,10 @@ import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
-public class Checkboxes {
+public class CheckboxesTest {
     ChromeDriver driver;
     @BeforeTest
     public void init(){
-
         driver=new ChromeDriver();
     }
     @AfterTest
@@ -20,19 +19,16 @@ public class Checkboxes {
         driver.quit();
     }
     @Test(testName = "b. Checkboxes")
-    public void testB(){
+    public void checkboxesFunctionalityTest(){
         driver.get("https://the-internet.herokuapp.com/checkboxes");
         WebElement checkbox1 = driver.findElement(By.xpath("//input[@type='checkbox'][1]"));
         WebElement checkbox2 = driver.findElement(By.xpath("//input[@type='checkbox'][2]"));
 
-        Assert.assertFalse(checkbox1.isSelected(),"True");
+        Assert.assertFalse(checkbox1.isSelected(),"Первый чекбокс должен быть unchecked");
         checkbox1.click();
-        Assert.assertTrue(checkbox1.isSelected(),"False");
-        Assert.assertTrue(checkbox2.isSelected(),"False");
+        Assert.assertTrue(checkbox1.isSelected(),"Первый чекбокс должен стать выбранным после клика");
+        Assert.assertTrue(checkbox2.isSelected(),"Второй чекбокс должен оставаться выбранным");
         checkbox2.click();
-        Assert.assertFalse(checkbox2.isSelected(),"True");
-
-
-
+        Assert.assertFalse(checkbox2.isSelected(),"Второй чекбокс должен стать unchecked после клика");
     }
 }
