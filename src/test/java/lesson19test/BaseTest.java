@@ -1,6 +1,10 @@
 package lesson19test;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 import java.time.Duration;
@@ -23,4 +27,21 @@ public abstract class BaseTest {
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
+    public static void waitForJQueryAjax(WebDriver driver) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+        wait.until(webDriver -> {
+            JavascriptExecutor js = (JavascriptExecutor) webDriver;
+            // Проверяем, загружен ли jQuery, и равны ли активные запросы нулю
+            return (Boolean) js.executeScript(
+                    "return (window.jQuery !== undefined) && (jQuery.active === 0);"
+            );
+        });
+
+    }
+    @AfterMethod
+    public void exitBrowser(){
+        driver.quit();
+    }
+
 }
