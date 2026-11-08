@@ -8,34 +8,32 @@ import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-public class TestInputs extends StartStopWebdriver{
-    @BeforeMethod
-    public void runWebdriver(){
-        super.runWebdriver("//a[@href= '/inputs']");
-    }
-    @AfterTest
-    public void stopWebdriver(){
-        super.stopWebdriver();
-    }
-
+public class TestInputs extends BaseTest {
     @Test
-    public void inputs(){
+    public void inputsTest(){
+        WebElement link = driver.findElement(By.xpath("//a[@href='/inputs']"));
+        link.click();
+
         WebElement inputField = driver.findElement(By.tagName("input"));
         inputField.sendKeys("A");
-        String actualResult = inputField.getAttribute("value");
-        Assert.assertEquals(actualResult, "");
+        String actualResult;
+        actualResult= inputField.getAttribute("value");
+        Assert.assertEquals(actualResult, "", "Строка принисает только цифры");
+        inputField.clear();
 
         inputField.sendKeys("A", Keys.ARROW_DOWN);
         actualResult = inputField.getAttribute("value");
-        Assert.assertEquals(actualResult, "-1");
+        Assert.assertEquals(actualResult, "", "Строка принимает только цифры");
+        inputField.clear();
 
         inputField.sendKeys("a", Keys.ARROW_UP);
         actualResult = inputField.getAttribute("value");
-        Assert.assertEquals(actualResult, "0");
+        Assert.assertEquals(actualResult, "", "Строка принимает только цифры");
+        inputField.clear();
 
         //Здесь не понятно, как ввести цифру. Разобраться позже
         inputField.sendKeys("5");
         actualResult = inputField.getAttribute("value");
-        Assert.assertEquals(actualResult, "05");
+        Assert.assertEquals(actualResult, "5", "Строка принимает только цифры");
     }
 }

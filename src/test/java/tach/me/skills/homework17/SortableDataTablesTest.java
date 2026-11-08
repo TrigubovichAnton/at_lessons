@@ -1,26 +1,15 @@
 package tach.me.skills.homework17;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
-import org.testng.annotations.AfterTest;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-public class TestSortableDataTables extends StartStopWebdriver{
-    @BeforeMethod
-    public void runWebdriver(){
-        super.runWebdriver("//a[@href='/tables']");
-    }
-
-    @AfterTest
-    public void stopWebdriver(){
-        driver.quit();
-    }
-
+public class SortableDataTablesTest extends BaseTest {
     @Test
     public void sortableDataTables(){
+        WebElement link = driver.findElement(By.xpath("//a[@href='/tables']"));
+        link.click();
         WebElement firstTableFirstColSecRow = driver.findElement(By.xpath("//*[@id='table1']//tr[2]/td[1]"));
         actualResilt = firstTableFirstColSecRow.getText();
         Assert.assertEquals(actualResilt, "Bach");
