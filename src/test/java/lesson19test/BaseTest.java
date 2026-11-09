@@ -16,6 +16,7 @@ public abstract class BaseTest {
 
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
+
     @BeforeMethod
     public void init() {
         ChromeOptions chromeOptions = new ChromeOptions();
@@ -27,6 +28,7 @@ public abstract class BaseTest {
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
+
     public static void waitForJQueryAjax(WebDriver driver) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 
@@ -39,9 +41,11 @@ public abstract class BaseTest {
         });
 
     }
-    @AfterMethod
-    public void exitBrowser(){
-        driver.quit();
-    }
 
+    @AfterMethod(alwaysRun = true)
+    public void closeBrowser() {
+        if (driver != null)
+            driver.quit();
+
+    }
 }

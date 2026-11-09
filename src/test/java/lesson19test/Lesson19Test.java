@@ -7,7 +7,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 
-public class Test1 extends BaseTest {
+public class Lesson19Test extends BaseTest {
 
     LoginPage loginPage;
     ProductPage productsPage;
