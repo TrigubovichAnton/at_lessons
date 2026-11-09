@@ -5,9 +5,9 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
 public class LoginPage extends BasePage{
-    private By INPUT_LOGIN = By.name("user-name");
-    private By INPUT_PASSWORD = By.name("password");
-    private By LOGIN_BUTTON = By.name("login-button");
+    public By INPUT_LOGIN = By.id("user-name");
+    public By INPUT_PASSWORD = By.id("password");
+    public By LOGIN_BUTTON = By.id("login-button");
 
     public LoginPage(WebDriver driver){
         super(driver);

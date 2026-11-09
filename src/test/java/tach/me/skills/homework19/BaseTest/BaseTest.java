@@ -1,4 +1,4 @@
-package tach.me.skills.lesson19.login;
+package tach.me.skills.homework19.BaseTest;
 
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.AfterTest;
@@ -8,6 +8,8 @@ import teach.me.skills.pages.ProductsPage;
 
 public abstract class BaseTest {
     protected FirefoxDriver driver;
+    protected LoginPage loginPage;
+    protected ProductsPage productsPage;
 
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
@@ -17,6 +19,10 @@ public abstract class BaseTest {
         driver = new FirefoxDriver();
         driver.get("https://www.saucedemo.com/");
         driver.manage().window().maximize();
+
+        loginPage = new LoginPage(driver);
+        productsPage = new ProductsPage(driver);
+
     }
 
     @AfterTest
