@@ -19,6 +19,6 @@ public class DownloadAndUploadTest extends BaseTest {
     public void downloadTest() {
         openPage("https://the-internet.herokuapp.com/download");
 //        driver.findElement(By.xpath("//*[text() = '01_teste-upload.png']")).click();
-        System.out.println();
+//        System.out.println();
     }
 }

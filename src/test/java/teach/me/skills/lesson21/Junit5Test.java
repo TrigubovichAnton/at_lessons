@@ -2,10 +2,11 @@ package teach.me.skills.lesson21;
 
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
-import org.testng.annotations.Test;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.time.Duration;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -13,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class Junit5Test {
 
     @BeforeAll
-    static public void initAll() {
+    public static void initAll() {
         System.out.println("JUnit 5: Выполняется один раз перед ВСЕМИ тестами класса");
     }
 
@@ -28,7 +29,7 @@ public class Junit5Test {
     }
 
     @AfterAll
-    static public void tearDownAll() {
+    public static void tearDownAll() {
         System.out.println("JUnit 5: Выполняется один раз после ВСЕХ тестов класса");
     }
 
@@ -46,7 +47,7 @@ public class Junit5Test {
     }
 
     @Test
-    @Tag("fast")
+    @Tag("functional")
     @Tag("smoke")
     public void taggedTest() {
         System.out.println("JUnit 5: Тест с тегами (аналог групп в TestNG)");
@@ -76,10 +77,19 @@ public class Junit5Test {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"apple", "banana", "cherry"})
+//    @ValueSource(strings = {"apple", "banana", "cherry"})
+    @MethodSource("dataProvider")
     @DisplayName("Параметризованный тест")
-    public void parameterizedTest(String fruit) {
-        assertNotNull(fruit);
-        System.out.println("JUnit 5: Параметр -> " + fruit);
+    public void parameterizedTest(String username, String password) {
+//        assertNotNull(fruit);
+        System.out.println("JUnit 5: Параметр -> " + username);
+    }
+
+    public static Stream<Arguments> dataProvider() {
+        return Stream.of(
+                Arguments.of("username","password"),
+                Arguments.of("My text"),
+                Arguments.of("Data provider")
+        );
     }
 }

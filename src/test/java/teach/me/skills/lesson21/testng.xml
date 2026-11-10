@@ -6,7 +6,7 @@
   - verbose: Уровень логирования в консоль (от 1 до 10).
   - configfailurepolicy: Если конфигурационный метод (@Before) падает, "skip" пропустит зависимые тесты.
 -->
-<suite name="Глобальная Сюита Тестирования"
+<suite name="Глобальное Suite Тестирование"
        parallel="methods"
        thread-count="4"
        verbose="2"
@@ -31,7 +31,7 @@
     <test name="Тесты Авторизации и Smoke" preserve-order="true">
 
         <!-- Локальный параметр (переопределяет глобальный или задает новый) -->
-        <parameter name="browser" value="firefox" />
+        <parameter name="browserName" value="firefox" />
 
         <!--
           4. ГРУППЫ (GROUPS): Фильтрация запускаемых тестов.
@@ -56,10 +56,10 @@
     -->
     <test name="Тесты API и Регресс">
 
-        <parameter name="browser" value="firefox" />
+        <parameter name="browserName" value="firefox" />
 
         <packages>
-<!--            <package name="teach.me.skills.lesson21" />-->
+            <package name="teach.me.skills.lesson21" />
         </packages>
     </test>
 
@@ -72,8 +72,9 @@
             <class name="teach.me.skills.lesson21.TestngTest">
                 <methods>
                     <include name="dataProviderTest" />
+                    <include name="standardTest" />
                     <!-- testFailedPayment запущен не будет -->
-                    <exclude name="testFailedPayment" />
+                    <exclude name="standardTest" />
                 </methods>
             </class>
         </classes>

@@ -8,7 +8,7 @@ import java.util.Random;
 public class TestngTest {
 
     @BeforeSuite
-    public static void beforeSuite() {
+    public void beforeSuite() {
         System.out.println("Before Suite");
     }
 
@@ -22,7 +22,7 @@ public class TestngTest {
         System.out.println("Before Class");
     }
 
-    @BeforeGroups(groups = "smoke")
+    @BeforeGroups(groups = {"smoke","API","UI"})
     public void beforeGroups() {
         System.out.println("Before Groups");
     }
@@ -31,7 +31,6 @@ public class TestngTest {
     public void beforeMethod() {
         System.out.println("Before Method");
     }
-
 
 
     @AfterMethod
@@ -59,13 +58,14 @@ public class TestngTest {
         System.out.println("After Suite");
     }
 
-    @Test(description = "Простой тест с базовыми проверками")
+    @Test(testName = "Стандартный тест", description = "Простой тест с базовыми проверками", groups = "smoke")
     public void standardTest() {
         String hello = "Hello world";
         System.out.println(hello);
+        Assert.assertTrue(false);
     }
 
-    @Test(dependsOnMethods = {"standardTest"})
+    @Test(dependsOnMethods = {"standardTest"}, alwaysRun = true)
     public void dependentTest() {
         System.out.println("TestNG: Этот тест зависит от успешности standardTest");
     }
@@ -91,7 +91,7 @@ public class TestngTest {
         Thread.sleep(10);
     }
 
-    @Test
+    @Test(groups = "smoke")
     @Parameters({"browserName"}) // Пример получения параметров из testng.xml
     public void parameterFromXmlTest(@Optional("chrome") String browser) {
         System.out.println("====== РАБОТАЕТ: Тест 2 (Параметр из XML) -> " + browser + " ======");
@@ -108,6 +108,7 @@ public class TestngTest {
         // Если тут упадет Asset, TestNG попробует запустить метод еще до 3 раз
         Random random = new Random();
         Assert.assertTrue(random.nextBoolean());
+//        Hamcrest и AssertJ
     }
 
     @Test(dataProvider = "dataProviderName")
@@ -121,6 +122,21 @@ public class TestngTest {
                 {"Hello world"},
                 {"My text"},
                 {"Data provider"}
+        };
+    }
+
+    @Test(dataProvider = "dataProviderUsernameAndaPassword")
+    public void dataProviderUsernameAndPasswordTest(String userName,String password) {
+        System.out.println(userName);
+        System.out.println(password);
+    }
+
+    @DataProvider(name = "dataProviderUsernameAndaPassword")
+    public Object[][] dataUsernameAndPassword() {
+        return new Object[][]{
+                {"standard_user","secret_sauce"},
+                {"locked_out_user","secret_sauce"},
+                {"problem_user","secret_sauce"}
         };
     }
 }
