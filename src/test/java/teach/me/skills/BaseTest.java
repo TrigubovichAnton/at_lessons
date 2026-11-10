@@ -26,6 +26,7 @@ public abstract class BaseTest {
 
     @BeforeMethod(alwaysRun = true)
     public void init() {
+        System.out.println("Branch 1");
         System.out.println(getPathToDownloadsFolder());
         ChromeOptions chromeOptions = new ChromeOptions();
         Map<String, Object> expOptions = new HashMap<>();
