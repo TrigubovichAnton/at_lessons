@@ -1,0 +1,35 @@
+package lesson.Test19;
+
+import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+import pages.BasePage;
+import pages.LoginPage;
+import pages.ProductsPage;
+
+public class Lesson19 extends BaseTest {
+
+    LoginPage loginPage;
+    ProductsPage productsPage;
+
+    @BeforeMethod
+    public void initPages() {
+        loginPage = new LoginPage(driver);
+        productsPage = new ProductsPage(driver);
+    }
+
+    @Test(testName = "Тестирование функционала логин")
+    public void loginTest() {
+        String username = "standard_user",
+                password = "secret_sauce";
+
+        openPage(SWAG_LABS_LOGIN_PAGE_URL);
+        loginPage.loginByUsernameAndPassword(username, password);
+
+        Assert.assertTrue(
+                productsPage.isHeaderLabelDisplayed(),
+                "Хэдер лэйбл должен присутствовать на странице"
+        );
+    }
+}
