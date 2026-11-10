@@ -47,5 +47,6 @@ public class Lesson18Test {
 // Поиск вверх по древу html
 //        //div/.. - найти родителя div
 //        //div/ancestor::* - найти все элементы выше div
+        driver.quit();
     }
 }

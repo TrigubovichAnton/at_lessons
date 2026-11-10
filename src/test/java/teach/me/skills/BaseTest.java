@@ -15,12 +15,16 @@ import java.util.Map;
 
 public abstract class BaseTest {
 
-    protected ChromeDriver driver;
+    private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
 
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
 
-    @BeforeMethod
+    public WebDriver getDriver() {
+        return driverThreadLocal.get();
+    }
+
+    @BeforeMethod(alwaysRun = true)
     public void init() {
         System.out.println(getPathToDownloadsFolder());
         ChromeOptions chromeOptions = new ChromeOptions();
@@ -31,19 +35,23 @@ public abstract class BaseTest {
         expOptions.put("plugins.always_open_pdf_externally", true);
         expOptions.put("profile.password_manager_leak_detection", false);
         chromeOptions.setExperimentalOption("prefs", expOptions);
-        driver = new ChromeDriver(chromeOptions);
-        driver.manage().window().maximize();
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+        WebDriver driver = new ChromeDriver(chromeOptions);
+        driverThreadLocal.set(driver);
+        getDriver().manage().window().maximize();
+        getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     }
 
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void closeBrowser() {
-        driver.quit();
+        if (getDriver() != null) {
+            getDriver().quit();
+            driverThreadLocal.remove();
+        }
     }
 
     public void openPage(String pageUrl) {
-        driver.get(pageUrl);
+        getDriver().get(pageUrl);
     }
 
     private String getPathToDownloadsFolder() {

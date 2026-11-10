@@ -15,8 +15,8 @@ public class LoginSwagLabsTest extends BaseTest {
 
     @BeforeMethod
     public void initPages() {
-        loginPage = new LoginPage(driver);
-        productsPage = new ProductsPage(driver);
+        loginPage = new LoginPage(getDriver());
+        productsPage = new ProductsPage(getDriver());
     }
 
     @Test(testName = "Тестирование функционала логин")
@@ -35,10 +35,10 @@ public class LoginSwagLabsTest extends BaseTest {
 
     @Test
     public void iframeTest(){
-        driver.get("https://the-internet.herokuapp.com/iframe");
-        driver.switchTo().frame(driver.findElement(By.id("mce_0_ifr")));
-        System.out.println(driver.findElement(By.id("tinymce")).getText());
-        driver.switchTo().defaultContent();
-        System.out.println(driver.findElement(By.cssSelector(".example h3")).getText());
+        getDriver().get("https://the-internet.herokuapp.com/iframe");
+        getDriver().switchTo().frame(getDriver().findElement(By.id("mce_0_ifr")));
+        System.out.println(getDriver().findElement(By.id("tinymce")).getText());
+        getDriver().switchTo().defaultContent();
+        System.out.println(getDriver().findElement(By.cssSelector(".example h3")).getText());
     }
 }

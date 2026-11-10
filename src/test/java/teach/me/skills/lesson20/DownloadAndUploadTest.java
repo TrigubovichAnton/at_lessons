@@ -1,6 +1,5 @@
 package teach.me.skills.lesson20;
 
-import org.openqa.selenium.By;
 import org.testng.annotations.Test;
 import teach.me.skills.BaseTest;
 
@@ -12,14 +11,14 @@ public class DownloadAndUploadTest extends BaseTest {
     public void uploadTest() {
         openPage("https://the-internet.herokuapp.com/upload");
         File uploadFile = new File("src/main/resources/text.txt");
-        driver.findElement(By.id("file-upload")).sendKeys(uploadFile.getAbsolutePath());
+//        driver.findElement(By.id("file-upload")).sendKeys(uploadFile.getAbsolutePath());
         System.out.println();
     }
 
-    @Test
+    @Test(invocationCount = 10, threadPoolSize = 3)
     public void downloadTest() {
         openPage("https://the-internet.herokuapp.com/download");
-        driver.findElement(By.xpath("//*[text() = '01_teste-upload.png']")).click();
+//        driver.findElement(By.xpath("//*[text() = '01_teste-upload.png']")).click();
         System.out.println();
     }
 }

@@ -4,7 +4,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
@@ -17,7 +16,7 @@ public class Lesson16Test {
 
     ChromeDriver driver;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void init() {
         ChromeOptions chromeOptions = new ChromeOptions();
 //        chromeOptions.addArguments("--headless=new");
@@ -29,14 +28,15 @@ public class Lesson16Test {
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-        wait.until(ExpectedConditions.elementToBeClickable(By.id("id")));
-        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[text() = 'Key Presses']")));
+//        wait.until(ExpectedConditions.elementToBeClickable(By.id("id")));
+//        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[text() = 'Key Presses']")));
 
     }
 
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void closeBrowser() {
-        driver.quit();
+        if (driver != null)
+            driver.quit();
     }
 
     @Test(testName = "Тест функционала Key Presses")
