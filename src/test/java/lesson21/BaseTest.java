@@ -8,18 +8,6 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
-public class BaseTest {
-
-
-
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.testng.annotations.BeforeMethod;
-
-import java.time.Duration;
-import java.util.HashMap;
-import java.util.Map;
-
 public abstract class BaseTest {
     protected ChromeDriver driver;
 
