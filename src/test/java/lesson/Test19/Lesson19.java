@@ -1,10 +1,8 @@
 package lesson.Test19;
 
-import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import pages.BasePage;
 import pages.LoginPage;
 import pages.ProductsPage;
 
