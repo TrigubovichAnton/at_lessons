@@ -1,6 +1,7 @@
 package tach.me.skills.homework19.BaseTest;
 
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
 import teach.me.skills.pages.LoginPage;
@@ -19,13 +20,9 @@ public abstract class BaseTest {
         driver = new FirefoxDriver();
         driver.get("https://www.saucedemo.com/");
         driver.manage().window().maximize();
-
-        loginPage = new LoginPage(driver);
-        productsPage = new ProductsPage(driver);
-
     }
 
-    @AfterTest
+    @AfterMethod()
     public void stopWebdriver(){
         driver.quit();
     }
