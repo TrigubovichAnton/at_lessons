@@ -12,7 +12,6 @@
         <maven.compiler.source>23</maven.compiler.source>
         <maven.compiler.target>23</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-
     </properties>
 
     <dependencies>
@@ -28,21 +27,19 @@
             <version>7.11.0</version>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>5.11.0</version>
-            <scope>test</scope>
-        </dependency>
     </dependencies>
+
     <build>
         <plugins>
             <!-- Настройка плагина для запуска обоих фреймворков -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version> <!-- Рекомендуется версия 3.x+ -->
+                <version>3.5.2</version>
                 <configuration>
+                    <systemProperties>
+                        <baseUrl>https://the-internet.herokuapp.com</baseUrl>
+                    </systemProperties>
                     <properties>
                         <!-- Позволяет Surefire распознавать оба провайдера тестов -->
                         <property>

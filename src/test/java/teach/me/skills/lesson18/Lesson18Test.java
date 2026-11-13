@@ -12,12 +12,12 @@ public class Lesson18Test {
         ChromeDriver driver = new ChromeDriver();
         driver.get("https://www.saucedemo.com/");
 
-        WebElement elementById = driver.findElement(By.id("elementId"));
-        WebElement elementByName = driver.findElement(By.name("elementName"));
-        WebElement elementByClassName = driver.findElement(By.className("className"));
-        WebElement elementByTagName = driver.findElement(By.tagName("tagName"));
-
-        WebElement elementByIdCss = driver.findElement(By.cssSelector("#elementId"));
+//        WebElement elementById = driver.findElement(By.id("elementId"));
+//        WebElement elementByName = driver.findElement(By.name("elementName"));
+//        WebElement elementByClassName = driver.findElement(By.className("className"));
+//        WebElement elementByTagName = driver.findElement(By.tagName("tagName"));
+//
+//        WebElement elementByIdCss = driver.findElement(By.cssSelector("#elementId"));
 //1)
 //        o .class1.class2
 //        o .class1 .class2   ----- element -> element

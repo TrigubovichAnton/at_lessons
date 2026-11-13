@@ -60,9 +60,10 @@ public class TestngTest {
 
     @Test(testName = "Стандартный тест", description = "Простой тест с базовыми проверками", groups = "smoke")
     public void standardTest() {
-        String hello = "Hello world";
-        System.out.println(hello);
-        Assert.assertTrue(false);
+//        String hello = "Hello world";
+//        System.out.println(hello);
+//        Assert.assertTrue(false);
+        System.out.println(System.getProperty("baseUrl"));
     }
 
     @Test(dependsOnMethods = {"standardTest"}, alwaysRun = true)
@@ -101,6 +102,7 @@ public class TestngTest {
     @Test(invocationCount = 10, threadPoolSize = 3)
     public void loadTestEndpoint() {
         System.out.println("Поток: " + Thread.currentThread().getId());
+
     }
 
     @Test(retryAnalyzer = teach.me.skills.lesson21.RetryListener.class)

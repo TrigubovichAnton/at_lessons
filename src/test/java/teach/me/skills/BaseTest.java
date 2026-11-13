@@ -18,6 +18,7 @@ public abstract class BaseTest {
     private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
 
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
+    public String THE_INTERNET_PAGE_URL = "https://the-internet.herokuapp.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
 
     public WebDriver getDriver() {
@@ -26,7 +27,6 @@ public abstract class BaseTest {
 
     @BeforeMethod(alwaysRun = true)
     public void init() {
-        System.out.println(getPathToDownloadsFolder());
         ChromeOptions chromeOptions = new ChromeOptions();
         Map<String, Object> expOptions = new HashMap<>();
         expOptions.put("download.default_directory", getPathToDownloadsFolder());
@@ -35,6 +35,7 @@ public abstract class BaseTest {
         expOptions.put("plugins.always_open_pdf_externally", true);
         expOptions.put("profile.password_manager_leak_detection", false);
         chromeOptions.setExperimentalOption("prefs", expOptions);
+
         WebDriver driver = new ChromeDriver(chromeOptions);
         driverThreadLocal.set(driver);
         getDriver().manage().window().maximize();

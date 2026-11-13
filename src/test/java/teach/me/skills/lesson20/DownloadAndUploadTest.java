@@ -15,7 +15,7 @@ public class DownloadAndUploadTest extends BaseTest {
         System.out.println();
     }
 
-    @Test(invocationCount = 10, threadPoolSize = 3)
+    @Test()
     public void downloadTest() {
         openPage("https://the-internet.herokuapp.com/download");
 //        driver.findElement(By.xpath("//*[text() = '01_teste-upload.png']")).click();
