@@ -32,7 +32,8 @@ public abstract class BaseTest {
         chromeOptions.setExperimentalOption("prefs", expOptions);
 
 
-        driver = new ChromeDriver(chromeOptions);
+        WebDriver driver = new ChromeDriver(chromeOptions);
+        driverThreadLocal.set(driver);
         driver.manage().window().maximize();
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
