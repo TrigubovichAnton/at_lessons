@@ -9,7 +9,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class MainPageTest extends BaseTest {
-    @Test
+    @Test(testName = "ID:SD-001 - Проверка главной страницы Products")
     public void sd001() {
         String username = "standard_user",
                 password = "secret_sauce";
@@ -22,7 +22,7 @@ public class MainPageTest extends BaseTest {
         productPage.buttons();
         Assert.assertEquals(productPage.buttons(), productPage.productCount(), "Не у всех товаров есть кнопка Add to cart");
     }
-    @Test
+    @Test(testName = "ID:SD-002 - Добавление товара в корзину")
     public void sd002(){
                 String username = "standard_user",
                 password = "secret_sauce";
