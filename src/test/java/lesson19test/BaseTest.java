@@ -12,18 +12,24 @@ import java.util.HashMap;
 import java.util.Map;
 
 public abstract class BaseTest {
+    private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
     protected ChromeDriver driver;
-
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
+    public WebDriver getDriver() {
+        return driverThreadLocal.get();
+    }
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void init() {
         ChromeOptions chromeOptions = new ChromeOptions();
         Map<String, Object> expOptions = new HashMap<>();
         expOptions.put("profile.password_manager_leak_detection", false);
         chromeOptions.setExperimentalOption("prefs", expOptions);
+
         driver = new ChromeDriver(chromeOptions);
+        WebDriver driver = new ChromeDriver(chromeOptions);
+        driverThreadLocal.set(driver);
         driver.manage().window().maximize();
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
@@ -44,8 +50,9 @@ public abstract class BaseTest {
 
     @AfterMethod(alwaysRun = true)
     public void closeBrowser() {
-        if (driver != null)
-            driver.quit();
-
+        if (getDriver() != null) {
+            getDriver().quit();
+            driverThreadLocal.remove();
+        }
     }
 }
