@@ -17,10 +17,23 @@ public class LoginPage extends BasePage{
         return driver.findElement(INPUT_LOGIN).isDisplayed();
     }
 
+    public WebElement fieldLogin(){
+        return driver.findElement(INPUT_LOGIN);
+    }
+
+    public WebElement fieldPassword(){
+        return driver.findElement(INPUT_PASSWORD);
+    }
+
+    public WebElement buttonLogin(){
+        return driver.findElement(LOGIN_BUTTON);
+    }
+
+
     public void loginByUsernameAndPassword(String username, String password) {
-        driver.findElement(INPUT_LOGIN).sendKeys(username);
-        driver.findElement(INPUT_PASSWORD).sendKeys(password);
-        driver.findElement(LOGIN_BUTTON).click();
+        fieldLogin().sendKeys(username);
+        fieldPassword().sendKeys(password);
+        buttonLogin().click();
     }
 
     public void sendKeysUsername(String username) {
