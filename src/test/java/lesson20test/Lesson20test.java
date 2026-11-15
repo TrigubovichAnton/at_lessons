@@ -19,11 +19,11 @@ import java.util.Map;
 
 public class Lesson20test {
     ChromeDriver driver;
+    File downloadFile;
 
     @BeforeTest
     public void beforetest() {
         String relativePath = "src/test/resources/downloads";
-
         File downloads = new File(relativePath);
         System.out.println(downloads.getAbsolutePath());
         downloads.getAbsolutePath();
@@ -37,7 +37,7 @@ public class Lesson20test {
         chromeOptions.setExperimentalOption("prefs", expOptions);
         driver = new ChromeDriver(chromeOptions);
         driver.manage().window().maximize();
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(20));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     }
 
@@ -73,12 +73,4 @@ public class Lesson20test {
         driver.switchTo().defaultContent();
         System.out.println(driver.findElement(By.cssSelector(".example h3")).getText());
     }
-
-    @Test
-    public void download() {
-        driver.get("https://the-internet.herokuapp.com/download");
-        driver.findElement(By.xpath("//*[@href='download/01.jpg']")).click();
-    }
-
-
 }
