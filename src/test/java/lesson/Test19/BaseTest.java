@@ -10,8 +10,6 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
-import static java.sql.DriverManager.getDriver;
-
 public abstract class BaseTest {
 
     protected ChromeDriver driver;
@@ -19,6 +17,7 @@ public abstract class BaseTest {
 
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
+
     public WebDriver getDriver() {
         return driverThreadLocal.get();
     }
@@ -32,7 +31,7 @@ public abstract class BaseTest {
         chromeOptions.setExperimentalOption("prefs", expOptions);
 
 
-        WebDriver driver = new ChromeDriver(chromeOptions);
+        driver = new ChromeDriver(chromeOptions);
         driverThreadLocal.set(driver);
         driver.manage().window().maximize();
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));

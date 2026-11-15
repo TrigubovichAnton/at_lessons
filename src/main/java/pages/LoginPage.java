@@ -8,6 +8,7 @@ public class LoginPage extends BasePage {
     private By INPUT_LOGIN = By.id("user-name");
     private By INPUT_PASSWORD = By.id("password");
     private By LOGIN_BUTTON = By.name("login-button");
+    private By LOGIN_LOGO = By.cssSelector(".login_logo");
 
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -21,6 +22,10 @@ public class LoginPage extends BasePage {
         driver.findElement(INPUT_LOGIN).sendKeys(username);
         driver.findElement(INPUT_PASSWORD).sendKeys(password);
         driver.findElement(LOGIN_BUTTON).click();
+    }
+
+    public boolean isLoginLogoDisplayed() {
+        return driver.findElement(LOGIN_LOGO).isDisplayed();
     }
 
     public void sendKeysUsername(String username) {
