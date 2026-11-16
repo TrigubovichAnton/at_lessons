@@ -8,6 +8,7 @@ public class LoginPage extends BasePage {
     private By INPUT_LOGIN = By.id("user-name");
     private By INPUT_PASSWORD = By.id("password");
     private By LOGIN_BUTTON = By.name("login-button");
+    private By ERROR_MESSAGE = By.cssSelector("[data-test='error']");
 
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -34,4 +35,7 @@ public class LoginPage extends BasePage {
     public void clickOnLoginButton() {
         driver.findElement(LOGIN_BUTTON).click();
     }
+
+    public String getErrorMessage() { return driver.findElement(ERROR_MESSAGE).getText(); }
+
 }
