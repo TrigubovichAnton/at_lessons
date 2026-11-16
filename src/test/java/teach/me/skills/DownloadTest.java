@@ -23,7 +23,7 @@ public class DownloadTest {
     ChromeDriver driver;
 
     @Test
-    public void download() {
+    public void downloadTest() {
 //        без этого скачается просто в загрузки
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("download.default_directory", DOWNLOAD_DIR);
