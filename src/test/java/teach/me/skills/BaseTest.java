@@ -1,8 +1,6 @@
 package tach.me.skills.lesson19.login;
 
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.firefox.FirefoxOptions;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
 import teach.me.skills.pages.LoginPage;
@@ -12,6 +10,8 @@ import java.io.File;
 
 public abstract class BaseTest {
     protected FirefoxDriver driver;
+    protected LoginPage loginPage;
+    protected ProductsPage productsPage;
 
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
@@ -35,9 +35,13 @@ public abstract class BaseTest {
         options.addPreference("browser.download.manager.showWhenStarting", false);
         options.addPreference("browser.download.ui.showAlertOnComplete", false);
         WebDriver driver = new FirefoxDriver(options);
+
+        loginPage = new LoginPage(driver);
+        productsPage = new ProductsPage(driver);
+
     }
 
-    @AfterTest
+    @AfterTest(alwaysRun = true)
     public void stopWebdriver(){
         driver.quit();
     }
