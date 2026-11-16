@@ -93,6 +93,9 @@ public class Lesson_18 {
         Assert.assertTrue(elementByNameXpath.isDisplayed());
         Assert.assertTrue(elementByClassNameXpath.isDisplayed());
         Assert.assertTrue(elementByTagNameXpath.isDisplayed());
+        Assert.assertTrue(elementByClass1.isDisplayed());
+        Assert.assertTrue(elementByClass2.isDisplayed());
+        Assert.assertTrue(elementByAtribute.isDisplayed());
         Assert.assertNotNull(firstOfType);
         Assert.assertNotNull(firstOfTypeX);
         Assert.assertNotNull(lastOfType);
