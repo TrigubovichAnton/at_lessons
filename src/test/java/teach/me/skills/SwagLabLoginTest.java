@@ -2,13 +2,13 @@ package teach.me.skills;
 
 import org.openqa.selenium.By;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import teach.me.skills.BaseTest;
 import teach.me.skills.pages.LoginPage;
 import teach.me.skills.pages.ProductsPage;
 
-public class LoginSwagLabsTest extends BaseTest {
+public class SwagLabLoginTest extends BaseTest {
 
     LoginPage loginPage;
     ProductsPage productsPage;
@@ -17,6 +17,11 @@ public class LoginSwagLabsTest extends BaseTest {
     public void initPages() {
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void close() {
+        driver.quit();
     }
 
     @Test(testName = "Тестирование функционала логин")
@@ -34,7 +39,7 @@ public class LoginSwagLabsTest extends BaseTest {
     }
 
     @Test
-    public void iframeTest(){
+    public void iframeTest() {
         driver.get("https://the-internet.herokuapp.com/iframe");
         driver.switchTo().frame(driver.findElement(By.id("mce_0_ifr")));
         System.out.println(driver.findElement(By.id("tinymce")).getText());

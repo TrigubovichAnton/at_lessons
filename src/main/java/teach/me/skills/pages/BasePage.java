@@ -1,7 +1,9 @@
-package org.example.bug.bug.pages;
+package teach.me.skills.pages;
+
 import org.openqa.selenium.WebDriver;
 
 public abstract class BasePage {
+
     protected WebDriver driver;
 
     public BasePage(WebDriver driver) {
