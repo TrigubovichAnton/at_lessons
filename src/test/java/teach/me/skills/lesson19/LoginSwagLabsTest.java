@@ -1,5 +1,8 @@
 package teach.me.skills.lesson19;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -8,6 +11,9 @@ import teach.me.skills.BaseTest;
 import teach.me.skills.pages.LoginPage;
 import teach.me.skills.pages.ProductsPage;
 
+@Epic("Epic: UI тестирование проекта Swag Labs")
+@Feature("Feature: Сервис логин страницы")
+@Story("Story: Тестирование функционала логирования")
 public class LoginSwagLabsTest extends BaseTest {
 
     LoginPage loginPage;
