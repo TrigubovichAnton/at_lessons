@@ -9,42 +9,38 @@ public class LoginPage extends BasePage{
     public By INPUT_PASSWORD = By.id("password");
     public By LOGIN_BUTTON = By.id("login-button");
 
+
     public LoginPage(WebDriver driver){
         super(driver);
-    }
-
-    public boolean isLoginPage(){
-        return driver.findElement(INPUT_LOGIN).isDisplayed();
     }
 
     public WebElement fieldLogin(){
         return driver.findElement(INPUT_LOGIN);
     }
-
     public WebElement fieldPassword(){
         return driver.findElement(INPUT_PASSWORD);
     }
-
     public WebElement buttonLogin(){
         return driver.findElement(LOGIN_BUTTON);
     }
 
-
+    //Метод входа в систему
     public void loginByUsernameAndPassword(String username, String password) {
-        fieldLogin().sendKeys(username);
-        fieldPassword().sendKeys(password);
-        buttonLogin().click();
+        sendKeysUsername(username);
+        sendKeysPassword(password);
+        clickOnLoginButton();
     }
 
+    //Метод ввода логина
     public void sendKeysUsername(String username) {
-        driver.findElement(INPUT_LOGIN).sendKeys(username);
+        fieldLogin().sendKeys(username);
     }
-
+    //Метод ввода пароля
     public void sendKeysPassword(String password) {
-        driver.findElement(INPUT_PASSWORD).sendKeys(password);
+        fieldPassword().sendKeys(password);
     }
-
+    //Метод клика по кнопку login
     public void clickOnLoginButton() {
-        driver.findElement(LOGIN_BUTTON).click();
+        buttonLogin().click();
     }
 }

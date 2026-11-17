@@ -1,5 +1,6 @@
 package teach.me.skills;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
@@ -39,8 +40,8 @@ public abstract class BaseTest {
         options.addPreference("browser.download.ui.showAlertOnComplete", false);
         driver = new FirefoxDriver(options);
         driver.manage().window().maximize();
-//        loginPage = new LoginPage(driver);
-//        productsPage = new ProductsPage(driver);
+        loginPage = new LoginPage(driver);
+        productsPage = new ProductsPage(driver);
     }
 
     @AfterMethod(alwaysRun = true)
@@ -48,6 +49,7 @@ public abstract class BaseTest {
         driver.quit();
     }
 
+    @Step("шаг 1")
     public void openPage(String pageUrl) {
         driver.get(pageUrl);
     }

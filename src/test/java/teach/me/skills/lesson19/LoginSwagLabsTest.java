@@ -15,8 +15,8 @@ public class LoginSwagLabsTest extends BaseTest {
 
     @BeforeMethod
     public void initPages() {
-//        loginPage = new LoginPage(getDriver());
-//        productsPage = new ProductsPage(getDriver());
+        loginPage = new LoginPage(driver);
+        productsPage = new ProductsPage(driver);
     }
 
     @Test(testName = "Тестирование функционала логин")

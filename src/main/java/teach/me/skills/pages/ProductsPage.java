@@ -14,6 +14,10 @@ public class ProductsPage extends BasePage{
     private By LOGOUT_IN_BURGER_MENU = By.cssSelector("#logout_sidebar_link");
     private By BUTTON_ADD_REMOVE = By.xpath("//a[@id='item_4_title_link']/ancestor::div[@class='inventory_item_description']//button");
     private By SHOPING_CART_CONTAINER = By.cssSelector(".shopping_cart_link");
+    private By PRODUCT_SORT_CONTAINER = By.cssSelector(".product_sort_container");
+
+    private By PRICE_ONE = By.xpath("(//div[@class='inventory_item_price'])[1]");
+    private By PRICE_TWO = By.xpath("(//div[@class='inventory_item_price'])[2]");
 
 
     public WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -36,5 +40,15 @@ public class ProductsPage extends BasePage{
     }
     public WebElement shopingCartContainerElement(){
         return driver.findElement(SHOPING_CART_CONTAINER);
+    }
+    public WebElement prodectSortContainerElement(){
+        return driver.findElement(PRODUCT_SORT_CONTAINER);
+    }
+
+    public WebElement priceOneElement(){
+        return driver.findElement(PRICE_ONE);
+    }
+    public WebElement priceTwoElement(){
+        return driver.findElement(PRICE_TWO);
     }
 }
