@@ -1,5 +1,6 @@
 package teach.me.skills.lesson22;
 
+import org.assertj.core.api.SoftAssertions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
@@ -65,5 +66,14 @@ public class Lesson22Test extends BaseTest {
         softAssert.assertNotNull(checkbox1.getAttribute("checked"), "Чекбокс1 должен быть не выбран");
         softAssert.assertEquals(checkbox2.getAttribute("checked"), "false", "Чекбокс2 должен быть выбран");
         softAssert.assertAll();
+
+        SoftAssertions.assertSoftly(softAssertions -> {
+            softAssertions.assertThat(checkbox1.getAttribute("checked"))
+                    .as("Чекбокс1 должен быть не выбран")
+                    .isNotNull();
+            softAssertions.assertThat(checkbox2.getAttribute("checked"))
+                    .as("Чекбокс2 должен быть выбран")
+                    .isEqualTo("false");
+        });
     }
 }
