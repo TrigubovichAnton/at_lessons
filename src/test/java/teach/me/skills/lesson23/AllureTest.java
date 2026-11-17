@@ -40,10 +40,14 @@ public class AllureTest extends BaseTest {
                 password = "secret_sauce";
 
         openPage(SWAG_LABS_LOGIN_PAGE_URL);
-        Allure.step("Производим логирование пользователя с username: " + username);
         loginPage.loginByUsernameAndPassword(username, password);
 
-        Allure.step("Проводим проверку что станица Products открыта");
+//        Allure.step("Проводим проверку что станица Products открыта");
+       assertF();
+    }
+
+    @Step("Проводим проверку что станица Products открыта")
+    public void assertF(){
         Assert.assertFalse(
                 productsPage.isHeaderLabelDisplayed(),
                 "Хэдер лэйбл должен присутствовать на странице"
