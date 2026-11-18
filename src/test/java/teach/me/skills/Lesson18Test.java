@@ -3,49 +3,35 @@ package teach.me.skills;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 public class Lesson18Test {
 
+    private ChromeDriver driver;
+
+    @BeforeMethod
+    public void openBrowser() {
+        driver = new ChromeDriver();
+        driver.get("https://www.saucedemo.com/");
+    }
+
+    @AfterMethod
+    public void closeBrowser() {
+        driver.quit();
+    }
+
     @Test
     public void locatorsTest() {
-        ChromeDriver driver = new ChromeDriver();
-        driver.get("https://www.saucedemo.com/");
+        WebElement elementById = driver.findElement(By.id("user-name"));
+        WebElement elementByName = driver.findElement(By.name("user-name"));
+        WebElement elementByClassName = driver.findElement(By.className("login_logo"));
+        WebElement elementByTagName = driver.findElement(By.tagName("input"));
 
-        WebElement elementById = driver.findElement(By.id("elementId"));
-        WebElement elementByName = driver.findElement(By.name("elementName"));
-        WebElement elementByClassName = driver.findElement(By.className("className"));
-        WebElement elementByTagName = driver.findElement(By.tagName("tagName"));
-
-        WebElement elementByIdCss = driver.findElement(By.cssSelector("#elementId"));
-//1)
-//        o .class1.class2
-//        o .class1 .class2   ----- element -> element
-//        o tagname.class
-//        o [attribute=value]
-
-//2)
-//        o [attribute~=value] - поиск по частичному совпадению через пробел
-//        o [attribute|=value] - поиск по части атрибута после которого идет '-' (тире)
-//        o [attribute^=value] - поиск по началу атрибута
-//        o [attribute$=value] - поиск по окончанию атрибута
-//        o [attribute*=value] - поиск по частичному совпадению
-//        //*[contains(@attribute,value)] - //*[contains(@id,'elementId')]
-//        //*[starts-with(@attribute,value)] - //*[start-with(@id,'elem')] || //*[substring-after(@id,'elem')]
-//        //*[substring-before(@attribute,value)] - //*[substring-before(@id,'tId')]
-
-//3) Поиск по позиции (ТОЛЬКО внутри одного элемента)
-//      .className:first-of-type            Поиск первого элемента //br[1]
-//      .className:last-of-type             Поиск последнего элемента //br[last()]
-//      .className:nth-of-type(1)           Поиск по индексу //br[3]
-//      .className:nth-last-of-type(1)      Поиск по индексу с конца //br[last()]
-
-// Поиск по тексту
-//        //*[text()='secret']
-//        //*[contains(text(),'secret')]
-
-// Поиск вверх по древу html
-//        //div/.. - найти родителя div
-//        //div/ancestor::* - найти все элементы выше div
+        WebElement elementByTwoClasses = driver.findElement(By.cssSelector(".input_error.form_input"));
+        WebElement elementByNestedClasses = driver.findElement(By.cssSelector(".login_wrapper .login_logo"));
+        WebElement elementByTagAndClass = driver.findElement(By.cssSelector("input.form_input"));
+        WebElement elementByAttribute = driver.findElement(By.cssSelector("[data-test='username']"));
     }
 }
