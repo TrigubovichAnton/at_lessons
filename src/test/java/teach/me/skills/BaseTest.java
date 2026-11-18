@@ -7,6 +7,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import teach.me.skills.pages.LoginPage;
 
 import java.io.File;
 import java.time.Duration;
@@ -16,6 +17,7 @@ import java.util.Map;
 public abstract class BaseTest {
 
     private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
+    protected WebDriver driver;
 
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
@@ -35,7 +37,7 @@ public abstract class BaseTest {
         expOptions.put("plugins.always_open_pdf_externally", true);
         expOptions.put("profile.password_manager_leak_detection", false);
         chromeOptions.setExperimentalOption("prefs", expOptions);
-        WebDriver driver = new ChromeDriver(chromeOptions);
+        driver = new ChromeDriver(chromeOptions);
         driverThreadLocal.set(driver);
         getDriver().manage().window().maximize();
         getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
@@ -52,6 +54,11 @@ public abstract class BaseTest {
 
     public void openPage(String pageUrl) {
         getDriver().get(pageUrl);
+    }
+
+    public void loginAsStandardUser() {
+        openPage(SWAG_LABS_LOGIN_PAGE_URL);
+        new LoginPage(getDriver()).loginByUsernameAndPassword("standard_user", "secret_sauce");
     }
 
     private String getPathToDownloadsFolder() {
