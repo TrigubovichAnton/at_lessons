@@ -86,9 +86,10 @@ public class Lesson20 extends BaseTest {
         String text2 = driver.findElement(By.id("uploaded-files")).getText();
 
         //Почему-то SoftAssert проходит без ошибок, хотя должен был упасть на проверке имени файла
-//        SoftAssert softAssert = new SoftAssert();
-//        softAssert.assertEquals(text1, "File Uploaded!");
-//        softAssert.assertEquals(text2, "1report.txtz");
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertEquals(text1, "File Uploaded!");
+        softAssert.assertEquals(text2, "1report.txtz");
+        softAssert.assertAll();
 
         Assert.assertEquals(text1, "File Uploaded!");
         Assert.assertEquals(text2, "report.txt");
