@@ -1,4 +1,4 @@
-package tach.me.skills.homework19.BaseTest;
+package teach.me.skills;
 
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.AfterTest;

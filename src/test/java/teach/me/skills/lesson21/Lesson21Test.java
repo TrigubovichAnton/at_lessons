@@ -1,9 +1,9 @@
-package tach.me.skills.lesson21;
+package teach.me.skills.lesson21;
 
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import tach.me.skills.homework19.BaseTest.BaseTest;
+import teach.me.skills.BaseTest;
 import teach.me.skills.pages.LoginPage;
 import teach.me.skills.pages.ProductsPage;
 
