@@ -1,4 +1,4 @@
-package teach.me.skills;
+package teach.me.skills.lesson20;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.chrome.ChromeDriver;

@@ -15,12 +15,14 @@ import java.util.Map;
 
 public abstract class BaseTest {
 
+    protected ChromeDriver driver;
 
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
-    public String THE_INTERNET_PAGE_URL = "https://the-internet.herokuapp.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
 
+    @BeforeMethod
     public void init() {
+        System.out.println(getPathToDownloadsFolder());
         ChromeOptions chromeOptions = new ChromeOptions();
         Map<String, Object> expOptions = new HashMap<>();
         expOptions.put("download.default_directory", getPathToDownloadsFolder());
@@ -29,12 +31,19 @@ public abstract class BaseTest {
         expOptions.put("plugins.always_open_pdf_externally", true);
         expOptions.put("profile.password_manager_leak_detection", false);
         chromeOptions.setExperimentalOption("prefs", expOptions);
+        driver = new ChromeDriver(chromeOptions);
+        driver.manage().window().maximize();
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     }
 
+    @AfterMethod
     public void closeBrowser() {
+        driver.quit();
     }
 
     public void openPage(String pageUrl) {
+        driver.get(pageUrl);
     }
 
     private String getPathToDownloadsFolder() {

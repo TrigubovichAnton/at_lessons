@@ -1,9 +1,11 @@
-package teach.me.skills;
+package teach.me.skills.lesson19;
 
+import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import teach.me.skills.BaseTest;
 import teach.me.skills.pages.CartPage;
 import teach.me.skills.pages.LoginPage;
 import teach.me.skills.pages.ProductsPage;
@@ -18,6 +20,7 @@ public class SmokeTest extends BaseTest {
 
     @BeforeMethod
     public void initPages() {
+        WebDriver driver;
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
         cartPage = new CartPage(driver);
