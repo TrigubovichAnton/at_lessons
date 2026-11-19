@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 public class ProductsPage extends BasePage {
 
     private By HEADER_LABEL = By.cssSelector(".header_label");
+    public By SORT_CONTAINER = By.className("product_sort_container");
 
     public ProductsPage(WebDriver driver) {
         super(driver);
@@ -14,4 +15,5 @@ public class ProductsPage extends BasePage {
     public boolean isHeaderLabelDisplayed() {
         return driver.findElement(HEADER_LABEL).isDisplayed();
     }
+
 }

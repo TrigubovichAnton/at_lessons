@@ -1,9 +1,11 @@
 package teach.me.skills;
 
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.safari.SafariDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import teach.me.skills.pages.LoginPage;
@@ -14,8 +16,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class BaseTest {
-    protected WebDriver driver;
+    private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
+
     public String SWAG_LABS_LOADING_PAGE_URL = "https://www.saucedemo.com";
+    public String SWAG_LABS_PRODUCTS_PAGE_URL = SWAG_LABS_LOADING_PAGE_URL + "/inventory.html";
+
+    public WebDriver getDriver() {
+        return driverThreadLocal.get();
+    }
 
     @BeforeMethod
     public void init() {
@@ -28,18 +36,34 @@ public class BaseTest {
         options.addArguments("--remote-allow-origins=*"); // Защита от ошибок WebSocket
         options.addArguments("--start-maximized");
 
-        driver = new ChromeDriver(options);
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        WebDriver driver = new ChromeDriver(options);
+        driverThreadLocal.set(driver);
+        getDriver().manage().window().maximize();
+        getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
     @AfterMethod(alwaysRun = true)
     public void closeBrowser() {
-        if (driver != null)
-            driver.quit();
+        if (getDriver() != null) {
+            getDriver().quit();
+            driverThreadLocal.remove();
+        }
     }
 
     public void openPage(String URL){
-        driver.get(URL);
+        getDriver().get(URL);
+    }
+
+    public static void waitForJQueryAjax(WebDriver driver) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+        wait.until(webDriver -> {
+            JavascriptExecutor js = (JavascriptExecutor) webDriver;
+            // Проверяем, загружен ли jQuery, и равны ли активные запросы нулю
+            return (Boolean) js.executeScript(
+                    "return (window.jQuery !== undefined) && (jQuery.active === 0);"
+            );
+        });
     }
 }
