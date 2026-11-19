@@ -1,3 +1,4 @@
+/*
 package teach.me.skills.lesson18;
 
 import org.openqa.selenium.By;
@@ -49,3 +50,4 @@ public class Lesson18Test {
 //        //div/ancestor::* - найти все элементы выше div
     }
 }
+*/

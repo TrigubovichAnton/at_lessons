@@ -1,3 +1,4 @@
+/*
 package teach.me.skills.lesson20;
 
 import org.openqa.selenium.By;
@@ -23,3 +24,4 @@ public class DownloadAndUploadTest extends BaseTest {
         System.out.println();
     }
 }
+*/

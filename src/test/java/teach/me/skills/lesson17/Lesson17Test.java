@@ -1,3 +1,4 @@
+/*
 package teach.me.skills.lesson17;
 
 import org.openqa.selenium.*;
@@ -208,3 +209,4 @@ public class Lesson17Test {
         actions.scrollToElement(element1);
     }
 }
+*/

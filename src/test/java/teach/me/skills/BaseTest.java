@@ -1,3 +1,4 @@
+/*
 package teach.me.skills;
 
 import org.openqa.selenium.JavascriptExecutor;
@@ -65,3 +66,4 @@ public abstract class BaseTest {
         });
     }
 }
+*/

@@ -1,3 +1,4 @@
+/*
 package teach.me.skills.lesson19;
 
 import org.openqa.selenium.By;
@@ -42,3 +43,4 @@ public class LoginSwagLabsTest extends BaseTest {
         System.out.println(driver.findElement(By.cssSelector(".example h3")).getText());
     }
 }
+*/

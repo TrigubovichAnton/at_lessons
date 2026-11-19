@@ -18,26 +18,23 @@ public class Enable {
 
     @BeforeMethod
     public void open() {
-        ChromeDriver driver = new ChromeDriver();
+        driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.get("https://the-internet.herokuapp.com/dynamic_controls");
     }
 
     @Test
     public void enableDisableTest() {
-
         WebElement input = driver.findElement(By.cssSelector("[id='input-example'] input"));
 
-        Assert.assertFalse(input.isDisplayed(), "поле должно быть disabled");
+        Assert.assertFalse(input.isEnabled(), "поле должно быть disabled");
         driver.findElement(By.cssSelector("[id='input-example'] button")).click();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(7));
         wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("[id='input-example'] input")));
         Assert.assertTrue(input.isEnabled(), "Поле должно быть enable");
-
-
     }
 
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void exit() {
         driver.quit();
     }

@@ -1,5 +1,8 @@
 package lesson.Test19.Homework19Test;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 import lesson.Test19.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -7,6 +10,10 @@ import org.testng.annotations.Test;
 import pages.BasketPage;
 import pages.LoginPage;
 import pages.ProductsPage;
+
+@Epic("Epic: UI тестирование проекта Swag Labs")
+@Feature("Feature: сервис продуктовой страницы")
+@Story("Story: тестирование функционала корзины")
 
 public class autoTest extends BaseTest {
 

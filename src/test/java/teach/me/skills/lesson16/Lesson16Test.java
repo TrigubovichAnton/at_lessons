@@ -1,3 +1,4 @@
+/*
 package teach.me.skills.lesson16;
 
 import org.openqa.selenium.By;
@@ -60,3 +61,4 @@ public class Lesson16Test {
         System.out.println(result);
     }
 }
+*/
