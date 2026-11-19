@@ -1,5 +1,6 @@
 package org.example.bug.bug.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -12,6 +13,7 @@ public class LoginPage {
     public LoginPage(WebDriver driver) {
         this.driver = driver;
     }
+    @Step("Производим логирование пользователя")
     public void loginByUsernameAndPawword(String username,String password){
 driver.findElement(INPUT_LOGIN).sendKeys(username);
 driver.findElement(INPUT_PASSWORD).sendKeys(password);
