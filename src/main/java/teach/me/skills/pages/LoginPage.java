@@ -13,6 +13,11 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
+    @Override
+    public void waitPageObject() {
+    }
+
+
     public boolean isLoginPage() {
         return driver.findElement(INPUT_LOGIN).isDisplayed();
     }
@@ -21,6 +26,16 @@ public class LoginPage extends BasePage {
         sendKeysUsername(username);
         sendKeysPassword(password);
         clickOnLoginButton();
+    }
+
+    public LoginPage sendUsername(String username){
+        driver.findElement(INPUT_LOGIN).sendKeys(username);
+        return this;
+    }
+
+    public LoginPage sendPassword(String password){
+        driver.findElement(INPUT_PASSWORD).sendKeys(password);
+        return this;
     }
 
     public void sendKeysUsername(String username) {
