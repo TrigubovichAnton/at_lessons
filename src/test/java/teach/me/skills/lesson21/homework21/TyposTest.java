@@ -6,7 +6,7 @@ import org.testng.asserts.SoftAssert;
 import teach.me.skills.BaseTest;
 
 public class TyposTest extends BaseTest {
-
+    //Тест запуститься 3 раза
     @Test(retryAnalyzer = RetryAnalyzer.class)
     public void typosTest(){
         openPage("https://the-internet.herokuapp.com/typos");

@@ -16,14 +16,16 @@ public class ParamTest {
     LoginPage loginPage1 = new LoginPage(driver);
     ProductsPage productsPage1 = new ProductsPage(driver);
 
+    //Создаем Steam со списком пользователей
     static Stream<String> logins() {
         return Stream.of("standard_user", "problem_user", "standard_user");
     }
 
+    //Данный тест будет запушен 3 раза с разными пользователями
     @ParameterizedTest
+    //Передаем метод, в котором перечислили все пользователи
     @MethodSource("logins")
     public void loginInSwag(String login) {
-
         String password = "secret_sauce";
         driver.get("https://www.saucedemo.com/");
         loginPage1.fieldLogin().sendKeys(login);
@@ -34,8 +36,6 @@ public class ParamTest {
                 productsPage1.isHeaderLaberDisplayed(),
                 "Хэдер лэйбл должен присутствовать на странице"
         );
-
-
     }
 
     @AfterEach

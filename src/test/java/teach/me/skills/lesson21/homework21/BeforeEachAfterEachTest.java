@@ -18,9 +18,10 @@ public class BeforeEachAfterEachTest extends BaseTest {
     LoginPage loginPage1 = new LoginPage(driver);
     ProductsPage productsPage1 = new ProductsPage(driver);
 
+    //BeforeEach запускается перед каждым тестом
     @BeforeEach
     public void loginInSwag() {
-
+        //Здесь все стандартно. Этот кусок кода используется везде
         String username = "standard_user";
         String password = "secret_sauce";
         driver.get("https://www.saucedemo.com/");
@@ -32,6 +33,7 @@ public class BeforeEachAfterEachTest extends BaseTest {
                 productsPage1.isHeaderLaberDisplayed(),
                 "Хэдер лэйбл должен присутствовать на странице"
         );
+        //Создаем cookie для того, что бы не выполнять логин каждый раз
         Cookie fixedCookie = new Cookie.Builder("session-username", "standard_user")
                 .domain("www.saucedemo.com") // Укажите ваш домен
                 .path("/")
@@ -39,12 +41,13 @@ public class BeforeEachAfterEachTest extends BaseTest {
                 .sameSite("None")    // Оставляем SameSite=None, так как он нужен для кросс-сайта
                 .build();
 
-// Теперь добавляем исправленный cookie
+        //Добавляем созданный cookie
         driver.manage().addCookie(fixedCookie);
     }
 
     @Test
     public void aboutPageTest() {
+        //Открываем нужную страницу, без логина и пароля
         driver.navigate().to("https://www.saucedemo.com/inventory.html");
         productsPage1.wait.until(ExpectedConditions.visibilityOf(productsPage1.burgerMenuElement()));
         productsPage1.burgerMenuElement().click();

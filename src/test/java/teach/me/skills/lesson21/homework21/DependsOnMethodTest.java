@@ -20,6 +20,7 @@ public class DependsOnMethodTest extends BaseTest {
         );
     }
 
+    //dependsOnMethods указываем зависимый тест, без которого текущий тест не запуститься
     @Test(testName = "Добавление продукта в корзину", dependsOnMethods = {"loginTest"})
     public void addProductTest() {
         String username = "standard_user";
@@ -32,6 +33,7 @@ public class DependsOnMethodTest extends BaseTest {
         productsPage.buttonAddRemoveElement().click();
     }
 
+    //dependsOnMethods указываем зависимый тест, без которого текущий тест не запуститься
     @Test(testName = "Удаление продукта из корзины", dependsOnMethods = {"addProductTest"})
     public void removeProdectTest() {
         String username = "standard_user";
@@ -47,6 +49,7 @@ public class DependsOnMethodTest extends BaseTest {
         productsPage.buttonAddRemoveElement().click();
     }
 
+    //dependsOnMethods указываем зависимые тесты, без которых текущий тест не запуститься
     @Test(testName = "Проверка логаута", dependsOnMethods = {"loginTest", "addProductTest", "removeProdectTest"})
     public void logoutTest() {
         String username = "standard_user";
