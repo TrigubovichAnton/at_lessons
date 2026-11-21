@@ -14,7 +14,6 @@ import java.io.File;
 
 public abstract class BaseTest {
     protected FirefoxDriver driver;
-    protected BasePage basePage;
     protected LoginPage loginPage;
     protected ProductsPage productsPage;
 
@@ -24,7 +23,6 @@ public abstract class BaseTest {
 
     @BeforeMethod
     public void runWebdriver(){
-        //driver = new FirefoxDriver();
 
         FirefoxOptions options = new FirefoxOptions();
         options.addPreference("browser.download.folderList", 2);
@@ -33,14 +31,14 @@ public abstract class BaseTest {
 
 // Передаем абсолютный путь к папке скачивания
         options.addPreference("browser.download.dir", downloads.getAbsolutePath());
-        System.out.println(downloads.getAbsolutePath());
+
 // Скрываем окно со списком загрузок при старте скачивания
         options.addPreference("browser.download.manager.showWhenStarting", false);
         options.addPreference("browser.download.ui.showAlertOnComplete", false);
         driver = new FirefoxDriver(options);
         driver.manage().window().maximize();
-//        loginPage = new LoginPage(driver);
-//        productsPage = new ProductsPage(driver);
+        loginPage = new LoginPage(driver);
+        productsPage = new ProductsPage(driver);
     }
 
     @AfterMethod(alwaysRun = true)

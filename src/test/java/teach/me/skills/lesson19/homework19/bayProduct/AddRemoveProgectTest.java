@@ -11,6 +11,7 @@ public class AddRemoveProgectTest extends BaseTest {
     public void addProductTest() {
         String username = "standard_user";
         String password = "secret_sauce";
+        openPage(SWAG_LABS_LOGIN_PAGE_URL);
         loginPage.loginByUsernameAndPassword(username, password);
 
         Assert.assertTrue(productsPage.buttonAddRemoveElement().isDisplayed(), "Кнопка должна отображаться на странице");
@@ -24,6 +25,7 @@ public class AddRemoveProgectTest extends BaseTest {
         String username = "standard_user";
         String password = "secret_sauce";
         //Выполняем вход в систему
+        openPage(SWAG_LABS_LOGIN_PAGE_URL);
         loginPage.loginByUsernameAndPassword(username, password);
 
         Assert.assertTrue(productsPage.buttonAddRemoveElement().isDisplayed(), "Кнопка должна отображаться на странице");
@@ -44,5 +46,6 @@ public class AddRemoveProgectTest extends BaseTest {
         softAssert.assertEquals(productsPage.buttonAddRemoveElement().getText(), expected1);
         //Проверяем значение атрибута который относитсяк корзине
         softAssert.assertEquals(productsPage.shopingCartContainerElement().getAttribute(attribute), expected2);
+        softAssert.assertAll();
     }
 }

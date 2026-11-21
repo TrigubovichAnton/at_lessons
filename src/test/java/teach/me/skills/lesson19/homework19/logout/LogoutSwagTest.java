@@ -18,9 +18,9 @@ public class LogoutSwagTest extends BaseTest {
         //Нажимаем на кнопку меню
         productsPage.burgerMenuElement().click();
         //Ожидаем элемент не более 10 секунд
-        productsPage.wait.until(ExpectedConditions.visibilityOf(productsPage.LogoutInBurgerMenuElement()));
+        productsPage.wait.until(ExpectedConditions.visibilityOf(productsPage.logoutInBurgerMenuElement()));
 
-        productsPage.LogoutInBurgerMenuElement().click();
+        productsPage.logoutInBurgerMenuElement().click();
 
         Assert.assertTrue(loginPage.buttonLogin().isDisplayed(), "Кнопка logout должна отображаться на странице");
     }

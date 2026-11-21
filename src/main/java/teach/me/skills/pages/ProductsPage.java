@@ -12,6 +12,7 @@ public class ProductsPage extends BasePage{
     private By HEADER_LABEL = By.cssSelector(".header_label");
     private By BURGER_MENU = By.cssSelector("#react-burger-menu-btn");
     private By LOGOUT_IN_BURGER_MENU = By.cssSelector("#logout_sidebar_link");
+    private By ABOUT_IN_BURGER_MENU = By.cssSelector("#about_sidebar_link");
     private By BUTTON_ADD_REMOVE = By.xpath("//a[@id='item_4_title_link']/ancestor::div[@class='inventory_item_description']//button");
     private By SHOPING_CART_CONTAINER = By.cssSelector(".shopping_cart_link");
 
@@ -28,8 +29,10 @@ public class ProductsPage extends BasePage{
     public WebElement burgerMenuElement(){
         return driver.findElement(BURGER_MENU);
     }
-    public WebElement LogoutInBurgerMenuElement(){
+    public WebElement logoutInBurgerMenuElement(){
         return driver.findElement(LOGOUT_IN_BURGER_MENU);
+    }
+    public WebElement aboutInBurgerMenuElement(){return driver.findElement(ABOUT_IN_BURGER_MENU);
     }
     public WebElement buttonAddRemoveElement(){
         return driver.findElement(BUTTON_ADD_REMOVE);
