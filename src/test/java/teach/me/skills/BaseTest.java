@@ -22,6 +22,7 @@ public abstract class BaseTest {
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
     public String relativePath = "src/test/resources/downloads";
 
+
     @BeforeMethod
     public void runWebdriver(){
         //driver = new FirefoxDriver();

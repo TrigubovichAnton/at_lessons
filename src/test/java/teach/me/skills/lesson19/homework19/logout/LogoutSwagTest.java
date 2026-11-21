@@ -18,7 +18,7 @@ public class LogoutSwagTest extends BaseTest {
         //Нажимаем на кнопку меню
         productsPage.burgerMenuElement().click();
         //Ожидаем элемент не более 10 секунд
-        productsPage.wait.until(ExpectedConditions.visibilityOf(productsPage.LogoutInBurgerMenuElement()));
+//        productsPage.wait.until(ExpectedConditions.visibilityOf(productsPage.LogoutInBurgerMenuElement()));
 
         productsPage.LogoutInBurgerMenuElement().click();
 
