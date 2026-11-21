@@ -22,7 +22,8 @@ public class Lesson21Test extends BaseTest {
                 "Хэдер лэйбл должен присутствовать на странице"
         );
     }
-    @DataProvider (name = "dataProviderUsernamePassword")
+
+    @DataProvider(name = "dataProviderUsernamePassword")
     public Object[][] dataProviderUsernamePassword(){
         return new Object[][]{
                 {"standard_user", "secret_sauce"},
