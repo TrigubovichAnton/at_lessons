@@ -1,4 +1,4 @@
-package teach.me.skills.homework19.login;
+package teach.me.skills.lesson19.homework19.login;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
