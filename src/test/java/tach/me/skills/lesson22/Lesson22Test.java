@@ -15,6 +15,6 @@ public class Lesson22Test extends BaseTest {
     public void softAssertTest(){
         openPage(THE_INTERNET_PAGE_URL);
         SoftAssert softAssert = new SoftAssert();
-
+        //Комментарий
     }
 }
