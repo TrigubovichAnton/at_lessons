@@ -1,10 +1,10 @@
-package tach.me.skills.homework19.login;
+package teach.me.skills.homework19.login;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import tach.me.skills.homework19.BaseTest.BaseTest;
+import teach.me.skills.BaseTest;
 
-public class LoginSwag extends BaseTest {
+public class LoginSwagTest extends BaseTest {
 
     @Test(testName = "Тестирование функционала логин")
     public void loginTest() {

@@ -39,6 +39,11 @@ public abstract class BaseTest {
         }
     }
 
+    @AfterTest(alwaysRun = true)
+    public void stopWebdriver(){
+        driver.quit();
+    }
+
     public void openPage(String pageUrl) {
         driver.get(pageUrl);
     }
