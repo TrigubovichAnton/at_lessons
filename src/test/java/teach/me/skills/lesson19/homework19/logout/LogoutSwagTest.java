@@ -1,4 +1,4 @@
-package teach.me.skills.homework19.logout;
+package teach.me.skills.lesson19.homework19.logout;
 
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;

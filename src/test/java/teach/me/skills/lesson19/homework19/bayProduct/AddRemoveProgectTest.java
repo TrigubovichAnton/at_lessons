@@ -1,4 +1,4 @@
-package teach.me.skills.homework19.bayProduct;
+package teach.me.skills.lesson19.homework19.bayProduct;
 
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
