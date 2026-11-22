@@ -7,12 +7,16 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
+import teach.me.skills.dto.ProductDTO;
+import teach.me.skills.lesson23.AllureTestNgListener;
 
 import java.io.File;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
+@Listeners(AllureTestNgListener.class)
 public abstract class BaseTest {
 
     private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
@@ -21,7 +25,7 @@ public abstract class BaseTest {
     public String THE_INTERNET_PAGE_URL = "https://the-internet.herokuapp.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
 
-    public WebDriver getDriver() {
+    public static WebDriver getDriver() {
         return driverThreadLocal.get();
     }
 
@@ -72,5 +76,16 @@ public abstract class BaseTest {
                     "return (window.jQuery !== undefined) && (jQuery.active === 0);"
             );
         });
+    }
+
+    public ProductDTO getProductForTest(){
+//        return new ProductDTO("Sauce Labs Backpack",
+//                "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.",
+//                "$29.99");
+        return new ProductDTO.Builder()
+                .productName("Sauce Labs Backpack")
+                .productDescription("carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.")
+                .productPrice("$29.99")
+                .build();
     }
 }

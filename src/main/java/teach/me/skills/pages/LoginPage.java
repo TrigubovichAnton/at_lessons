@@ -8,14 +8,17 @@ import org.openqa.selenium.WebDriver;
 
 public class LoginPage extends BasePage {
 
-    public LoginPage(WebDriver driver) {
-        super(driver);
-    }
-
     private By INPUT_LOGIN = By.id("user-name");
     private By INPUT_PASSWORD = By.id("password");
     private By LOGIN_BUTTON = By.name("login-button");
 
+    public LoginPage(WebDriver driver) {
+        super(driver);
+    }
+
+    @Override
+    public void waitPageOpen() {
+    }
 
     public boolean isLoginPage() {
         return driver.findElement(INPUT_LOGIN).isDisplayed();
@@ -28,15 +31,26 @@ public class LoginPage extends BasePage {
         driver.findElement(LOGIN_BUTTON).click();
     }
 
+    public LoginPage sendLogin(String username) {
+        driver.findElement(INPUT_LOGIN).sendKeys(username);
+        return this;
+    }
+
+    public LoginPage sendPassword(String password) {
+        driver.findElement(INPUT_PASSWORD).sendKeys(password);
+        return this;
+    }
+
+    public LoginPage clickOnLoginButton() {
+        driver.findElement(LOGIN_BUTTON).click();
+        return this;
+    }
+
     public void sendKeysUsername(String username) {
         driver.findElement(INPUT_LOGIN).sendKeys(username);
     }
 
     public void sendKeysPassword(String password) {
         driver.findElement(INPUT_PASSWORD).sendKeys(password);
-    }
-
-    public void clickOnLoginButton() {
-        driver.findElement(LOGIN_BUTTON).click();
     }
 }

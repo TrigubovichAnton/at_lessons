@@ -34,7 +34,6 @@ public class AllureTest extends BaseTest {
     @Link(name = "Страница сайта", url = "https://www.saucedemo.com/")
     @Issue("BUG-11")
     @TmsLink("TC-11")
-    @Attachment
     public void loginTest() {
         String username = "standard_user",
                 password = "secret_sauce";
