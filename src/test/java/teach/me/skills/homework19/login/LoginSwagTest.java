@@ -9,7 +9,7 @@ public class LoginSwagTest extends BaseTest {
     @Test(testName = "Тестирование функционала логин")
     public void loginTest() {
         String username = "standard_user";
-        String   password = "secret_sauce";
+        String password = "secret_sauce";
 
         openPage(SWAG_LABS_LOGIN_PAGE_URL);
         loginPage.loginByUsernameAndPassword(username, password);
