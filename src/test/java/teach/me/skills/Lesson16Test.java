@@ -1,4 +1,4 @@
-package tach.me.skills;
+package teach.me.skills;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
