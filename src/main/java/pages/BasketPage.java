@@ -12,6 +12,10 @@ public class BasketPage extends BasePage {
         super(driver);
     }
 
+    @Override
+    public void waitPageOpen(){
+    }
+
     public void addProduct() {
         driver.findElement(ADD_TO_CART).click();
         driver.findElement(BASKET_ICON).click();

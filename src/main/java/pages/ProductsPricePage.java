@@ -17,6 +17,10 @@ public class ProductsPricePage extends BasePage{
         super(driver);
     }
 
+    @Override
+    public void waitPageOpen(){
+    }
+
     public void sortPriceHighLow() {
         WebElement dropdownElement = driver.findElement(sortDropdown);
         Select select = new Select(dropdownElement);

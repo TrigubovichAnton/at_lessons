@@ -1,7 +1,14 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.testng.Assert;
+
+import java.util.List;
+
 
 public class ProductsPage extends BasePage {
 
@@ -11,7 +18,36 @@ public class ProductsPage extends BasePage {
         super(driver);
     }
 
+    @Override
+    public void waitPageOpen(){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(HEADER_LABEL));
+    }
+
     public boolean isHeaderLabelDisplayed() {
         return driver.findElement(HEADER_LABEL).isDisplayed();
+    }
+
+    public void verifyProductByName(String productName, String productDescription, String productPrice, String productButtonText){
+        List<WebElement> products = driver.findElements(By.className("inventory_item"));
+        products.getFirst().findElement(By.className("inventory_item_name"));
+        WebElement foundProduct = products.stream()
+                .filter(webElement -> webElement
+                        .findElement(By.className("inventory_item_name"))
+                        .getText()
+                        .equals(productName))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException("Не найден продукт с таким именем: " + productName));
+        String actualProductName = foundProduct.findElement(By.className("inventory_item_name")).getText();
+        String actualProductDesc = foundProduct.findElement(By.className("inventory_item_desc")).getText();
+        String actualProductPrice = foundProduct.findElement(By.className("inventory_item_price")).getText();
+        boolean isProductImgDisplayed = foundProduct.findElement(By.className("inventory_item_img")).isDisplayed();
+        String actualProductButtonText = foundProduct.findElement(By.tagName("button")).getText();
+        Assert.assertEquals(actualProductName, productName, "Название продукта должно быть верным.");
+        Assert.assertEquals(actualProductDesc, productDescription, "Описание продукта должно быть верным.");
+        Assert.assertEquals(actualProductPrice, productPrice, "Цена продукта должно быть верной.");
+        Assert.assertTrue(isProductImgDisplayed, "Картинка продукта должна отображаться.");
+        Assert.assertEquals(actualProductButtonText, actualProductButtonText, "Текст кнопки продукта должен быть верным.");
+
+
     }
 }
