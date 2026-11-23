@@ -1,5 +1,6 @@
 package lesson23;
 
+import io.qameta.allure.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -12,6 +13,10 @@ import teach.me.skills.pages.LoginPage;
 
 import java.util.List;
 
+@Epic("UI тестирование проекта Swag Labs")
+@Feature("Сервис продуктовой страница")
+@Story("Тестирование функционала фильтрации продуктов")
+
 public class AllureTest {
     WebDriver driver;
 
@@ -21,7 +26,19 @@ public class AllureTest {
             driver.quit();
         }
     }
-    @Test
+    @Test(testName = "Тестирование функционала логин", description = "Тестирование функционала логин")
+    @Description("""
+            Теcткейс: Страница Products. Сортировка по убыванию цены.\n" +
+            "Предусловия: Залогиниться пользователем.\n" +
+            "1) На странице Products изменить сортировку продуктов на сортировку по убыванию цены.\n" +
+            "2) Проверить что цена 1го продукта больше цены 2го продукта"
+            """)
+    @Severity(SeverityLevel.BLOCKER)
+    @Owner("Акулич Мария")
+    @Link(name = "Страница сайта", url = "https://www.saucedemo.com/")
+    @Issue("BUG-11")
+    @TmsLink("TC-11")
+    @Attachment
     public void loginUser() {
 
         driver = new ChromeDriver();
