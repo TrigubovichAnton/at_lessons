@@ -8,14 +8,15 @@ public class LoginPage extends BasePage {
     private By INPUT_LOGIN = By.id("user-name");
     private By INPUT_PASSWORD = By.id("password");
     private By LOGIN_BUTTON = By.name("login-button");
-    private By ERROR_MESSAGE = By.cssSelector("[data-test='error']");
 
     public LoginPage(WebDriver driver) {
         super(driver);
     }
 
-    public boolean isLoginPage() {
-        return driver.findElement(INPUT_LOGIN).isDisplayed();
+    public void login() {
+        driver.findElement(INPUT_LOGIN).sendKeys("standard_user");
+        driver.findElement(INPUT_PASSWORD).sendKeys("secret_sauce");
+        driver.findElement(LOGIN_BUTTON).click();
     }
 
     public void loginByUsernameAndPassword(String username, String password) {
@@ -23,19 +24,4 @@ public class LoginPage extends BasePage {
         driver.findElement(INPUT_PASSWORD).sendKeys(password);
         driver.findElement(LOGIN_BUTTON).click();
     }
-
-    public void sendKeysUsername(String username) {
-        driver.findElement(INPUT_LOGIN).sendKeys(username);
-    }
-
-    public void sendKeysPassword(String password) {
-        driver.findElement(INPUT_PASSWORD).sendKeys(password);
-    }
-
-    public void clickOnLoginButton() {
-        driver.findElement(LOGIN_BUTTON).click();
-    }
-
-    public String getErrorMessage() { return driver.findElement(ERROR_MESSAGE).getText(); }
-
 }

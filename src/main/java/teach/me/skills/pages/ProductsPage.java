@@ -2,43 +2,42 @@ package teach.me.skills.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
+import org.testng.Assert;
 
-import java.time.Duration;
+import java.util.List;
 
 public class ProductsPage extends BasePage {
 
-    private By HEADER_LABEL = By.cssSelector(".header_label");
-    private By ADD_TO_CART_BACKPACK = By.id("add-to-cart-sauce-labs-backpack");
-    private By REMOVE_BACKPACK = By.id("remove-sauce-labs-backpack");
-    private By CART_BADGE = By.cssSelector(".shopping_cart_badge");
-    private By CART_LINK = By.cssSelector(".shopping_cart_link");
+    private By headerLabel = By.className("header_label");
 
     public ProductsPage(WebDriver driver) {
         super(driver);
     }
 
     public boolean isHeaderLabelDisplayed() {
-        return driver.findElement(HEADER_LABEL).isDisplayed();
+        return driver.findElement(headerLabel).isDisplayed();
     }
 
-    public void clickAddToCartBackpack() {
-        driver.findElement(ADD_TO_CART_BACKPACK).click();
+    public void selectFilterHighestToLowPrices() {
+        WebElement dropDownElement = driver.findElement(By.className("product_sort_container"));
+        Select options = new Select(dropDownElement);
+        options.selectByValue("hilo");
     }
 
-    public boolean isRemoveBackpackButtonDisplayed() {
-        return driver.findElement(REMOVE_BACKPACK).isDisplayed();
-    }
+    public void assertHighToLowPriceFilter() {
+        List<WebElement> prices = driver.findElements(By.className("inventory_item_price"));
+        String firstElementPrice = prices.get(0).getText();
+        String secondElementPrice = prices.get(1).getText();
 
-    public String getCartBadgeCount() {
-        return driver.findElement(CART_BADGE).getText();
-    }
+        firstElementPrice = firstElementPrice.replace("$", "");
+        secondElementPrice = secondElementPrice.replace("$", "");
 
-    public void clickOnCart() {
-        driver.findElement(CART_LINK).click();
-//        без ожидания падает
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.urlContains("cart"));
+        double firstElementPriceInDouble = Double.valueOf(firstElementPrice);
+        double secondElementPriceInDouble = Double.valueOf(secondElementPrice);
+
+        Assert.assertTrue(firstElementPriceInDouble > secondElementPriceInDouble,
+                "Цена первого товара должна быть больше цены второго");
     }
 }

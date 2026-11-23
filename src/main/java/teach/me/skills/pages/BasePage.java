@@ -2,7 +2,7 @@ package teach.me.skills.pages;
 
 import org.openqa.selenium.WebDriver;
 
-public abstract class BasePage {
+public class BasePage {
 
     protected WebDriver driver;
 
