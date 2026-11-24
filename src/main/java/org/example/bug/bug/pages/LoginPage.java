@@ -16,6 +16,8 @@ public class LoginPage {
 driver.findElement(INPUT_LOGIN).sendKeys(username);
 driver.findElement(INPUT_PASSWORD).sendKeys(password);
 driver.findElement(LOGIN_BUTTON).click();
-
+    }
+    public void getLoginPage(){
+        driver.get("https://www.saucedemo.com/");
     }
 }
