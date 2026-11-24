@@ -17,6 +17,8 @@
         <testng.version>7.12.0</testng.version>
         <junit.version>5.13.0</junit.version>
 
+        <lombok.version>1.18.48</lombok.version>
+
     </properties>
 
     <dependencies>
@@ -31,6 +33,12 @@
             <artifactId>testng</artifactId>
             <version>${testng.version}</version>
             <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
         </dependency>
 
 <!--            <dependency>-->
