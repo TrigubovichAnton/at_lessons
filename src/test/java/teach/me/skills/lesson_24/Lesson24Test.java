@@ -6,8 +6,11 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import teach.me.skills.BaseTest;
+import teach.me.skills.dto.ProductDTO;
 import teach.me.skills.pages.LoginPage;
 import teach.me.skills.pages.ProductsPage;
+
+import java.io.File;
 
 public class Lesson24Test extends BaseTest {
 
@@ -38,18 +41,18 @@ public class Lesson24Test extends BaseTest {
     @Test
     public void productCheckTest(){
         String username = "standard_user",
-                password = "secret_sauce",
-                productName = "Sauce Labs Bolt T-Shirt",
-                productDescription = "Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.",
-                productPrice = "$15.99";
+                password = "secret_sauce";
 
-
+        ProductDTO productDTO = new ProductDTO(
+                "Sauce Labs Bolt T-Shirt",
+                "Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.",
+                "$15.99", new File(""));
         openPage(SWAG_LABS_LOADING_PAGE_URL);
         loginPage
                 .sendUsername(username)
                 .sendPassword(password)
                 .clickOnLoginButton();
 
-        productsPage.verifyProductByName(productName, productDescription, productPrice);
+        productsPage.verifyProductByName(productDTO.getProductName(), productDTO.getProductDescription(), productDTO.getProductPrice());
     }
 }

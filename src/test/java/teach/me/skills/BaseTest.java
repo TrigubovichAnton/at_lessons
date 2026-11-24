@@ -8,6 +8,9 @@ import org.openqa.selenium.safari.SafariDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
+import teach.me.skills.dto.ProductDTO;
+import teach.me.skills.lesson_23.AllureTestNgListener;
 import teach.me.skills.pages.LoginPage;
 import teach.me.skills.pages.ProductsPage;
 
@@ -15,13 +18,14 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
+@Listeners(AllureTestNgListener.class)
 public class BaseTest {
     private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
 
     public String SWAG_LABS_LOADING_PAGE_URL = "https://www.saucedemo.com";
     public String SWAG_LABS_PRODUCTS_PAGE_URL = SWAG_LABS_LOADING_PAGE_URL + "/inventory.html";
 
-    public WebDriver getDriver() {
+    public static WebDriver getDriver() {
         return driverThreadLocal.get();
     }
 
@@ -66,4 +70,6 @@ public class BaseTest {
             );
         });
     }
+
+
 }
