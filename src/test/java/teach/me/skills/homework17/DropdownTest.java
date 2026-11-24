@@ -1,19 +1,20 @@
-package tach.me.skills.homework17;
+package teach.me.skills.homework17;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import teach.me.skills.BaseTest;
 
 import java.util.List;
 
 public class DropdownTest extends BaseTest {
     @Test
     public void dropdownTest(){
-        WebElement link = driver.findElement(By.xpath("//a[@href='/dropdown']"));
+        WebElement link = getDriver().findElement(By.xpath("//a[@href='/dropdown']"));
         link.click();
-        WebElement dropdowlList = driver.findElement(By.id("dropdown"));
+        WebElement dropdowlList = getDriver().findElement(By.id("dropdown"));
         Select select = new Select(dropdowlList);
 
         List <WebElement> allElements = select.getOptions();

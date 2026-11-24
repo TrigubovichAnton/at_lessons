@@ -1,11 +1,10 @@
 package teach.me.skills;
 
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.testng.annotations.AfterMethod;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.testng.annotations.AfterMethod;
-import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
 import teach.me.skills.pages.BasePage;
 import teach.me.skills.pages.LoginPage;
@@ -14,8 +13,7 @@ import teach.me.skills.pages.ProductsPage;
 import java.io.File;
 
 public abstract class BaseTest {
-    protected FirefoxDriver driver;
-    protected BasePage basePage;
+//    protected WebDriver driver;
     protected LoginPage loginPage;
     protected ProductsPage productsPage;
 
@@ -33,24 +31,28 @@ public abstract class BaseTest {
 
     @BeforeMethod(alwaysRun = true)
     public void runWebdriver(){
-        //driver = new FirefoxDriver();
+        driverThreadLocal.set(getWebdriver());
+//        getWebdriver().manage().window().maximize();
+    }
 
-        FirefoxOptions options = new FirefoxOptions();
-        options.addPreference("browser.download.folderList", 2);
-
-        File downloads = new File(relativePath);
-
-// Передаем абсолютный путь к папке скачивания
-        options.addPreference("browser.download.dir", downloads.getAbsolutePath());
-        System.out.println(downloads.getAbsolutePath());
-// Скрываем окно со списком загрузок при старте скачивания
-        options.addPreference("browser.download.manager.showWhenStarting", false);
-        options.addPreference("browser.download.ui.showAlertOnComplete", false);
-        driver = new FirefoxDriver(options);
-        driver = new FirefoxDriver();
-//        driver.get("https://www.saucedemo.com/");
-        driver.manage().window().maximize();
-        driverThreadLocal.set(driver);
+    private WebDriver getWebdriver(){
+        String browserName = System.getProperty("browserName", "firefox");
+        switch(browserName.toLowerCase()){
+            case "firefox" -> {
+                FirefoxOptions options = new FirefoxOptions();
+                options.addPreference("browser.download.folderList", 2);
+                File downloads = new File(relativePath);
+                // Передаем абсолютный путь к папке скачивания
+                options.addPreference("browser.download.dir", downloads.getAbsolutePath());
+                System.out.println(downloads.getAbsolutePath());
+                // Скрываем окно со списком загрузок при старте скачивания
+                options.addPreference("browser.download.manager.showWhenStarting", false);
+                options.addPreference("browser.download.ui.showAlertOnComplete", false);
+                return new FirefoxDriver(options);
+            }
+            case "chrome" ->{return new ChromeDriver();}
+            default -> throw new IllegalArgumentException("Uncload driver: " + browserName);
+        }
     }
 
     @AfterMethod(alwaysRun = true)
@@ -59,16 +61,12 @@ public abstract class BaseTest {
             getDriver().quit();
             driverThreadLocal.remove();
         }
-//        loginPage = new LoginPage(driver);
-//        productsPage = new ProductsPage(driver);
-    }
-
-    @AfterMethod(alwaysRun = true)
-    public void stopWebdriver(){
-        driver.quit();
     }
 
     public void openPage(String pageUrl) {
-        driver.get(pageUrl);
+        getDriver().get(pageUrl);
     }
 }
+
+
+

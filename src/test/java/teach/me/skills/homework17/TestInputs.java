@@ -1,4 +1,4 @@
-package tach.me.skills.homework17;
+package teach.me.skills.homework17;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -7,14 +7,15 @@ import org.testng.Assert;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import teach.me.skills.BaseTest;
 
 public class TestInputs extends BaseTest {
     @Test
     public void inputsTest(){
-        WebElement link = driver.findElement(By.xpath("//a[@href='/inputs']"));
+        WebElement link = getDriver().findElement(By.xpath("//a[@href='/inputs']"));
         link.click();
 
-        WebElement inputField = driver.findElement(By.tagName("input"));
+        WebElement inputField = getDriver().findElement(By.tagName("input"));
         inputField.sendKeys("A");
         String actualResult;
         actualResult= inputField.getAttribute("value");
