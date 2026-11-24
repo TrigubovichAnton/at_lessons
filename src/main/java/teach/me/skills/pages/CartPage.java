@@ -19,6 +19,9 @@ public class CartPage extends BasePage {
     private By itemName = By.className("inventory_item_name");
     private By itemPrice = By.className("inventory_item_price");
 
+    @Override
+    public void waitPageOpen() {
+    }
     public CartPage(WebDriver driver) {
         super(driver);
     }

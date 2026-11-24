@@ -20,13 +20,13 @@ public class Lesson22Test extends BaseTest {
     @Test(invocationCount = 10, threadPoolSize = 3)
     public void loadTestEndpoint() {
         System.out.println("Поток: " + Thread.currentThread().getId());
-        getDriver().get(SWAG_LABS_LOGIN_PAGE_URL);
+        driver.get(SWAG_LABS_LOGIN_PAGE_URL);
     }
 
     @Test
     public void streamJavaTest() {
-        getDriver().get(THE_INTERNET_PAGE_URL);
-        List<WebElement> urls = getDriver().findElements(By.xpath("//li//a"));
+        driver.get(THE_INTERNET_PAGE_URL);
+        List<WebElement> urls = driver.findElements(By.xpath("//li//a"));
         System.out.println(urls.get(0).getText());
         for (WebElement element : urls)
             System.out.println(urls);
@@ -51,10 +51,10 @@ public class Lesson22Test extends BaseTest {
 
     @Test
     public void softAssertsTest() {
-        getDriver().get("https://the-internet.herokuapp.com/checkboxes");
+        driver.get("https://the-internet.herokuapp.com/checkboxes");
 
-        WebElement checkbox1 = getDriver().findElement(By.xpath("//input[1]"));
-        WebElement checkbox2 = getDriver().findElement(By.xpath("//input[2]"));
+        WebElement checkbox1 = driver.findElement(By.xpath("//input[1]"));
+        WebElement checkbox2 = driver.findElement(By.xpath("//input[2]"));
         checkbox1.getAttribute("checked");
         checkbox2.getAttribute("checked");
 

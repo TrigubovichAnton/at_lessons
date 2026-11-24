@@ -10,6 +10,25 @@ public class LoginPage extends BasePage {
     private By INPUT_PASSWORD = By.id("password");
     private By LOGIN_BUTTON = By.name("login-button");
 
+    @Override
+    public void waitPageOpen() {
+    }
+
+    public LoginPage sendLogin(String username) {
+        driver.findElement(INPUT_LOGIN).sendKeys(username);
+        return this;
+    }
+
+    public LoginPage sendPassword(String password) {
+        driver.findElement(INPUT_PASSWORD).sendKeys(password);
+        return this;
+    }
+
+    public LoginPage clickOnLoginButton() {
+        driver.findElement(LOGIN_BUTTON).click();
+        return this;
+    }
+
     public LoginPage(WebDriver driver) {
         super(driver);
     }

@@ -19,7 +19,7 @@ public abstract class BaseTest {
 
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
-
+    public String THE_INTERNET_PAGE_URL = "https://the-internet.herokuapp.com/";
     @BeforeMethod
     public void init() {
         System.out.println(getPathToDownloadsFolder());

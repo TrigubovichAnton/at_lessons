@@ -66,7 +66,7 @@ public class AllureTestHomeWork {
         loginPage.loginByUsernameAndPassword("standard_user", "secret_sauce");
 
         Assert.assertTrue(driver.getCurrentUrl().endsWith("inventory.html"), "Не открылась страница Products");
-        Assert.assertTrue(productsPage.isTitleDisplayed(), "Заголовок Products должен отображаться");
+        Assert.assertTrue(productsPage.isHeaderLabelDisplayed(), "Заголовок Products должен отображаться");
 
         String expectedName = productsPage.getFirstItemName();
         String expectedPrice = productsPage.getFirstItemPrice();
