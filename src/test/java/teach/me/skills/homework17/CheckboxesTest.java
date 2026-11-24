@@ -1,20 +1,21 @@
-package tach.me.skills.homework17;
+package teach.me.skills.homework17;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import teach.me.skills.BaseTest;
 
 import java.util.List;
 
 public class CheckboxesTest extends BaseTest {
     @Test
     public void checkboxesTest(){
-        WebElement link = driver.findElement(By.xpath("//a[@href='/checkboxes']"));
+        WebElement link = getDriver().findElement(By.xpath("//a[@href='/checkboxes']"));
         link.click();
 
-        List<WebElement> checkbox = driver.findElements(By.cssSelector("[type=checkbox]"));
+        List<WebElement> checkbox = getDriver().findElements(By.cssSelector("[type=checkbox]"));
 
         //Проверка чекбоксов отмеченных по умолчанию
         boolean actualResult = checkbox.get(0).isSelected();

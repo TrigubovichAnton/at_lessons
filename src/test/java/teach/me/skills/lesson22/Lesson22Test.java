@@ -1,8 +1,8 @@
-package tach.me.skills.lesson22;
+package teach.me.skills.lesson22;
 
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
-import tach.me.skills.homework19.BaseTest.BaseTest;
+import teach.me.skills.BaseTest;
 
 public class Lesson22Test extends BaseTest {
     @Test

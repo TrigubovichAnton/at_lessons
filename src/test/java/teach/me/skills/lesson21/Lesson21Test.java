@@ -1,4 +1,4 @@
-package tach.me.skills.lesson21;
+package teach.me.skills.lesson21;
 
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
@@ -11,8 +11,8 @@ public class Lesson21Test extends BaseTest {
 
     @Test(dataProvider = "dataProviderUsernamePassword")
     public void logPassTest(String user, String pass){
-        loginPage = new LoginPage(driver);
-        productsPage = new ProductsPage(driver);
+        loginPage = new LoginPage(getDriver());
+        productsPage = new ProductsPage(getDriver());
 
         openPage(SWAG_LABS_LOGIN_PAGE_URL);
         loginPage.loginByUsernameAndPassword(user, pass);

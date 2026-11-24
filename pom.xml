@@ -49,4 +49,28 @@
 <!--            </dependency>-->
 
     </dependencies>
+    <build>
+        <plugins>
+            <!-- Настройка плагина для запуска обоих фреймворков -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+                <configuration>
+                    <properties>
+                        <systemPropertyVariables>
+                            <browserName>chrome</browserName>
+<!--                            <baseUrl>https://example.com</baseUrl>-->
+                            <headless>true</headless>
+                        </systemPropertyVariables>
+                        <!-- Позволяет Surefire распознавать оба провайдера тестов -->
+                        <property>
+                            <name>usedefaultlisteners</name>
+                            <value>false</value>
+                        </property>
+                    </properties>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
