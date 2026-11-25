@@ -1,4 +1,4 @@
-package teach.me.skills.homework16.javarush;
+package teach.me.skills.lesson16.homework16.javarush;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;

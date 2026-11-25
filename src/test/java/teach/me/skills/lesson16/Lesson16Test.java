@@ -1,4 +1,4 @@
-package teach.me.skills;
+package teach.me.skills.lesson16;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -7,8 +7,6 @@ import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-
-import java.security.Key;
 
 public class Lesson16Test {
     ChromeDriver driver;
