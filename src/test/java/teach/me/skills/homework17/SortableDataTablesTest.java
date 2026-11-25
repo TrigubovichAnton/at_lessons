@@ -9,6 +9,7 @@ import teach.me.skills.BaseTest;
 public class SortableDataTablesTest extends BaseTest {
     @Test
     public void sortableDataTables(){
+        openPage(THE_INTERNET_PAGE_URL);
         WebElement link = getDriver().findElement(By.xpath("//a[@href='/tables']"));
         link.click();
         WebElement firstTableFirstColSecRow = getDriver().findElement(By.xpath("//*[@id='table1']//tr[2]/td[1]"));

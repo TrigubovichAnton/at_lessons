@@ -12,6 +12,7 @@ import java.util.List;
 public class DropdownTest extends BaseTest {
     @Test
     public void dropdownTest(){
+        openPage(THE_INTERNET_PAGE_URL);
         WebElement link = getDriver().findElement(By.xpath("//a[@href='/dropdown']"));
         link.click();
         WebElement dropdowlList = getDriver().findElement(By.id("dropdown"));

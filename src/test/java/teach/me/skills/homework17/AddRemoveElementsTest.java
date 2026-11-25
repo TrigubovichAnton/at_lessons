@@ -13,6 +13,7 @@ public class AddRemoveElementsTest extends BaseTest {
 
     @Test
     public void addRemoveElementsTest(){
+        openPage(THE_INTERNET_PAGE_URL);
         WebElement link = getDriver().findElement(By.xpath("//a[@href='/add_remove_elements/']"));
         link.click();
 

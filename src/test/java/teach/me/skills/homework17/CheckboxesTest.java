@@ -12,6 +12,7 @@ import java.util.List;
 public class CheckboxesTest extends BaseTest {
     @Test
     public void checkboxesTest(){
+        openPage(THE_INTERNET_PAGE_URL);
         WebElement link = getDriver().findElement(By.xpath("//a[@href='/checkboxes']"));
         link.click();
 

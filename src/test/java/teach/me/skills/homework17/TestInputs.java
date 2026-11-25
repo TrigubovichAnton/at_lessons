@@ -12,6 +12,7 @@ import teach.me.skills.BaseTest;
 public class TestInputs extends BaseTest {
     @Test
     public void inputsTest(){
+        openPage(THE_INTERNET_PAGE_URL);
         WebElement link = getDriver().findElement(By.xpath("//a[@href='/inputs']"));
         link.click();
 

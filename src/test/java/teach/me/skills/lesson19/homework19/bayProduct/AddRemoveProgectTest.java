@@ -9,6 +9,7 @@ import teach.me.skills.BaseTest;
 public class AddRemoveProgectTest extends BaseTest {
     @Test(testName = "Добавление продукта в корзину")
     public void addProductTest() {
+        openPage(SWAG_LABS_LOGIN_PAGE_URL);
         String username = "standard_user";
         String password = "secret_sauce";
         loginPage.loginByUsernameAndPassword(username, password);
@@ -21,6 +22,7 @@ public class AddRemoveProgectTest extends BaseTest {
 
     @Test(testName = "Удаление продукта из корзины")
     public void removeProdectTest() {
+        openPage(SWAG_LABS_LOGIN_PAGE_URL);
         String username = "standard_user";
         String password = "secret_sauce";
         //Выполняем вход в систему

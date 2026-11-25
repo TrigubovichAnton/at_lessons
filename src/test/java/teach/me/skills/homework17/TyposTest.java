@@ -15,6 +15,7 @@ import java.util.List;
 public class TyposTest extends BaseTest {
     @Test
     public void typosTest(){
+        openPage(THE_INTERNET_PAGE_URL);
         WebElement link = getDriver().findElement(By.xpath("//a[@href='/typos']"));
         link.click();
 
