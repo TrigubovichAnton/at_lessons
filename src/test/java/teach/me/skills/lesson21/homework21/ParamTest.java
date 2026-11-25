@@ -16,7 +16,7 @@ public class ParamTest {
     LoginPage loginPage1 = new LoginPage(driver);
     ProductsPage productsPage1 = new ProductsPage(driver);
 
-    //Создаем Steam со списком пользователей
+    //Создаем Steam со списком пользователей для авторизации
     static Stream<String> logins() {
         return Stream.of("standard_user", "problem_user", "standard_user");
     }

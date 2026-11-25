@@ -41,7 +41,7 @@ public class BeforeEachAfterEachTest extends BaseTest {
                 .sameSite("None")    // Оставляем SameSite=None, так как он нужен для кросс-сайта
                 .build();
 
-        //Добавляем созданный cookie
+        //Добавляем созданный cookie для авторизации
         driver.manage().addCookie(fixedCookie);
     }
 

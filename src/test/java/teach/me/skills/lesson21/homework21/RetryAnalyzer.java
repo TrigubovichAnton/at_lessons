@@ -7,6 +7,7 @@ public class RetryAnalyzer implements IRetryAnalyzer {
     private int retryCount = 0;
     private static final int maxRetryCount = 3;
 
+    //Переопределяем метод
     @Override
     public boolean retry(ITestResult result){
         if(retryCount <maxRetryCount){

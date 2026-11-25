@@ -16,7 +16,6 @@ public class TyposTest extends BaseTest {
         SoftAssert softAssert = new SoftAssert();
         softAssert.assertEquals(text1, "This example demonstrates a typo being introduced. It does it randomly on each page load.");
         softAssert.assertEquals(text2, "Sometimes you'll see a typo, other times you won't.");
-
         softAssert.assertAll();
     }
 }
