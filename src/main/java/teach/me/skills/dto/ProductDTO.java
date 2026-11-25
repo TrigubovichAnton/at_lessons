@@ -25,7 +25,7 @@ public class ProductDTO {
 //        this.productPrice = productPrice;
 //    }
 
-    public String getProductName() {
-        return productName + "12331";
-    }
+//    public String getProductName() {
+//        return productName + "12331";
+//    }
 }

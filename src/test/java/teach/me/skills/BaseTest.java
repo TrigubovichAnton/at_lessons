@@ -32,7 +32,14 @@ public abstract class BaseTest {
     @BeforeMethod(alwaysRun = true)
     public void runWebdriver(){
         driverThreadLocal.set(getWebdriver());
+        loginPage = new LoginPage(getDriver());
+        productsPage = new ProductsPage(getDriver());
 //        getWebdriver().manage().window().maximize();
+    }
+
+    @BeforeMethod
+    public void init(){
+
     }
 
     private WebDriver getWebdriver(){
@@ -44,7 +51,6 @@ public abstract class BaseTest {
                 File downloads = new File(relativePath);
                 // Передаем абсолютный путь к папке скачивания
                 options.addPreference("browser.download.dir", downloads.getAbsolutePath());
-                System.out.println(downloads.getAbsolutePath());
                 // Скрываем окно со списком загрузок при старте скачивания
                 options.addPreference("browser.download.manager.showWhenStarting", false);
                 options.addPreference("browser.download.ui.showAlertOnComplete", false);
