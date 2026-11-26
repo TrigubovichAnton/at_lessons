@@ -34,6 +34,14 @@ public class LoginPage extends BasePage {
         driver.findElement(LOGIN_BUTTON).click();
     }
 
+    @Step("Производим логирование пользователя с username: {username}")
+    public void loginByBaseElementsByUsernameAndPassword(String username, @Param(mode = Parameter.Mode.MASKED) String password) {
+        log.info("Производим логирование пользователя с username: {username}");
+        driver.findElement(INPUT_LOGIN).sendKeys(username);
+        driver.findElement(INPUT_PASSWORD).sendKeys(password);
+        driver.findElement(LOGIN_BUTTON).click();
+    }
+
     public LoginPage sendLogin(String username) {
         driver.findElement(INPUT_LOGIN).sendKeys(username);
         return this;
