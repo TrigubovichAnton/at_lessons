@@ -4,7 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class ProductPage extends BasePage {
-    private By Title = By.xpath("//*[@id='header_container']/div[1]/div[2]/div");
+    private By Title = By.className("app_logo");
 
     public ProductPage(WebDriver driver) {
         super(driver);
