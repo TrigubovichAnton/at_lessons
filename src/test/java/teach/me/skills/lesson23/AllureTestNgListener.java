@@ -7,10 +7,9 @@ import org.openqa.selenium.WebDriver;
 import org.testng.IHookCallBack;
 import org.testng.IHookable;
 import org.testng.ITestResult;
+import teach.me.skills.BaseTest;
 
 import java.io.ByteArrayInputStream;
-
-import static teach.me.skills.BaseTest.getDriver;
 
 public class AllureTestNgListener implements IHookable {
 
@@ -21,7 +20,7 @@ public class AllureTestNgListener implements IHookable {
 
         // Если после выполнения тест упал (выбросил исключение) — сразу делаем скриншот
         if (testResult.getThrowable() != null) {
-            WebDriver driver = getDriver();
+            WebDriver driver = BaseTest.getDriver();
             if (driver != null) {
                 byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
                 Allure.addAttachment(

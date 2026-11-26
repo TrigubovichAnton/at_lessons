@@ -27,8 +27,9 @@ public class ProductsPage extends BasePage {
     }
 
     public void verify(ProductDTO productDTO) {
-        productDTO.productName.equals("");
-        productDTO.productDescription.equals("");
+        productDTO.getProductName().equals("");
+        productDTO.getProductDescription().equals("");
+        productDTO.setProductName("123213");
 
         getAllProductItem().get(0).getName();
         getAllProductItem().get(0).clickButton();

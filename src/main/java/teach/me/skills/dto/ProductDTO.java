@@ -1,53 +1,28 @@
 package teach.me.skills.dto;
 
+import lombok.*;
+import lombok.extern.log4j.Log4j2;
+
 import java.io.File;
 
+@Getter
+@Setter
+@ToString
+@EqualsAndHashCode
+@Data
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Log4j2
 public class ProductDTO {
 
-    public String productName,
+    private String productName,
             productDescription,
-            productPrice,
-            productButtonText = "Add to cart";
-    public File image;
+            productPrice;
 
-    public ProductDTO(String productName, String productDescription, String productPrice) {
-        this.productName = productName;
-        this.productDescription = productDescription;
-        this.productPrice = productPrice;
-    }
+    @Builder.Default
+    private String productButtonText ="Add to cart";
 
-    public ProductDTO(Builder builder) {
-        this.productName = builder.productName;
-        this.productDescription = builder.productDescription;
-        this.productPrice = builder.productPrice;
-    }
-
-    public static class Builder {
-
-        private String productName,
-                productDescription,
-                productPrice;
-
-        public Builder() {
-        }
-
-        public Builder productName(String productName) {
-            this.productName = productName;
-            return this;
-        }
-
-        public Builder productDescription(String productDescription) {
-            this.productDescription = productDescription;
-            return this;
-        }
-
-        public Builder productPrice(String productPrice) {
-            this.productPrice = productPrice;
-            return this;
-        }
-
-        public ProductDTO build() {
-            return new ProductDTO(this);
-        }
-    }
+    private File image;
 }

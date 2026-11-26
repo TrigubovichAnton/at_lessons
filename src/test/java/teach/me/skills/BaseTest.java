@@ -1,5 +1,6 @@
 package teach.me.skills;
 
+import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -79,10 +80,7 @@ public abstract class BaseTest {
     }
 
     public ProductDTO getProductForTest(){
-//        return new ProductDTO("Sauce Labs Backpack",
-//                "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.",
-//                "$29.99");
-        return new ProductDTO.Builder()
+        return ProductDTO.builder()
                 .productName("Sauce Labs Backpack")
                 .productDescription("carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.")
                 .productPrice("$29.99")

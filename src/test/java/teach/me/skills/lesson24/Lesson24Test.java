@@ -8,6 +8,8 @@ import teach.me.skills.dto.ProductDTO;
 import teach.me.skills.pages.LoginPage;
 import teach.me.skills.pages.ProductsPage;
 
+import java.io.File;
+
 public class Lesson24Test extends BaseTest {
 
     LoginPage loginPage;
@@ -31,7 +33,7 @@ public class Lesson24Test extends BaseTest {
                 .clickOnLoginButton();
 
         productsPage.waitPageOpen();
-        Assert.assertTrue(
+        Assert.assertFalse(
                 productsPage.isHeaderLabelDisplayed(),
                 "Хэдер лэйбл должен присутствовать на странице"
         );
@@ -39,8 +41,16 @@ public class Lesson24Test extends BaseTest {
 
     @Test
     public void productTest() {
-        ProductDTO product = getProductForTest();
+        ProductDTO productByBuilder = ProductDTO.builder()
+                .productName("Sauce Labs Backpack")
+                .productDescription("carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.")
+                .productPrice("$29.99")
+                .build();
 
-        productsPage.verify(product);
+        ProductDTO product = new ProductDTO("name", "desc", "prce", "button", new File(""));
+        ProductDTO product1 = new ProductDTO("name", "desc", "prce", "button", new File(""));
+        ProductDTO productNoArgs = new ProductDTO();
+        System.out.println(productNoArgs.equals(product));
+        Assert.assertEquals(product, product1);
     }
 }

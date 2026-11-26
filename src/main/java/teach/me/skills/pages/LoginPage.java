@@ -3,9 +3,11 @@ package teach.me.skills.pages;
 import io.qameta.allure.Param;
 import io.qameta.allure.Step;
 import io.qameta.allure.model.Parameter;
+import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
+@Log4j2
 public class LoginPage extends BasePage {
 
     private By INPUT_LOGIN = By.id("user-name");
@@ -26,6 +28,7 @@ public class LoginPage extends BasePage {
 
     @Step("Производим логирование пользователя с username: {username}")
     public void loginByUsernameAndPassword(String username, @Param(mode = Parameter.Mode.MASKED) String password) {
+        log.info("Производим логирование пользователя с username: {username}");
         driver.findElement(INPUT_LOGIN).sendKeys(username);
         driver.findElement(INPUT_PASSWORD).sendKeys(password);
         driver.findElement(LOGIN_BUTTON).click();
