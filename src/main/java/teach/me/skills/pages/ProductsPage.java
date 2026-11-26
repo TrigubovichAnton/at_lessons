@@ -13,12 +13,31 @@ public class ProductsPage extends BasePage{
     public ProductsPage(WebDriver driver){
         super(driver);
     }
+    private By addToCartBackpackButton = By.id("add-to-cart-sauce-labs-backpack");
+    private By removeBackpackButton = By.id("remove-sauce-labs-backpack");
+    private By cartBadge = By.className("shopping_cart_badge");
+    private By cartLink = By.className("shopping_cart_link");
 
+    public  void addBackpackToCart(){
+        driver.findElement(addToCartBackpackButton).click();
+    }
+
+    public boolean isRemovedButtomDisplayed(){
+        return driver.findElement(removeBackpackButton).isDisplayed();
+    }
+
+    public String getCartBadgeText(){
+        return driver.findElement(cartBadge).getText();
+    }
+
+    public CartPage goToCart(){
+        driver.findElement(cartLink).click();
+        return new CartPage(driver);
+    }
     public void selectFilterHighestToLowPrices(){
         WebElement dropDownElement = driver.findElement(By.className("product_sort_container"));
         Select options = new Select(dropDownElement);
         options.selectByValue("hilo");
-
     }
     public void assertHighToLowPriceFilter(){
         List<WebElement> prices = driver.findElements(By.className("inventory_item_price"));
