@@ -12,13 +12,15 @@ import java.util.Map;
 
 public abstract class BaseTest {
 
+
+
     protected ChromeDriver driver;
     private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
 
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
 
-    public WebDriver getDriver() {
+    public static WebDriver getDriver() {
         return driverThreadLocal.get();
     }
 
@@ -29,7 +31,6 @@ public abstract class BaseTest {
         Map<String, Object> expOptions = new HashMap<>();
         expOptions.put("profile.password_manager_leak_detection", false);
         chromeOptions.setExperimentalOption("prefs", expOptions);
-
 
         driver = new ChromeDriver(chromeOptions);
         driverThreadLocal.set(driver);

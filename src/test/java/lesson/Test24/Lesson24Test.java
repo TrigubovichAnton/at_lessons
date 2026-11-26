@@ -1,12 +1,15 @@
 package lesson.Test24;
 
 import lesson.Test19.BaseTest;
+import lesson.Test23.AllureTestNgListener;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import pages.LoginPage;
 import pages.ProductsPage;
 
+@Listeners(AllureTestNgListener.class)
 public class Lesson24Test extends BaseTest {
 
     LoginPage loginPage;
@@ -54,6 +57,5 @@ public class Lesson24Test extends BaseTest {
         productsPage.verifyProductByName(productName, productDescription, productPrice, productButtonText);
 
     }
-
 
 }

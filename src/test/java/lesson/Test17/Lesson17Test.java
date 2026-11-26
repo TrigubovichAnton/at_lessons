@@ -12,10 +12,7 @@ public class Lesson17Test {
 
     ChromeDriver driver;
 
-    @AfterMethod
-    public void closeBrowser() {
-        driver.quit();
-    }
+
 
     @Test
     public void selectTest(){
@@ -28,5 +25,10 @@ public class Lesson17Test {
         select.selectByValue("1");
 
 
+    }
+
+    @AfterMethod
+    public void closeBrowser() {
+        driver.quit();
     }
 }

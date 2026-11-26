@@ -1,5 +1,6 @@
 package pages;
 
+import DTO.ProductDTO;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
@@ -25,6 +26,13 @@ public class ProductsPage extends BasePage {
 
     public boolean isHeaderLabelDisplayed() {
         return driver.findElement(HEADER_LABEL).isDisplayed();
+    }
+
+    public void verify(ProductDTO productDTO) {
+        productDTO.getProductName().equals(" ");
+        productDTO.getProductDescription().equals(" ");
+        productDTO.setProductName("123213");
+
     }
 
     public void verifyProductByName(String productName, String productDescription, String productPrice, String productButtonText){
