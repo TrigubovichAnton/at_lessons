@@ -13,17 +13,18 @@
         <maven.compiler.target>23</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <seltnium.version>4.52.0</seltnium.version>
+        <selenium.version>4.52.0</selenium.version>
         <testng.version>7.12.0</testng.version>
         <junit.version>5.13.0</junit.version>
-
+        <browserName>firefox</browserName>
+        <headless>true</headless>
     </properties>
 
     <dependencies>
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
-            <version>${seltnium.version}</version>
+            <version>${selenium.version}</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
@@ -49,12 +50,12 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
+                    <systemPropertyVariables>
+                        <browserName>${browserName}</browserName>
+                        <!--                            <baseUrl>https://example.com</baseUrl>-->
+                        <headless>${headless}</headless>
+                    </systemPropertyVariables>
                     <properties>
-                        <systemPropertyVariables>
-                            <browserName>chrome</browserName>
-<!--                            <baseUrl>https://example.com</baseUrl>-->
-                            <headless>true</headless>
-                        </systemPropertyVariables>
                         <!-- Позволяет Surefire распознавать оба провайдера тестов -->
                         <property>
                             <name>usedefaultlisteners</name>
@@ -65,4 +66,22 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>dev</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <browserName>chrome</browserName>
+            </properties>
+        </profile>
+        <profile>
+            <id>prod</id>
+            <properties>
+                <browserName>chrome</browserName>
+            </properties>
+        </profile>
+    </profiles>
 </project>

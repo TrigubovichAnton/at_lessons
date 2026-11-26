@@ -2,6 +2,7 @@ package teach.me.skills;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.testng.annotations.AfterMethod;
@@ -11,6 +12,7 @@ import teach.me.skills.pages.LoginPage;
 import teach.me.skills.pages.ProductsPage;
 
 import java.io.File;
+import java.util.Map;
 
 public abstract class BaseTest {
 //    protected WebDriver driver;
@@ -50,7 +52,23 @@ public abstract class BaseTest {
                 options.addPreference("browser.download.ui.showAlertOnComplete", false);
                 return new FirefoxDriver(options);
             }
-            case "chrome" ->{return new ChromeDriver();}
+            case "chrome" ->{
+                ChromeOptions chromeOptions = new ChromeOptions();
+                Map<String, Object> expOptions = new HashMap<>();
+                expOptions.put("download.default_directory", getPathToDownloadsFolder());
+                expOptions.put("download.prompt_for_download", false);
+                expOptions.put("download.directory_upgrade", true);
+                expOptions.put("plugins.always_open_pdf_externally", true);
+                expOptions.put("profile.password_manager_leak_detection", false);
+                chromeOptions.setExperimentalOption("prefs", expOptions);
+
+                WebDriver driver = new ChromeDriver(chromeOptions);
+                driverThreadLocal.set(driver);
+                getDriver().manage().window().maximize();
+                getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
+                getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+                return new ChromeDriver();
+            }
             default -> throw new IllegalArgumentException("Uncload driver: " + browserName);
         }
     }
