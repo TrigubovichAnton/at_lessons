@@ -5,7 +5,6 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import teach.me.skills.BaseTest;
-import teach.me.skills.pages.LoginPage;
 import teach.me.skills.pages.ProductsPage;
 
 @Epic("Epic: UI тестирование проекта Swag Labs")
@@ -13,12 +12,10 @@ import teach.me.skills.pages.ProductsPage;
 @Story("Story: Тестирование функционала фильтрации продуктов")
 public class Lesson23Test extends BaseTest {
 
-    LoginPage loginPage;
     ProductsPage productsPage;
 
     @BeforeMethod
     public void initPages() {
-        loginPage = new LoginPage(getDriver());
         productsPage = new ProductsPage(getDriver());
     }
 
@@ -36,11 +33,7 @@ public class Lesson23Test extends BaseTest {
     @TmsLink("TC-11")
     @Attachment
     public void loginTest() {
-        String username = "standard_user",
-                password = "secret_sauce";
-
-        openPage(SWAG_LABS_LOGIN_PAGE_URL);
-        loginPage.loginByUsernameAndPassword(username, password);
+        loginAsStandardUser();
 
 //        Allure.step("Проводим проверку что станица Products открыта");
         assertF();

@@ -5,27 +5,20 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import teach.me.skills.BaseTest;
-import teach.me.skills.pages.LoginPage;
 import teach.me.skills.pages.ProductsPage;
 
 public class LoginSwagLabsTest extends BaseTest {
 
-    LoginPage loginPage;
     ProductsPage productsPage;
 
     @BeforeMethod
-    public void initPages() {
-        loginPage = new LoginPage(getDriver());
+    public void initPages()  {
         productsPage = new ProductsPage(getDriver());
     }
 
     @Test(testName = "Тестирование функционала логин")
     public void loginTest() {
-        String username = "standard_user",
-                password = "secret_sauce";
-
-        openPage(SWAG_LABS_LOGIN_PAGE_URL);
-        loginPage.loginByUsernameAndPassword(username, password);
+        loginAsStandardUser();
 
         Assert.assertTrue(
                 productsPage.isHeaderLabelDisplayed(),

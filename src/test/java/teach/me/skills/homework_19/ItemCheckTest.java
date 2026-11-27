@@ -25,13 +25,13 @@ public class ItemCheckTest extends BaseTest {
         productsPage.addProductToCartByProductName(BACKPACK_NAME);
         CartPage cartPage = productsPage.openCart();
 
-        Assert.assertTrue(cartPage.isCartPageDisplayed());
-        Assert.assertEquals(cartPage.getCartItemsCount(), 1);
-        Assert.assertEquals(cartPage.getCartBadgeCount(), 1);
-        Assert.assertEquals(cartPage.getProductNames().get(0), BACKPACK_NAME);
-        Assert.assertEquals(cartPage.getProductDescription(BACKPACK_NAME), BACKPACK_DESCRIPTION);
-        Assert.assertEquals(cartPage.getProductPrice(BACKPACK_NAME), BACKPACK_PRICE);
-        Assert.assertEquals(cartPage.getProductQuantity(BACKPACK_NAME), "1");
-        Assert.assertTrue(cartPage.isRemoveButtonDisplayed(BACKPACK_NAME));
+        Assert.assertTrue(cartPage.isCartPageDisplayed(), "После открытия должна отображаться страница корзины");
+        Assert.assertEquals(cartPage.getCartItemsCount(), 1, "В корзине должен быть один товар");
+        Assert.assertEquals(cartPage.getCartBadgeCount(), 1, "Счётчик корзины должен показывать один товар");
+        Assert.assertEquals(cartPage.getProductNames().get(0), BACKPACK_NAME, "В корзине должен отображаться Backpack");
+        Assert.assertEquals(cartPage.getProductDescription(BACKPACK_NAME), BACKPACK_DESCRIPTION, "Описание Backpack должно совпадать с ожидаемым");
+        Assert.assertEquals(cartPage.getProductPrice(BACKPACK_NAME), BACKPACK_PRICE, "Цена Backpack должна совпадать с ожидаемой");
+        Assert.assertEquals(cartPage.getProductQuantity(BACKPACK_NAME), "1", "Количество Backpack должно быть равно 1");
+        Assert.assertTrue(cartPage.isRemoveButtonDisplayed(BACKPACK_NAME), "Для Backpack должна отображаться кнопка удаления");
     }
 }

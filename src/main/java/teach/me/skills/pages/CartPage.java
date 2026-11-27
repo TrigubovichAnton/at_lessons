@@ -19,6 +19,10 @@ public class CartPage extends BasePage {
     private final By CART_BADGE = By.className("shopping_cart_badge");
     private final By REMOVE_BIKE_LIGHT_BUTTON = By.id("remove-sauce-labs-bike-light");
 
+    @Override
+    public void waitPageOpen(){
+    }
+
     public CartPage(WebDriver driver) {
         super(driver);
     }
