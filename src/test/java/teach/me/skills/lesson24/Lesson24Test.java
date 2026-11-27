@@ -38,6 +38,12 @@ public class Lesson24Test extends BaseTest {
 
         loginAsStandardUser();
         productsPage.waitPageOpen();
+
+        Assert.assertTrue(
+                productsPage.isHeaderLabelDisplayed(),
+                "После авторизации должна открыться страница Products"
+        );
+
         productsPage.verifyProductByName(product);
     }
 }

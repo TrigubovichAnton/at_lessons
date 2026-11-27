@@ -1,27 +1,18 @@
 package teach.me.skills.Lesson17_homework;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import teach.me.skills.BaseTest;
 
 import java.util.List;
 
-public class CheckboxesTest {
-
-    private ChromeDriver driver;
+public class CheckboxesTest extends BaseTest {
 
     @BeforeMethod
     public void openBrowser() {
-        driver = new ChromeDriver();
         driver.get("https://the-internet.herokuapp.com/checkboxes");
-    }
-
-    @AfterMethod
-    public void closeBrowser() {
-        driver.quit();
     }
 
     @Test(testName = "Проверка чекбоксов")
@@ -31,12 +22,12 @@ public class CheckboxesTest {
         WebElement first = checkboxes.get(0);
         WebElement second = checkboxes.get(1);
 
-        Assert.assertFalse(first.isSelected());
+        Assert.assertFalse(first.isSelected(), "Первый чекбокс должен быть не выбран до клика");
         first.click();
-        Assert.assertTrue(first.isSelected());
+        Assert.assertTrue(first.isSelected(), "Первый чекбокс должен быть выбран после клика");
 
-        Assert.assertTrue(second.isSelected());
+        Assert.assertTrue(second.isSelected(), "Второй чекбокс должен быть выбран до клика");
         second.click();
-        Assert.assertFalse(second.isSelected());
+        Assert.assertFalse(second.isSelected(), "Второй чекбокс должен быть не выбран после клика");
     }
 }

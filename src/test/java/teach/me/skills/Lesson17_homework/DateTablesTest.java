@@ -1,46 +1,42 @@
 package teach.me.skills.Lesson17_homework;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import teach.me.skills.BaseTest;
 
-public class DateTablesTest {
-    private ChromeDriver driver;
+public class DateTablesTest extends BaseTest {
 
     @BeforeMethod
     public void openBrowser() {
-        driver = new ChromeDriver();
         driver.get("https://the-internet.herokuapp.com/tables");
-    }
-
-    @AfterMethod
-    public void closeBrowser() {
-        driver.quit();
     }
 
     @Test(testName = "Проверка орфографии")
     public void tablesCheckTest() {
         Assert.assertEquals(
                 driver.findElement(By.xpath("//table[1]//tr[1]/td[1]")).getText(),
-                "Smith"
+                "Smith",
+                "Первая ячейка первой строки должна содержать Smith"
         );
 
         Assert.assertEquals(
                 driver.findElement(By.xpath("//table[1]//tr[1]/td[2]")).getText(),
-                "John"
+                "John",
+                "Вторая ячейка первой строки должна содержать John"
         );
 
         Assert.assertEquals(
                 driver.findElement(By.xpath("//table[1]//tr[2]/td[1]")).getText(),
-                "Bach"
+                "Bach",
+                "Первая ячейка второй строки должна содержать Bach"
         );
 
         Assert.assertEquals(
                 driver.findElement(By.xpath("//table[1]//tr[2]/td[2]")).getText(),
-                "Frank"
+                "Frank",
+                "Вторая ячейка второй строки должна содержать Frank"
         );
     }
 }

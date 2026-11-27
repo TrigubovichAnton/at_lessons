@@ -17,6 +17,8 @@ import java.util.Map;
 public abstract class BaseTest {
 
     private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
+    private static final String STANDARD_USERNAME = "standard_user";
+    private static final String STANDARD_PASSWORD = "secret_sauce";
     protected WebDriver driver;
 
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
@@ -58,7 +60,10 @@ public abstract class BaseTest {
 
     public void loginAsStandardUser() {
         openPage(SWAG_LABS_LOGIN_PAGE_URL);
-        new LoginPage(getDriver()).loginByUsernameAndPassword("standard_user", "secret_sauce");
+        new LoginPage(getDriver()).loginByUsernameAndPassword(
+                STANDARD_USERNAME,
+                STANDARD_PASSWORD
+        );
     }
 
     private String getPathToDownloadsFolder() {
