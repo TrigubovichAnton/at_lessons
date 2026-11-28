@@ -1,0 +1,30 @@
+package lesson26test;
+
+import lesson26test.elements.BaseElement;
+import lombok.extern.log4j.Log4j2;
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+
+@Log4j2
+public class DropdownElement extends BaseElement {
+
+    public DropdownElement(By locator, String name) {
+        super(locator, name);
+    }
+    public void selectByText(String text){
+        log.info("Выбор варианта '{}' выпадающем списке: {}", text, name);
+        Select select = new Select(getWait().until(ExpectedConditions.visibilityOfElementLocated(locator)));
+        select.selectByVisibleText(text);
+    }
+  public void selectByIndex(int index){
+        log.info("Выбор варианта по индексу {} выпадающем списке: {}", index, name);
+      Select select = new Select(getWait().until(ExpectedConditions.visibilityOfElementLocated(locator)));
+      select.selectByIndex(index);
+  }
+    public String getFirstSelectedOption() {
+        log.info("Выбор варианта по индексу {} выпадающем списке: {}", name);
+        Select select = new Select(getWait().until(ExpectedConditions.visibilityOfElementLocated(locator)));
+        return select.getFirstSelectedOption().getText();
+    }
+}
