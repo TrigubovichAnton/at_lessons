@@ -14,7 +14,7 @@ public class Lesson19Test extends BaseTest {
 
     @Test
     public void test(){
-        driver = new ChromeDriver();
+//        driver = new ChromeDriver();
         loginPage = new LoginPage(driver);
         productsPage = new ProductPage(driver);
 
