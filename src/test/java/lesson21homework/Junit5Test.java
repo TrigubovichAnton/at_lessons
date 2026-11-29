@@ -26,7 +26,7 @@ public class Junit5Test extends BaseTest {
     public void login(){
         driver = new ChromeDriver();
         loginPage = new LoginPage(driver);
-        driver.get(SWAG_LABS_LOGIN_PAGE_URL);
+        loginPage.getLoginPage();
         loginPage.loginByUsernameAndPawword(username,password);
         productPage = new ProductPage(driver);
         wait = new WebDriverWait(driver, Duration.ofSeconds(5));

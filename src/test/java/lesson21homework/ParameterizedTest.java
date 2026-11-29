@@ -27,7 +27,7 @@ public class ParameterizedTest {
     public void loginByDifferentUsers(String username, String password){
 loginPage.loginByUsernameAndPawword(username, password);
         String Title = productPage.getHeaderText();
-        Assert.assertEquals(Title,"Swag Labs","error");
+        Assert.assertEquals(Title,"Swag Labs","Ошибка: не совпадает заголовок сайта");
     }
     public static Stream<Arguments> differentUsers(){
 return Stream.of(
