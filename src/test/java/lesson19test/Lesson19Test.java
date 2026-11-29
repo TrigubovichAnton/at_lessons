@@ -1,5 +1,6 @@
 package lesson19test;
 
+import base.BaseTest;
 import org.example.bug.bug.pages.LoginPage;
 import org.example.bug.bug.pages.ProductPage;
 import org.openqa.selenium.chrome.ChromeDriver;

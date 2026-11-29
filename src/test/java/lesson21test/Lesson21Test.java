@@ -1,6 +1,6 @@
 package lesson21test;
 
-import lesson19test.BaseTest;
+import base.BaseTest;
 import org.example.bug.bug.pages.LoginPage;
 import org.example.bug.bug.pages.ProductPage;
 import org.testng.Assert;

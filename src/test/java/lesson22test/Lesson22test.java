@@ -1,13 +1,11 @@
 package lesson22test;
 
-import lesson19test.BaseTest;
+import base.BaseTest;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
-
-import static java.sql.DriverManager.getDriver;
 
 public class Lesson22test extends BaseTest {
     @Test

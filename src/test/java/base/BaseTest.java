@@ -1,4 +1,5 @@
-package lesson19test;
+package base;
+import org.example.bug.bug.pages.LoginPage;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -26,8 +27,6 @@ public abstract class BaseTest {
         Map<String, Object> expOptions = new HashMap<>();
         expOptions.put("profile.password_manager_leak_detection", false);
         chromeOptions.setExperimentalOption("prefs", expOptions);
-
-        driver = new ChromeDriver(chromeOptions);
         WebDriver driver = new ChromeDriver(chromeOptions);
         driverThreadLocal.set(driver);
         driver.manage().window().maximize();
