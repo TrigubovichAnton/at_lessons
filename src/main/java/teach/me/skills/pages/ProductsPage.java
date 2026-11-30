@@ -14,6 +14,22 @@ public class ProductsPage extends BasePage{
         super(driver);
     }
 
+    private By addToCartBackpackButton = By.id("add-to-cart-sauce-labs-backpack");
+    private By removeBackpackButton = By.id("remove-sauce-labs-backpack");
+    private By cartBadge = By.className("shopping_cart_badge");
+
+    public  void addBackpackToCart(){
+        driver.findElement(addToCartBackpackButton).click();
+    }
+
+    public boolean isRemovedButtomDisplayed(){
+        return driver.findElement(removeBackpackButton).isDisplayed();
+    }
+
+    public String getCartBadgeText(){
+        return driver.findElement(cartBadge).getText();
+    }
+
     public void selectFilterHighestToLowPrices(){
         WebElement dropDownElement = driver.findElement(By.className("product_sort_container"));
         Select options = new Select(dropDownElement);
