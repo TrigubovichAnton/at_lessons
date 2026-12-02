@@ -60,6 +60,5 @@ public class Lesson25Test extends BaseTest {
         openPage(SWAG_LABS_LOGIN_PAGE_URL);
 
         Assert.assertTrue(false);
-//        @Listeners(AllureTestNgListener.class)
     }
 }

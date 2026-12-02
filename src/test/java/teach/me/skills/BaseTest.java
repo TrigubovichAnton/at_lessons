@@ -7,13 +7,15 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
+import teach.me.skills.lesson23.AllureTestNgListener;
 import teach.me.skills.pages.LoginPage;
 
 import java.io.File;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
-
+@Listeners(AllureTestNgListener.class)
 public abstract class BaseTest {
 
     private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
@@ -24,7 +26,7 @@ public abstract class BaseTest {
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
 
-    public WebDriver getDriver() {
+    public static WebDriver getDriver() {
         return driverThreadLocal.get();
     }
 
