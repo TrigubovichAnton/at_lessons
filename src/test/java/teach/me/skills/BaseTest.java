@@ -1,5 +1,6 @@
 package teach.me.skills;
 
+import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -15,6 +16,7 @@ import java.io.File;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
+@Log4j2
 @Listeners(AllureTestNgListener.class)
 public abstract class BaseTest {
 
@@ -50,22 +52,29 @@ public abstract class BaseTest {
 
     @AfterMethod(alwaysRun = true)
     public void closeBrowser() {
+        log.info("Закрытие браузера. Текущий URL: {}", getDriver().getCurrentUrl());
         if (getDriver() != null) {
             getDriver().quit();
             driverThreadLocal.remove();
         }
+        log.info("Браузер закрыт");
     }
 
     public void openPage(String pageUrl) {
+        log.info("Открытие страницы: {}", pageUrl);
         getDriver().get(pageUrl);
+        log.info("Текущий URL: {}", getDriver().getCurrentUrl());
     }
 
     public void loginAsStandardUser() {
+
+        log.info("Начало авторизации пользователя: {}", STANDARD_USERNAME);
         openPage(SWAG_LABS_LOGIN_PAGE_URL);
         new LoginPage(getDriver()).loginByUsernameAndPassword(
                 STANDARD_USERNAME,
                 STANDARD_PASSWORD
         );
+       log.info("Пользователь {} успешно авторизован", STANDARD_USERNAME);
     }
 
     private String getPathToDownloadsFolder() {
