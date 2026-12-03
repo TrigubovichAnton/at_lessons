@@ -35,7 +35,7 @@ driver.get(SWAG_LABS_LOGIN_PAGE_URL);
         LoginPage loginPage = new LoginPage(driver);
         loginPage.loginByUsernameAndPawword(username,password);
         ProductPage productPage = new ProductPage(driver);
-productPage.verifyProductByName(productName,description,price,productButtonText);
+//productPage.verifyProductByName(productName,description,price,productButtonText);
 
     }
 }

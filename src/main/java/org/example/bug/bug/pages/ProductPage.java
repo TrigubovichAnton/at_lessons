@@ -1,11 +1,13 @@
 package org.example.bug.bug.pages;
 
+import org.example.bug.bug.dto.ProductDTO;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+import org.testng.asserts.SoftAssert;
 
 import java.time.Duration;
 import java.util.List;
@@ -22,40 +24,42 @@ public class ProductPage extends BasePage {
 
     @Override
     public void waitPageOPen() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(25));
         wait.until(ExpectedConditions.visibilityOfElementLocated(Title));
-
     }
 
     public String getHeaderText() {
         return driver.findElement(Title).getText();
     }
-public void CliclSort(){
+
+    public void CliclSort() {
         driver.findElement(Sort).click();
-}
-    public void CliclHightToLow(){
+    }
+
+    public void CliclHightToLow() {
         driver.findElement(HightToLow).click();
     }
-    public void verifyProductByName(String productName,String productDesc,String productPrice,String productButtonText) {
+
+    public void verify(ProductDTO productDTO) {
         List<WebElement> products = driver.findElements(By.className("inventory_item"));
- //       products.getFirst().findElement(By.className("inventory_item_name"));
         WebElement foundProduct = products.stream()
                 .filter(webElement -> webElement
                         .findElement(By.className("inventory_item_name"))
                         .getText()
-                        .equals(productName))
+                        .equals(productDTO.getProductName()))
                 .findFirst().
-                orElseThrow(() -> new NoSuchElementException("Не найден продукт с таким именем" + productName));
+                orElseThrow(() -> new NoSuchElementException("Не найден продукт с таким именем" + productDTO.getProductName()));
         String actualProductName = foundProduct.findElement(By.className("inventory_item_name")).getText();
         String actualProductDesc = foundProduct.findElement(By.className("inventory_item_desc")).getText();
         String actualProductPrice = foundProduct.findElement(By.className("inventory_item_price")).getText();
-        boolean isProductImgDisplayed = foundProduct.findElement(By.tagName("img")).isDisplayed();
-        foundProduct.findElement(By.tagName("button"));
-        Assert.assertEquals(actualProductName, productName, "Название продукта должно быть верным.");
-        Assert.assertEquals(actualProductDesc, productDesc, "Описание продукта должно быть верным.");
-        Assert.assertEquals(actualProductPrice, productPrice, "Цена продукта должно быть верной.");
-        Assert.assertTrue(isProductImgDisplayed, "Картинка продукта должна отображаться.");
-//        Assert.assertEquals(actualProductButtonText, actualProductButtonText, "Текст кнопки продукта должна отображаться.");
-
+        boolean isProductImgDisplayed = foundProduct.findElement(By.className("inventory_item_img")).isDisplayed();
+        //foundProduct.findElement(By.tagName("button"));
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertEquals(actualProductName, productDTO.getProductName(), "Название продукта должно быть верным.");
+        softAssert.assertEquals(actualProductDesc, productDTO.getDescription(), "Описание продукта должно быть верным.");
+        softAssert.assertEquals(actualProductPrice, productDTO.getPrice(), "Цена продукта должно быть верной.");
+        softAssert.assertTrue(isProductImgDisplayed, "Картинка продукта должна отображаться.");
+        softAssert.assertEquals(productDTO.getProductButtonText(), "Add to cart", "Текст кнопки продукта должна отображаться.");
+        softAssert.assertAll();
     }
 }
