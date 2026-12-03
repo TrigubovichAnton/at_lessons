@@ -27,7 +27,7 @@ public abstract class BaseTest {
         expOptions.put("profile.password_manager_leak_detection", false);
         chromeOptions.setExperimentalOption("prefs", expOptions);
 
-        driver = new ChromeDriver(chromeOptions);
+ //       driver = new ChromeDriver(chromeOptions);
         WebDriver driver = new ChromeDriver(chromeOptions);
         driverThreadLocal.set(driver);
         driver.manage().window().maximize();
