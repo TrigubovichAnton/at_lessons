@@ -1,39 +1,28 @@
 package teach.me.skills.pages;
 
+
+import lombok.*;
+
+import java.io.File;
+
+@Getter
+@Setter
+@ToString
+@EqualsAndHashCode
+@Data
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class ProductDTO {
 
-    private final String name;
-    private final String description;
-    private final String price;
-    private final boolean imageDisplayed;
-    private final String buttonText;
+    private String productName,
+            productDescription,
+            productPrice;
 
-    public ProductDTO(String name, String description, String price,
-                      boolean imageDisplayed, String buttonText) {
-        this.name = name;
-        this.description = description;
-        this.price = price;
-        this.imageDisplayed = imageDisplayed;
-        this.buttonText = buttonText;
-    }
+    @Builder.Default
+    private String productButtonText = "Add to cart";
 
-    public String getName() {
-        return name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public String getPrice() {
-        return price;
-    }
-
-    public boolean isImageDisplayed() {
-        return imageDisplayed;
-    }
-
-    public String getButtonText() {
-        return buttonText;
-    }
+    private File image;
 }
+
