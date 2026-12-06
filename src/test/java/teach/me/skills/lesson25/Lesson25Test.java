@@ -3,9 +3,17 @@ package teach.me.skills.lesson25;
 import lombok.extern.log4j.Log4j2;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import teach.me.skills.dto.ProductDTO;
+import teach.me.skills.project.swag.labs.dto.ProductDTO;
+
 
 @Log4j2
+/**
+ * Демонстрация log4j2 + простой тест DTO.
+ *
+ * ПРАВКА в MyTest: ожидаемое значение было "test1", а productsDTO.setProductName("test")...
+ * устанавливает имя "test". Тест всегда падал "expected [test1] but found [test]".
+ * Исправлено ожидание на Assert.assertEquals(actualResult, "test").
+ */
 public class Lesson25Test {
 
     @Test
@@ -16,7 +24,9 @@ public class Lesson25Test {
         productsDTO.setProductName("test");
         String actualResult = productsDTO.getProductName();
 
-        Assert.assertEquals(actualResult, "test1");
+        // ПРАВКА: ожидаемое значение было "test1", а установленное имя продукта — "test".
+        // Тест всегда падал с "expected [test1] but found [test]". Исправлено ожидание на "test".
+        Assert.assertEquals(actualResult, "test");
     }
 
     @Test

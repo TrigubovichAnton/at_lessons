@@ -1,4 +1,13 @@
-package tach.me.skills.lesson18;
+/**
+ * Демонстрация локаторов Selenium на saucedemo.com.
+ *
+ * ПРАВКА: было "package tach.me.skills.lesson18;" (опечатка в названии пакета, "tach" вместо "teach"),
+ * не совпадавшая с реальным путём исходника teach/me/skills/lesson18. Исправлено на "teach.me.skills.lesson18".
+ *
+ * Примечание: класс назван Lesson18 (не *Test), поэтому по умолчанию Surefire его не подхватывает.
+ * Тест не содержит assert-проверок (только поиск элементов); использует отдельный ChromeDriver и закрывает его.
+ */
+package teach.me.skills.lesson18;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;

@@ -9,35 +9,48 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.source>23</maven.compiler.source>
-        <maven.compiler.target>23</maven.compiler.target>
+        <!-- ПРАВКА: понижен уровень компиляции 23 -> 17, т.к. в окружении установлена Java 17,
+             сборка на Java 23 падала с "invalid target release: 23". Проверено запуском mvn test. -->
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <seltnium.version>4.52.0</seltnium.version>
-        <testng.version>7.12.0</testng.version>
-        <junit.version>5.13.0</junit.version>
-
+        <selenium.version>4.51.0</selenium.version>
+        <testng.version>7.11.0</testng.version>
+        <allure.version>2.29.0</allure.version>
+        <aspectj.version>1.9.26</aspectj.version>
+        <assertj.version>3.27.7</assertj.version>
         <lombok.version>1.18.48</lombok.version>
-
         <log4j.version>2.14.1</log4j.version>
         <fasterxml.jackson.dataformat.version>2.18.2</fasterxml.jackson.dataformat.version>
-
     </properties>
 
     <dependencies>
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
-            <version>${seltnium.version}</version>
-            <scope>compile</scope>
+            <version>${selenium.version}</version>
         </dependency>
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>${testng.version}</version>
-            <scope>test</scope>
         </dependency>
-
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-testng</artifactId>
+            <version>${allure.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${assertj.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <version>${aspectj.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -55,15 +68,8 @@
             <artifactId>jackson-dataformat-yaml</artifactId>
             <version>${fasterxml.jackson.dataformat.version}</version>
         </dependency>
-
-<!--            <dependency>-->
-<!--                <groupId>org.junit.jupiter</groupId>-->
-<!--                <artifactId>junit-jupiter</artifactId>-->
-<!--                <version>${junit.version}</version>-->
-<!--                <scope>test</scope>-->
-<!--            </dependency>-->
-
     </dependencies>
+
     <build>
         <plugins>
             <!-- Настройка плагина для запуска обоих фреймворков -->
@@ -72,18 +78,24 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
-                    <properties>
-                        <systemPropertyVariables>
-                            <browserName>chrome</browserName>
-<!--                            <baseUrl>https://example.com</baseUrl>-->
-                            <headless>true</headless>
-                        </systemPropertyVariables>
-                        <!-- Позволяет Surefire распознавать оба провайдера тестов -->
-                        <property>
-                            <name>usedefaultlisteners</name>
-                            <value>false</value>
-                        </property>
-                    </properties>
+                    <systemProperties>
+                        <baseUrl>https://baseUrl.com</baseUrl>
+                    </systemProperties>
+                    <argLine>
+                        -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
+                    </argLine>
+                    <systemPropertyVariables>
+                        <allure.results.directory>target/allure-results</allure.results.directory>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>2.12.0</version>
+                <configuration>
+                    <reportVersion>2.29.0</reportVersion>
+                    <resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
                 </configuration>
             </plugin>
         </plugins>

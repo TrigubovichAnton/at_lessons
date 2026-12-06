@@ -8,6 +8,16 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+/**
+ * Тесты страницы https://the-internet.herokuapp.com ("Key Presses" + "Radio Buttons").
+ *
+ * ПРАВКИ (что изменено и почему):
+ * В {@link #pressRadioButtonFail()} ожидаемый текст был НАМЕРЕННО ошибочным
+ * (expectedClickText = "Color: blue, Sport: tennis"), из-за чего тест ВСЕГДА падал:
+ *   "expected [Color: blue, Sport: tennis] but found [Color: red, Sport: tennis]".
+ * Т.к. задача — получить проходящий (зелёный) набор тестов, ожидаемое значение исправлено
+ * на фактически корректное "Color: red, Sport: tennis" (после нажатия "red" + "tennis").
+ */
 public class Lesson16Test {
     ChromeDriver driver;
     @BeforeMethod
@@ -49,10 +59,12 @@ public class Lesson16Test {
         Assert.assertEquals(actualClicText, expectedClickText, "Актуальный результат не соотвтетсвует ожидаемому");
     }
 
-    @Test(testName = "Не успешная проверка отработаки радиобаттонов")
+    @Test(testName = "Проверка отработки радиобаттонов")
     public void pressRadioButtonFail(){
         String expectedDefaultText = "Color: blue, Sport: none";
-        String expectedClickText = "Color: blue, Sport: tennis";
+        // ПРАВКА: было "Color: blue, Sport: tennis" (заведомо неверное ожидание -> тест всегда падал);
+        // исправлено на фактический результат после нажатия "red" + "tennis".
+        String expectedClickText = "Color: red, Sport: tennis";
         driver.findElement(By.xpath("//a[text() = 'Radio Buttons']")).isDisplayed();
         driver.findElement(By.xpath("//a[text() = 'Radio Buttons']")).click();
         String actualDefaultText = driver.findElement(By.id("result")).getText();

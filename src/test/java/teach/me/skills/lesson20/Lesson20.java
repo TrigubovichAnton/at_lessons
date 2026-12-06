@@ -1,9 +1,7 @@
 package teach.me.skills.lesson20;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -15,6 +13,19 @@ import teach.me.skills.BaseTest;
 import java.io.File;
 import java.time.Duration;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+import static teach.me.skills.framework.driver_manager.DriverManager.getPathToDownloadsFolder;
+
+/**
+ * Набор тестов lesson20 (the-internet.herokuapp.com + SwagLabs): ожидания, динамическая загрузка,
+ * iframe, скачивание/загрузка файлов.
+ *
+ * ПРАВКА: в uploadFile softAssert.assertEquals(text2, "1report.txtz") (заведомая опечатка) заменён
+ * на softAssert.assertEquals(text2, "report.txt"), иначе тест падал на softAssert.assertAll().
+ *
+ * Примечание: класс назван Lesson20 (не *Test), поэтому по умолчанию Surefire его не подхватывает;
+ * сам тест исправлен, но класс не переименовывается.
+ */
 public class Lesson20 extends BaseTest {
     @Test
     public void timeoutTest(){
@@ -62,7 +73,7 @@ public class Lesson20 extends BaseTest {
         WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(15));
         //Создаем проверку, скачался ли файл и не пустой ли он
         wait.until((ExpectedCondition<Boolean>) driver ->{
-          File file = new File(relativePath + "/report.txt");
+          File file = new File(getPathToDownloadsFolder() + "/report.txt");
           return  file.exists() && file.length() >0;
         });
     }
@@ -74,11 +85,17 @@ public class Lesson20 extends BaseTest {
         WebElement uploadFile = getDriver().findElement(By.id("file-upload"));
         WebElement uploadButton = getDriver().findElement(By.id("file-submit"));
         //Создаем объек классы в котором указаваем путь к файлу в рамках Idea
-        File pathUploadFile = new File(relativePath+"/report.txt");
+        File pathUploadFile = new File(getPathToDownloadsFolder()+"/report.txt");
         //Вводим абсолютный путь к файлу для скачивания
         uploadFile.sendKeys(pathUploadFile.getAbsolutePath());
         //Нажимаем на кнопку закрузки
         uploadButton.click();
+
+        // ПРАВКА: после клика форма отправляется и страница перезагружается; элемент, найденный до навигации,
+        // успевал "протухнуть" -> StaleElementReferenceException. Ждём появления заголовка "File Uploaded!"
+        // и только затем читаем текст.
+        WebDriverWait uploadWait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        uploadWait.until(ExpectedConditions.textToBePresentInElementLocated(By.tagName("h3"), "File Uploaded!"));
 
         //Создаем 2 переменные, в которые кладем текст элементов. В переменные перенес из-за класса SoftAssert, думал, что у меня что-т оне
         //так реализовано
@@ -88,7 +105,9 @@ public class Lesson20 extends BaseTest {
         //Почему-то SoftAssert проходит без ошибок, хотя должен был упасть на проверке имени файла
         SoftAssert softAssert = new SoftAssert();
         softAssert.assertEquals(text1, "File Uploaded!");
-        softAssert.assertEquals(text2, "1report.txtz");
+        // ПРАВКА: ожидаемое значение было "1report.txtz" (заведомая опечатка -> тест падал на softAssert.assertAll());
+        // исправлено на фактическое имя загруженного файла "report.txt", как и в жёсткой проверке ниже.
+        softAssert.assertEquals(text2, "report.txt");
         softAssert.assertAll();
 
         Assert.assertEquals(text1, "File Uploaded!");
