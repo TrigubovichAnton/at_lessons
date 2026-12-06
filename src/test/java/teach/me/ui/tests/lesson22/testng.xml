@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<!--
+  1. СЮИТА (SUITE): Глобальный контейнер для всего запуска.
+  - parallel/thread-count: Включает параллельный запуск на уровне методов во всей сюите (4 потока).
+  - verbose: Уровень логирования в консоль (от 1 до 10).
+  - configfailurepolicy: Если конфигурационный метод (@Before) падает, "skip" пропустит зависимые тесты.
+-->
+<suite name="Глобальное Suite Тестирование"
+       parallel="methods"
+       thread-count="4"
+       verbose="2"
+       configfailurepolicy="skip">
+
+    <!-- Глобальные параметры, доступные всем тестам через @Parameters -->
+    <parameter name="environment" value="stage" />
+    <parameter name="globalTimeout" value="5000" />
+
+    <!--
+      2. СЛУШАТЕЛИ (LISTENERS): Кастомные перехватчики событий.
+      Используются для логирования, генерации красивых отчетов (например, Allure) или скриншотов при падении.
+    -->
+    <listeners>
+<!--        <listener class-name="teach.me.skills.lesson21.OurListner" />-->
+    </listeners>
+
+    <!--
+      3. ТЕСТОВЫЙ КОНТЕКСТ (TEST #1): Первая изолированная группа тестов.
+      Здесь мы переопределяем параметр environment для конкретного окружения.
+    -->
+    <test name="Тесты Авторизации и Smoke" preserve-order="true">
+
+        <!-- Локальный параметр (переопределяет глобальный или задает новый) -->
+        <parameter name="browserName" value="firefox" />
+
+        <!--
+          4. ГРУППЫ (GROUPS): Фильтрация запускаемых тестов.
+          Запустятся ТОЛЬКО тесты с @Test(groups="smoke"), а тесты с группой "broken" будут проигнорированы.
+        -->
+        <groups>
+            <run>
+                <include name="smoke" />
+                <exclude name="broken" />
+            </run>
+        </groups>
+
+        <!-- Определение, какие именно классы искать для этого XML-тега -->
+        <classes>
+            <class name="tach.me.skills.lesson21.Lesson21Test" />
+        </classes>
+    </test>
+
+    <!--
+      5. ТЕСТОВЫЙ КОНТЕКСТ (TEST #2): Поиск тестов по пакетам (Packages).
+      Удобно, если у вас сотни классов — не нужно прописывать каждый вручную.
+    -->
+    <test name="Тесты API и Регресс">
+
+        <parameter name="browserName" value="firefox" />
+
+        <packages>
+            <package name="teach.me.skills.lesson21" />
+        </packages>
+    </test>
+
+    <!--
+      6. ТЕСТОВЫЙ КОНТЕКСТ (TEST #3): Включение конкретных методов.
+      Позволяет точечно выбрать, какие методы класса запускать, а какие — нет.
+    -->
+    <test name="Изолированный запуск методов">
+        <classes>
+            <class name="teach.me.skills.lesson21.TestngTest">
+                <methods>
+                    <include name="dataProviderTest" />
+                    <include name="standardTest" />
+                    <!-- testFailedPayment запущен не будет -->
+                    <exclude name="standardTest" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
