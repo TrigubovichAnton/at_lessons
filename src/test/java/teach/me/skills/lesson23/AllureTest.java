@@ -9,6 +9,7 @@ import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
+import teach.me.skills.BaseTest;
 import teach.me.skills.pages.LoginPage;
 
 import java.util.List;
@@ -39,6 +40,7 @@ public class AllureTest {
     @Issue("BUG-11")
     @TmsLink("TC-11")
     @Attachment
+
     public void loginUser() {
 
         driver = new ChromeDriver();
@@ -57,12 +59,13 @@ public class AllureTest {
         String secondElementPrice = prices.get(1).getText();
 
         firstElementPrice = firstElementPrice.replace("$", "");
-        secondElementPrice= secondElementPrice.replace("$", "");
+        secondElementPrice = secondElementPrice.replace("$", "");
 
         double firstElementPriceInDouble = Double.valueOf(firstElementPrice);
         double secondElementPriceInDouble = Double.valueOf(secondElementPrice);
 
-        Assert.assertTrue(firstElementPriceInDouble>secondElementPriceInDouble, "Цена первого товара должна быть больше цены второго товара");
+        Assert.assertTrue(firstElementPriceInDouble > secondElementPriceInDouble, "Цена первого товара должна быть больше цены второго товара");
+
 
     }
 }

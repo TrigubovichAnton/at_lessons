@@ -1,23 +1,35 @@
 package teach.me.skills.lesson20;
 
-
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import java.time.Duration;
 
 
-
 public class Lesson20Test {
+
+    private ChromeDriver driver;
+
+    @BeforeMethod
+    public void setUp() {
+        driver = new ChromeDriver();
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
 
     @Test
     public void timeoutTest() {
-        ChromeDriver driver = new ChromeDriver();
-
         String expectedText = "Hello World!";
 
         driver.get("https://the-internet.herokuapp.com/dynamic_loading");
@@ -34,33 +46,23 @@ public class Lesson20Test {
         System.out.println(finishText);
 
         Assert.assertEquals(finishText, expectedText, "Текст не совпадает");
-
-
     }
 
     @Test
     public void enableDisableTest() {
-        ChromeDriver driver = new ChromeDriver();
-
         driver.get("https://the-internet.herokuapp.com/dynamic_controls");
 
         WebElement input = driver.findElement(By.cssSelector("[id='input-example'] input"));
 
         Assert.assertFalse(input.isEnabled(), "Поле должно быть disabled");
         driver.findElement(By.cssSelector("[id='input-example'] button")).click();
-                WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-//        FluentWait<ChromeDriver> fluent = new FluentWait<>(driver)
-//                .withTimeout(Duration.ofSeconds(30))
-//                .pollingEvery(Duration.ofSeconds(1))
-//                .ignoring(NoSuchElementException.class);
-//        fluent.until(driver1 -> driver1.findElement(By.cssSelector("[id='input-example'] input")).isEnabled());
-                wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("[id='input-example'] input")));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("[id='input-example'] input")));
         Assert.assertTrue(input.isEnabled(), "Поле должно быть enable");
     }
 
     @Test
     public void iframeTest() {
-        ChromeDriver driver = new ChromeDriver();
         driver.get("https://the-internet.herokuapp.com/iframe");
         driver.switchTo().frame(driver.findElement(By.id("mce_0_ifr")));
         System.out.println(driver.findElement(By.id("tinymce")).getText());
@@ -70,11 +72,7 @@ public class Lesson20Test {
 
     @Test
     public void download() {
-        ChromeDriver driver = new ChromeDriver();
         driver.get("https://the-internet.herokuapp.com/download");
         driver.findElement(By.xpath("//*[@href='download/01.jpg']")).click();
     }
-
-
 }
-
