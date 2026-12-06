@@ -14,7 +14,7 @@ public class DropdownElement extends BaseElement {
     }
 
     public void selectByText(String text) {
-        log.info("Выбор варианта '{}' выпадающем списке: {}", text, name);
+        log.info("Выбор варианта '{}' в выпадающем списке: {}", text, name);
         Select select = new Select(getWait().until(ExpectedConditions.visibilityOfElementLocated(locator)));
         select.selectByVisibleText(text);
     }
