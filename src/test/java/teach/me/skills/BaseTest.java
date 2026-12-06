@@ -7,6 +7,9 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import teach.me.skills.pages.driver_manager.DriverManager;
+import org.testng.annotations.Listeners;
+import teach.me.skills.lesson23.AllureTestNgListener;
 
 import java.io.File;
 import java.time.Duration;
@@ -15,33 +18,24 @@ import java.util.Map;
 
 public abstract class BaseTest {
 
-    protected ChromeDriver driver;
+    protected WebDriver driver;
 
+    public static WebDriver getDriver() {
+        return DriverManager.getDriver();
+    }
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
     public String THE_INTERNET_PAGE_URL = "https://the-internet.herokuapp.com/";
+
     @BeforeMethod
     public void init() {
-        System.out.println(getPathToDownloadsFolder());
-        ChromeOptions chromeOptions = new ChromeOptions();
-        Map<String, Object> expOptions = new HashMap<>();
-        expOptions.put("download.default_directory", getPathToDownloadsFolder());
-        expOptions.put("download.prompt_for_download", false);
-        expOptions.put("download.directory_upgrade", true);
-        expOptions.put("plugins.always_open_pdf_externally", true);
-        expOptions.put("profile.password_manager_leak_detection", false);
-        chromeOptions.setExperimentalOption("prefs", expOptions);
-        driver = new ChromeDriver(chromeOptions);
-        driver.manage().window().maximize();
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+        driver = DriverManager.createDriver();
     }
 
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void closeBrowser() {
-        driver.quit();
+        DriverManager.closeDriver();
     }
-
     public void openPage(String pageUrl) {
         driver.get(pageUrl);
     }
