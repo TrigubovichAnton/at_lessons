@@ -30,10 +30,10 @@ public class ProductPage extends BasePage {
     public String getHeaderText() {
         return driver.findElement(Title).getText();
     }
-public void CliclSort(){
+public void cliclSort(){
         driver.findElement(Sort).click();
 }
-    public void CliclHightToLow(){
+    public void cliclHightToLow(){
         driver.findElement(HightToLow).click();
     }
     public void verifyProductByName(String productName,String productDesc,String productPrice,String productButtonText) {

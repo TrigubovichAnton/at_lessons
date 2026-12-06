@@ -47,6 +47,9 @@ public abstract class BaseTest {
         });
 
     }
+    public void openPage(String SWAG_LABS_LOGIN_PAGE_URL){
+        getDriver().get("https://www.saucedemo.com/");
+    }
 
     @AfterMethod(alwaysRun = true)
     public void closeBrowser() {
