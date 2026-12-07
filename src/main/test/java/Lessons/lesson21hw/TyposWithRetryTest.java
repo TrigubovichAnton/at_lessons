@@ -2,13 +2,12 @@ package Lessons.lesson21hw;
 
 import Lessons.Base.BaseTest;
 import org.openqa.selenium.By;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class TyposTestWithRetry extends BaseTest {
+    public class TyposWithRetryTest extends BaseTest {
 
-@Test(retryAnalyzer = RetryListener.class, description = "Проверка опечатки в тексте")
+    @Test(retryAnalyzer = RetryListener.class, description = "Проверка опечатки в тексте")
     public void typosTest(){
     getDriver().get(" https://the-internet.herokuapp.com/typos");
 
