@@ -18,11 +18,11 @@ public class ProductsPage extends BasePage{
     private By cartBadge = By.className("shopping_cart_badge");
     private By cartLink = By.className("shopping_cart_link");
 
-    public  void addBackpackToCart(){
+    public  void addSauceLabsBackpackToCart(){
         driver.findElement(addToCartBackpackButton).click();
     }
 
-    public boolean isRemovedButtomDisplayed(){
+    public boolean isRemovedButtonOfSauceLabsBackpackDisplayed(){
         return driver.findElement(removeBackpackButton).isDisplayed();
     }
 
@@ -30,7 +30,7 @@ public class ProductsPage extends BasePage{
         return driver.findElement(cartBadge).getText();
     }
 
-    public CartPage goToCart(){
+    public CartPage goToCartPage(){
         driver.findElement(cartLink).click();
         return new CartPage(driver);
     }

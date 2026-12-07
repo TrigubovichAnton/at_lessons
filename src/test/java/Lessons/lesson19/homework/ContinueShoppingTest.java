@@ -10,7 +10,6 @@ public class ContinueShoppingTest extends BaseTest {
 
     @Test(testName = "Проверка кнопки Continue Shopping на странице корзины")
     public void continueShoppingTest(){
-
         driver.get("https://www.saucedemo.com/cart.html");
 
         CartPage cartPage = new CartPage(driver);
