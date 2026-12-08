@@ -1,38 +1,51 @@
 package lesson19test;
+import io.qameta.allure.Attachment;
+import lombok.extern.log4j.Log4j2;
+import org.example.bug.bug.project.swag.labs.dto.ProductDTO;
+import org.example.bug.bug.project.swag.labs.dto.UserDTO;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 import java.time.Duration;
-import java.util.HashMap;
-import java.util.Map;
 
+@Log4j2
 public abstract class BaseTest {
-    private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
-    protected ChromeDriver driver;
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
+    public String THE_INTERNET_PAGE_URL = "https://the-internet.herokuapp.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
-    public static WebDriver getDriver() {
-        return driverThreadLocal.get();
-    }
+    public static UserDTO STANDARD_USER = new UserDTO("standard_user", "secret_sauce");
 
     @BeforeMethod(alwaysRun = true)
     public void init() {
-        ChromeOptions chromeOptions = new ChromeOptions();
-        Map<String, Object> expOptions = new HashMap<>();
-        expOptions.put("profile.password_manager_leak_detection", false);
-        chromeOptions.setExperimentalOption("prefs", expOptions);
+        createDriver();
+    }
 
-        driver = new ChromeDriver(chromeOptions);
-        WebDriver driver = new ChromeDriver(chromeOptions);
-        driverThreadLocal.set(driver);
-        driver.manage().window().maximize();
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(20));
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+    @AfterMethod(alwaysRun = true)
+    public void closeBrowser(ITestResult result) {
+        if (!result.isSuccess() && getDriver() != null)
+            takeAllureScreenshot(getDriver());
+        closeDriver();
+    }
+
+    public void openPage(String pageUrl) {
+        getDriver().get(pageUrl);
+    }
+
+
+    @Attachment(value = "Скриншот при падении", type = "image/png", fileExtension = ".png")
+    public void takeAllureScreenshot(WebDriver driver) {
+        try {
+            log.info("Скриншот экрана при падении");
+            ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+        } catch (Exception e) {
+            log.error("Ошибка при снятии скриншота: {}", e.getMessage());
+        }
     }
 
     public static void waitForJQueryAjax(WebDriver driver) {
@@ -45,14 +58,13 @@ public abstract class BaseTest {
                     "return (window.jQuery !== undefined) && (jQuery.active === 0);"
             );
         });
-
     }
 
-    @AfterMethod(alwaysRun = true)
-    public void closeBrowser() {
-        if (getDriver() != null) {
-            getDriver().quit();
-            driverThreadLocal.remove();
-        }
+    public ProductDTO getProductForTest() {
+        return ProductDTO.builder()
+                .productName("Sauce Labs Backpack")
+                .productDescription("carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.")
+                .productPrice("$29.99")
+                .build();
     }
 }

@@ -5,8 +5,9 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import jdk.jfr.Description;
 import lesson19test.BaseTest;
-import org.example.bug.bug.pages.LoginPage;
-import org.example.bug.bug.pages.ProductPage;
+import lesson19test.OldBaseTest;
+import org.example.bug.bug.project.swag.labs.pages.LoginPage;
+import org.example.bug.bug.project.swag.labs.pages.ProductPage;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -19,7 +20,7 @@ import org.testng.annotations.Test;
 @Epic("Epic: UI тестирование проекта Swag Labs")
 @Feature("Feature: Сервис продуктовой  страницы")
 @Story("Story: Тестирование функционала фильтрации")
-public class Lesson23Test extends BaseTest {
+public class Lesson23Test extends OldBaseTest {
 
     public void logintest() {
         String username = "standard_user";

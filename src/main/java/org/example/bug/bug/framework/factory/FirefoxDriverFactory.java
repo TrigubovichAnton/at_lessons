@@ -1,10 +1,10 @@
-package org.example.bug.bug.factory;
+package org.example.bug.bug.framework.factory;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 
-import static org.example.bug.bug.driver_manager.DriverManager.getPathToDownloadsFolder;
+import static org.example.bug.bug.framework.driver_manager.DriverManager.getPathToDownloadsFolder;
 
 public class FirefoxDriverFactory extends BaseDriverFactory {
     @Override

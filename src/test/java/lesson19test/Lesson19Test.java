@@ -1,13 +1,13 @@
 package lesson19test;
 
-import org.example.bug.bug.pages.LoginPage;
-import org.example.bug.bug.pages.ProductPage;
+import org.example.bug.bug.project.swag.labs.pages.LoginPage;
+import org.example.bug.bug.project.swag.labs.pages.ProductPage;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 
-public class Lesson19Test extends BaseTest {
+public class Lesson19Test extends OldBaseTest {
 
     LoginPage loginPage;
     ProductPage productsPage;

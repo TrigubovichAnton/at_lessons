@@ -1,12 +1,17 @@
 package lesson26test;
 
 import lesson19test.BaseTest;
-import org.example.bug.bug.pages.LoginPage;
-import org.example.bug.bug.pages.ProductPage;
+import org.example.bug.bug.framework.elements.BaseElement;
+import org.example.bug.bug.framework.elements.DropdownElement;
+import org.example.bug.bug.framework.elements.InputElement;
+import org.example.bug.bug.project.swag.labs.pages.LoginPage;
+import org.example.bug.bug.project.swag.labs.pages.ProductPage;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+
+import static org.example.bug.bug.framework.driver_manager.DriverManager.getDriver;
 
 public class Lesson26Test extends BaseTest {
     LoginPage loginPage;
@@ -29,5 +34,14 @@ public class Lesson26Test extends BaseTest {
         Assert.assertEquals(dropdown.getFirstSelectedOption(), "Option 1");
         dropdown.selectByIndex(2);
         Assert.assertEquals(dropdown.getFirstSelectedOption(), "Option 2");
+    }
+    @Test
+    public void test1(){
+        getDriver().get("https://www.saucedemo.com/");
+        new InputElement(INPUT_LOGIN,"Поле ввода логина").inputText("standard_user");
+        new InputElement(INPUT_PASSWORD,"Поле ввода пароля").inputText("secret_sauce");
+        new BaseElement(LOGIN_BUTTON,"клик лкм").click();
+        String Title = productPage.getHeaderText();
+        Assert.assertEquals(Title,"Swag Labs","error");
     }
 }

@@ -1,6 +1,5 @@
-package lesson26test.elements;
+package org.example.bug.bug.framework.elements;
 
-import lesson19test.BaseTest;
 import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -9,6 +8,8 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+
+import static org.example.bug.bug.framework.driver_manager.DriverManager.getDriver;
 
 @Log4j2
 public class BaseElement {
@@ -19,7 +20,7 @@ public class BaseElement {
     public BaseElement(By locator, String name) {
         this.locator = locator;
         this.name = name;
-        driver = BaseTest.getDriver();
+        driver = getDriver();
     }
     protected WebDriverWait getWait() {
         return new WebDriverWait(driver, Duration.ofSeconds(5));

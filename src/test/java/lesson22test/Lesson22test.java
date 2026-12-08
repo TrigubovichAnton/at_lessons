@@ -1,6 +1,7 @@
 package lesson22test;
 
 import lesson19test.BaseTest;
+import lesson19test.OldBaseTest;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
@@ -9,7 +10,7 @@ import org.testng.asserts.SoftAssert;
 
 import static java.sql.DriverManager.getDriver;
 
-public class Lesson22test extends BaseTest {
+public class Lesson22test extends OldBaseTest {
     @Test
     public void test1(){
         System.out.println(System.getProperty("browserName"));

@@ -1,9 +1,9 @@
-package org.example.bug.bug.driver_manager;
+package org.example.bug.bug.framework.driver_manager;
 
 import org.openqa.selenium.WebDriver;
-import org.example.bug.bug.factory.ChromeDriverFactory;
+import org.example.bug.bug.framework.factory.ChromeDriverFactory;
 
-import org.example.bug.bug.factory.FirefoxDriverFactory;
+import org.example.bug.bug.framework.factory.FirefoxDriverFactory;
 
 import java.io.File;
 import java.time.Duration;
@@ -31,7 +31,7 @@ public class DriverManager {
             }
         }
 
-//        driver = new EventFiringDecorator<>(new Highlighter()).decorate(driver);
+  //      driver = new EventFiringDecorator<>(new Highlighter()).decorate(driver);
         driverThreadLocal.set(driver);
         setupDriver();
         return getDriver();
@@ -46,8 +46,8 @@ public class DriverManager {
 
     private static void setupDriver() {
         getDriver().manage().window().maximize();
-        getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(15));
-        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+        getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     }
 
     public static String getPathToDownloadsFolder() {

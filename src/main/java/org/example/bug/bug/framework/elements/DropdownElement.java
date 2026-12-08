@@ -1,6 +1,5 @@
-package lesson26test;
+package org.example.bug.bug.framework.elements;
 
-import lesson26test.elements.BaseElement;
 import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;

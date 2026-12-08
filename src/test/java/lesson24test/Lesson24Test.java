@@ -1,12 +1,13 @@
 package lesson24test;
 
 import lesson19test.BaseTest;
-import org.example.bug.bug.pages.LoginPage;
-import org.example.bug.bug.pages.ProductPage;
+import lesson19test.OldBaseTest;
+import org.example.bug.bug.project.swag.labs.pages.LoginPage;
+import org.example.bug.bug.project.swag.labs.pages.ProductPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class Lesson24Test extends BaseTest {
+public class Lesson24Test extends OldBaseTest {
     @Test
     public void loginTest(){
         String username = "standard_user",

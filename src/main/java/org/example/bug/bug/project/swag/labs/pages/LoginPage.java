@@ -1,4 +1,4 @@
-package org.example.bug.bug.pages;
+package org.example.bug.bug.project.swag.labs.pages;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;

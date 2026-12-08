@@ -1,4 +1,4 @@
-package org.example.bug.bug.factory;
+package org.example.bug.bug.framework.factory;
 
 import org.openqa.selenium.WebDriver;
 

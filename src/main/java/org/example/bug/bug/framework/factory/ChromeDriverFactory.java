@@ -1,4 +1,4 @@
-package org.example.bug.bug.factory;
+package org.example.bug.bug.framework.factory;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -7,7 +7,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.example.bug.bug.driver_manager.DriverManager.getPathToDownloadsFolder;
+import static org.example.bug.bug.framework.driver_manager.DriverManager.getPathToDownloadsFolder;
 
 public class ChromeDriverFactory extends BaseDriverFactory {
     @Override
