@@ -14,6 +14,8 @@ import org.testng.annotations.BeforeMethod;
 
 import java.time.Duration;
 
+import static org.example.bug.bug.framework.driver_manager.DriverManager.*;
+
 @Log4j2
 public abstract class BaseTest {
     public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
