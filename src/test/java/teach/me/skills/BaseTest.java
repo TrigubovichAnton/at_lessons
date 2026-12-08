@@ -5,6 +5,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -13,9 +14,12 @@ import teach.me.skills.lesson23.AllureTestNgListener;
 import teach.me.skills.pages.LoginPage;
 
 import java.io.File;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
+
 @Log4j2
 @Listeners(AllureTestNgListener.class)
 public abstract class BaseTest {
@@ -43,7 +47,15 @@ public abstract class BaseTest {
         expOptions.put("plugins.always_open_pdf_externally", true);
         expOptions.put("profile.password_manager_leak_detection", false);
         chromeOptions.setExperimentalOption("prefs", expOptions);
-        driver = new ChromeDriver(chromeOptions);
+        String remoteUrl = System.getProperty("remoteUrl");
+        if (remoteUrl != null && !remoteUrl.isEmpty()) {
+            try {
+                driver = new RemoteWebDriver(new URL(remoteUrl), chromeOptions);
+            } catch (MalformedURLException e) {
+                throw new RuntimeException("Неверный URL для Selenium Grid: " + remoteUrl, e);
+            }
+        } else
+            driver = new ChromeDriver(chromeOptions);
         driverThreadLocal.set(driver);
         getDriver().manage().window().maximize();
         getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
@@ -74,7 +86,7 @@ public abstract class BaseTest {
                 STANDARD_USERNAME,
                 STANDARD_PASSWORD
         );
-       log.info("Пользователь {} успешно авторизован", STANDARD_USERNAME);
+        log.info("Пользователь {} успешно авторизован", STANDARD_USERNAME);
     }
 
     private String getPathToDownloadsFolder() {
