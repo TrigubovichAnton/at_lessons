@@ -16,6 +16,7 @@ public class FirefoxDriverFactory extends BaseDriverFactory {
         // Скрываем окно со списком загрузок при старте скачивания
         options.addPreference("browser.download.manager.showWhenStarting", false);
         options.addPreference("browser.download.ui.showAlertOnComplete", false);
+        options.addArguments("--headless");
         return new FirefoxDriver(options);
     }
 }
