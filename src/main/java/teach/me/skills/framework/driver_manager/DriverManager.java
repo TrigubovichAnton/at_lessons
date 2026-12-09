@@ -17,22 +17,16 @@ public class DriverManager {
 
     public static WebDriver createDriver() {
         WebDriver driver;
-        String browserName = "chrome";
+        String browserName = "firefox";
         switch (browserName) {
-            case "chrome" -> {
-                driver = new ChromeDriverFactory().createDriver();
-            }
-            case "firefox" -> {
-                driver = new FirefoxDriverFactory().createDriver();
-            }
-            default -> {
-                driver = new ChromeDriverFactory().createDriver();
-            }
+            case "chrome" -> driver = new ChromeDriverFactory().createDriver();
+            case "firefox" -> driver = new FirefoxDriverFactory().createDriver();
+            default -> driver = new ChromeDriverFactory().createDriver();
         }
 
 //        driver = new EventFiringDecorator<>(new Highlighter()).decorate(driver);
         driverThreadLocal.set(driver);
-        setupDriver();
+        setupDriver(driver);
         return getDriver();
     }
 
@@ -43,10 +37,10 @@ public class DriverManager {
         }
     }
 
-    private static void setupDriver() {
-        getDriver().manage().window().maximize();
-        getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
-        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+    private static void setupDriver(WebDriver driver) {
+        driver.manage().window().maximize();
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     }
 
     public static String getPathToDownloadsFolder() {

@@ -10,6 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import teach.me.skills.framework.driver_manager.DriverManager;
 import teach.me.skills.project.swag.labs.dto.ProductDTO;
 
 
@@ -49,7 +50,7 @@ public abstract class BaseTest {
      * с "cannot find symbol: method getDriver()". Добавлен общий accessor в базовый класс.
      */
     public WebDriver getDriver() {
-        return teach.me.skills.framework.driver_manager.DriverManager.getDriver();
+        return DriverManager.getDriver();
     }
 
 
