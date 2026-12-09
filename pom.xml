@@ -11,8 +11,8 @@
     <properties>
         <!-- ПРАВКА: понижен уровень компиляции 23 -> 17, т.к. в окружении установлена Java 17,
              сборка на Java 23 падала с "invalid target release: 23". Проверено запуском mvn test. -->
-        <maven.compiler.source>23</maven.compiler.source>
-        <maven.compiler.target>23</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <selenium.version>4.51.0</selenium.version>
@@ -21,7 +21,7 @@
         <aspectj.version>1.9.26</aspectj.version>
         <assertj.version>3.27.7</assertj.version>
         <lombok.version>1.18.48</lombok.version>
-        <log4j.version>2.14.1</log4j.version>
+        <log4j.version>2.20.0</log4j.version>
         <fasterxml.jackson.dataformat.version>2.18.2</fasterxml.jackson.dataformat.version>
     </properties>
 
@@ -55,6 +55,7 @@
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>${lombok.version}</version>
+            <scope>test</scope>
         </dependency>
 
         <dependency>
@@ -96,6 +97,21 @@
                 <configuration>
                     <reportVersion>2.29.0</reportVersion>
                     <resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version> <!-- Укажите вашу версию Lombok -->
+                        </path>
+                    </annotationProcessorPaths>
                 </configuration>
             </plugin>
         </plugins>

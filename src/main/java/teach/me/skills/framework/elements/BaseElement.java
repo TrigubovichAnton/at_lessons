@@ -8,7 +8,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+import static teach.me.skills.framework.driver_manager.DriverManager.*;
 
 @Log4j2
 public class BaseElement {
