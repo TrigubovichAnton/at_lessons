@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import teach.me.skills.framework.config.EnvironmentConfig;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -24,12 +25,11 @@ public class ChromeDriverFactory extends BaseDriverFactory {
         expOptions.put("profile.password_manager_leak_detection", false);
         chromeOptions.setExperimentalOption("prefs", expOptions);
 
-        String remoteUrl = System.getProperty("remoteUrl");
-        if (remoteUrl != null && !remoteUrl.isEmpty()) {
+        if (EnvironmentConfig.frameworkConfig.isBrowserRemote()) {
             try {
-                return new RemoteWebDriver(new URL(remoteUrl), chromeOptions);
+                return new RemoteWebDriver(new URL(EnvironmentConfig.frameworkConfig.browserRemoteUrl()), chromeOptions);
             } catch (MalformedURLException e) {
-                throw new RuntimeException("Неверный URL для Selenium Grid: " + remoteUrl, e);
+                throw new RuntimeException("Неверный URL для Selenium Grid: " + EnvironmentConfig.frameworkConfig.browserRemoteUrl(), e);
             }
         }
         return new ChromeDriver(chromeOptions);

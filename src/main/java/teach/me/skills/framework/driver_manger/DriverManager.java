@@ -1,7 +1,9 @@
 package teach.me.skills.framework.driver_manger;
 
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.events.EventFiringDecorator;
+import teach.me.skills.framework.config.EnvironmentConfig;
 import teach.me.skills.framework.factory.ChromeDriverFactory;
 import teach.me.skills.framework.factory.FirefoxDriverFactory;
 import teach.me.skills.framework.highlighter.Highlighter;
@@ -19,17 +21,10 @@ public class DriverManager {
 
     public static WebDriver createDriver() {
         WebDriver driver;
-        String browserName = "chrome";
-        switch (browserName) {
-            case "chrome" -> {
-                driver = new ChromeDriverFactory().createDriver();
-            }
-            case "firefox" -> {
-                driver = new FirefoxDriverFactory().createDriver();
-            }
-            default -> {
-                driver = new ChromeDriverFactory().createDriver();
-            }
+        switch (EnvironmentConfig.frameworkConfig.browserName()) {
+            case "chrome" -> driver = new ChromeDriverFactory().createDriver();
+            case "firefox" -> driver = new FirefoxDriverFactory().createDriver();
+            default -> driver = new ChromeDriverFactory().createDriver();
         }
 
         driver = new EventFiringDecorator<>(new Highlighter()).decorate(driver);
@@ -46,7 +41,7 @@ public class DriverManager {
     }
 
     private static void setupDriver() {
-        getDriver().manage().window().maximize();
+        getDriver().manage().window().setSize(new Dimension(1510, 740));
         getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(5));
         getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     }
