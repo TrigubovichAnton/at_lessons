@@ -20,6 +20,7 @@
         <assertj.version>3.27.7</assertj.version>
         <lombok.version>1.18.48</lombok.version>
         <log4j.version>2.14.1</log4j.version>
+        <owner.version>1.0.12</owner.version>
         <fasterxml.jackson.dataformat.version>2.18.2</fasterxml.jackson.dataformat.version>
     </properties>
 
@@ -66,6 +67,11 @@
             <groupId>com.fasterxml.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-yaml</artifactId>
             <version>${fasterxml.jackson.dataformat.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.aeonbits.owner</groupId>
+            <artifactId>owner</artifactId>
+            <version>${owner.version}</version>
         </dependency>
     </dependencies>
 
