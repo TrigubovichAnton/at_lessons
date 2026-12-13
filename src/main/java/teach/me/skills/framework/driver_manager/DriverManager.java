@@ -1,6 +1,7 @@
 package teach.me.skills.framework.driver_manager;
 
 import org.openqa.selenium.WebDriver;
+import teach.me.skills.framework.config.EnvironmentConfig;
 import teach.me.skills.framework.factory.ChromeDriverFactory;
 import teach.me.skills.framework.factory.FirefoxDriverFactory;
 
@@ -17,8 +18,7 @@ public class DriverManager {
 
     public static WebDriver createDriver() {
         WebDriver driver;
-        String browserName = "firefox";
-        switch (browserName) {
+        switch (EnvironmentConfig.frameworkConfig.browserName()) {
             case "chrome" -> driver = new ChromeDriverFactory().createDriver();
             case "firefox" -> driver = new FirefoxDriverFactory().createDriver();
             default -> driver = new ChromeDriverFactory().createDriver();

@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import teach.me.skills.framework.config.EnvironmentConfig;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -13,24 +14,23 @@ import static teach.me.skills.framework.driver_manager.DriverManager.getPathToDo
 public class FirefoxDriverFactory extends BaseDriverFactory {
     @Override
     public WebDriver createDriver() {
-        FirefoxOptions options = new FirefoxOptions();
-        options.addPreference("browser.download.folderList", 2);
+        FirefoxOptions firefoxOptions = new FirefoxOptions();
+        firefoxOptions.addPreference("browser.download.folderList", 2);
         // Передаем абсолютный путь к папке скачивания
-        options.addPreference("browser.download.dir", getPathToDownloadsFolder());
+        firefoxOptions.addPreference("browser.download.dir", getPathToDownloadsFolder());
         // Скрываем окно со списком загрузок при старте скачивания
-        options.addPreference("browser.download.manager.showWhenStarting", false);
-        options.addPreference("browser.download.ui.showAlertOnComplete", false);
-        options.addArguments("--headless");
+        firefoxOptions.addPreference("browser.download.manager.showWhenStarting", false);
+        firefoxOptions.addPreference("browser.download.ui.showAlertOnComplete", false);
+//        firefoxOptions.addArguments("--headless=new");
 
-        String remoteUrl = System.getProperty("remoteUrl");
-        if (remoteUrl != null && !remoteUrl.isEmpty()) {
+        if (EnvironmentConfig.frameworkConfig.isBrowserRemote()) {
             try {
-                return new RemoteWebDriver(new URL(remoteUrl), options);
+                return new RemoteWebDriver(new URL(EnvironmentConfig.frameworkConfig.browserRemoteUrl()), firefoxOptions);
             } catch (MalformedURLException e) {
-                throw new RuntimeException("Неверный URL для Selenium Grid: " + remoteUrl, e);
+                throw new RuntimeException("Неверный URL для Selenium Grid: " + EnvironmentConfig.frameworkConfig.isBrowserRemote(), e);
             }
         }
-        return new FirefoxDriver(options);
+        return new FirefoxDriver(firefoxOptions);
 
     }
 }

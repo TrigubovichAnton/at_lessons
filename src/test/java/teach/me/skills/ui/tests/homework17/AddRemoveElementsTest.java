@@ -1,5 +1,6 @@
 package teach.me.skills.ui.tests.homework17;
 
+import io.qameta.allure.Epic;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
@@ -10,6 +11,7 @@ import java.util.List;
 
 public class AddRemoveElementsTest extends BaseTest {
 
+    @Epic("Epic")
     @Test
     public void addRemoveElementsTest(){
         openPage(THE_INTERNET_PAGE_URL);
