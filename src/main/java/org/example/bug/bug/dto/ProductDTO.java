@@ -1,21 +1,21 @@
 package org.example.bug.bug.dto;
 
 import lombok.Builder;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.io.File;
-
-@Getter
-@Setter
+@Data
 @Builder
-
 public class ProductDTO {
-    private String productName,
+    private String username,
+            password,
+            productName,
             productDescription,
-            productPrice,
-            productButtonText = "Add to cart";
-    private File image;
+            productPrice;
+    @Builder.Default
+           private String productButtonText ="Add to cart";
 }
 
 

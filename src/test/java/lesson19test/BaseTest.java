@@ -1,4 +1,5 @@
 package lesson19test;
+import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -10,7 +11,7 @@ import org.testng.annotations.BeforeMethod;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
-
+@Log4j2
 public abstract class BaseTest {
     private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
     protected ChromeDriver driver;
@@ -48,7 +49,8 @@ public abstract class BaseTest {
 
     }
     public void openPage(String SWAG_LABS_LOGIN_PAGE_URL){
-        getDriver().get("https://www.saucedemo.com/");
+        log.info("Переход на страницу: {}",SWAG_LABS_LOGIN_PAGE_URL);
+        getDriver().get(SWAG_LABS_LOGIN_PAGE_URL);
     }
 
     @AfterMethod(alwaysRun = true)
