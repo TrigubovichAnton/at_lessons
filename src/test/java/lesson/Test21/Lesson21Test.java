@@ -1,13 +1,12 @@
 package lesson.Test21;
 
-import lesson.Test19.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import pages.LoginPage;
 import pages.ProductsPage;
 
-public class Lesson21Test extends BaseTest {
+public class Lesson21Test extends lesson.Test19.BaseTest {
 
     @Test(dataProvider = "DataProviderUsernameAndPassword")
     public void loginTest(String username, String password) {

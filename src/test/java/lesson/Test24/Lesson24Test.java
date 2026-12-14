@@ -1,6 +1,5 @@
 package lesson.Test24;
 
-import lesson.Test19.BaseTest;
 import lesson.Test23.AllureTestNgListener;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -10,7 +9,7 @@ import pages.LoginPage;
 import pages.ProductsPage;
 
 @Listeners(AllureTestNgListener.class)
-public class Lesson24Test extends BaseTest {
+public class Lesson24Test extends lesson.Test19.BaseTest {
 
     LoginPage loginPage;
     ProductsPage productsPage;

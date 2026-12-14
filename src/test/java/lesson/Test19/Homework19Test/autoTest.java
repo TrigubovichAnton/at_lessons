@@ -3,7 +3,6 @@ package lesson.Test19.Homework19Test;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
-import lesson.Test19.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -15,7 +14,7 @@ import pages.ProductsPage;
 @Feature("Feature: сервис продуктовой страницы")
 @Story("Story: тестирование функционала корзины")
 
-public class autoTest extends BaseTest {
+public class autoTest extends lesson.Test19.BaseTest {
 
     LoginPage loginPage;
     ProductsPage productsPage;
