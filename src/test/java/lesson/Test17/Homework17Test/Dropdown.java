@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
@@ -34,7 +35,7 @@ public class Dropdown {
         Assert.assertEquals(dropdown.getFirstSelectedOption().getAttribute("value"), "2", "Не правильно выбран элемент");
     }
 
-    @AfterTest
+    @AfterMethod
     public void exit() {
         driver.quit();
     }

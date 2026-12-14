@@ -3,11 +3,11 @@ package teach.me.skills.lesson20;
 
 import org.openqa.selenium.By;
 import org.testng.annotations.Test;
-import teach.me.skills.lesson.Test19.BaseTest;
+import teach.me.skills.lesson.BaseTest;
 
 import java.io.File;
 
-public class DownloadAndUploadTest extends lesson.Test19.BaseTest {
+public class DownloadAndUploadTest extends lesson.BaseTest {
 
     @Test
     public void uploadTest() {

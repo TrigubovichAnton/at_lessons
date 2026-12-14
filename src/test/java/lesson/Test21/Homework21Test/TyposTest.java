@@ -1,10 +1,11 @@
 package lesson.Test21.Homework21Test;
 
+import lesson.BaseTest;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class TyposTest extends lesson.Test19.BaseTest {
+public class TyposTest extends BaseTest {
 
     @Test(retryAnalyzer = RetryListener.class)
     public void checkTyposTest() {

@@ -14,7 +14,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
-public abstract class lesson.Test19.BaseTest {
+public abstract class lesson.BaseTest {
 
     protected ChromeDriver driver;
 

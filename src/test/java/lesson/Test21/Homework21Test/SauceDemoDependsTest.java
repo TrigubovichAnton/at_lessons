@@ -1,6 +1,6 @@
 package lesson.Test21.Homework21Test;
 
-import lesson.Test19.BaseTest;
+import lesson.BaseTest;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.Test;

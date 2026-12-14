@@ -7,9 +7,9 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.LoginPage;
 import pages.ProductsPage;
-import teach.me.skills.lesson.Test19.BaseTest;
+import teach.me.skills.lesson.BaseTest;
 
-public class LoginSwagLabsTest extends lesson.Test19.BaseTest {
+public class LoginSwagLabsTest extends lesson.BaseTest {
 
     LoginPage loginPage;
     ProductsPage productsPage;

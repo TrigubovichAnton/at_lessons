@@ -12,10 +12,8 @@ public class Lesson17Test {
 
     ChromeDriver driver;
 
-
-
     @Test
-    public void selectTest(){
+    public void selectTest() {
         driver.get("https://the-internet.herokuapp.com/dropdown");
 
         WebElement dropdownElements = driver.findElement(By.id("dropdown"));
@@ -23,7 +21,6 @@ public class Lesson17Test {
         select.selectByVisibleText("Option 1");
         select.selectByIndex(2);
         select.selectByValue("1");
-
 
     }
 

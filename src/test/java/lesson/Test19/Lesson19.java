@@ -1,5 +1,6 @@
 package lesson.Test19;
 
+import lesson.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;

@@ -1,5 +1,6 @@
 package lesson.Test26.elements;
 
+import lesson.BaseTest;
 import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -19,7 +20,7 @@ public class BaseElement {
     public BaseElement(By locator, String name) {
         this.locator = locator;
         this.name = name;
-        driver = lesson.Test19.BaseTest.getDriver();
+        driver = BaseTest.getDriver();
     }
 
     protected WebDriverWait getWait(){

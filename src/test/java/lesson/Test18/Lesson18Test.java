@@ -7,9 +7,8 @@ import org.testng.annotations.Test;
 
 public class Lesson18Test {
 
-
     @Test
-    public void lokatorTest(){
+    public void lokatorTest() {
         ChromeDriver chromeDriver = new ChromeDriver();
         chromeDriver.get("https://www.saucedemo.com/");
 
@@ -39,7 +38,6 @@ public class Lesson18Test {
         elementByClassName.isDisplayed();
 
         chromeDriver.quit();
-
 
     }
 

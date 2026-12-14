@@ -1,6 +1,7 @@
 package lesson.Test23;
 
 import io.qameta.allure.Allure;
+import lesson.BaseTest;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -19,7 +20,7 @@ public class AllureTestNgListener implements IHookable {
 
         // Если после выполнения тест упал (выбросил исключение) — сразу делаем скриншот
         if (testResult.getThrowable() != null) {
-            WebDriver driver = lesson.Test19.BaseTest.getDriver();
+            WebDriver driver = BaseTest.getDriver();
             if (driver != null) {
                 byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
                 Allure.addAttachment(
