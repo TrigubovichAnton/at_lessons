@@ -1,4 +1,4 @@
-package teach.me.skills.DTO;
+package teach.me.skills.swag_labs.DTO;
 
 import lombok.*;
 

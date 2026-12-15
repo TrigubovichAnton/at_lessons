@@ -5,8 +5,8 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import teach.me.skills.BaseTest;
-import teach.me.skills.DTO.ProductDTO;
-import teach.me.skills.pages.ProductsPage;
+import teach.me.skills.swag_labs.DTO.ProductDTO;
+import teach.me.skills.swag_labs.pages.ProductsPage;
 import java.io.File;
 @Log4j2
 public class Lesson24Test extends BaseTest {

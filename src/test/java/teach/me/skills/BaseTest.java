@@ -10,7 +10,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import teach.me.skills.lesson23.AllureTestNgListener;
-import teach.me.skills.pages.LoginPage;
+import teach.me.skills.swag_labs.pages.LoginPage;
 
 import java.io.File;
 import java.time.Duration;

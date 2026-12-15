@@ -1,4 +1,4 @@
-package teach.me.skills.pages;
+package teach.me.skills.swag_labs.pages;
 
 import org.testng.Assert;
 import org.openqa.selenium.By;
@@ -8,7 +8,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import teach.me.skills.DTO.ProductDTO;
+import teach.me.skills.swag_labs.DTO.ProductDTO;
 
 import java.time.Duration;
 import java.util.List;

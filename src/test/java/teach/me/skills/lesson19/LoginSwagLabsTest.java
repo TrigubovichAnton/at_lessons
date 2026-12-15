@@ -5,7 +5,7 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import teach.me.skills.BaseTest;
-import teach.me.skills.pages.ProductsPage;
+import teach.me.skills.swag_labs.pages.ProductsPage;
 
 public class LoginSwagLabsTest extends BaseTest {
 

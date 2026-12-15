@@ -4,7 +4,7 @@ import lombok.extern.log4j.Log4j2;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import teach.me.skills.BaseTest;
-import teach.me.skills.DTO.ProductDTO;
+import teach.me.skills.swag_labs.DTO.ProductDTO;
 
 import java.io.File;
 import java.util.List;

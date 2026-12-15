@@ -1,4 +1,4 @@
-package teach.me.skills.pages;
+package teach.me.skills.swag_labs.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
