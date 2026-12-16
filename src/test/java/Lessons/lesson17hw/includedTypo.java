@@ -23,7 +23,5 @@ public class includedTypo {
         }
 
         Assert.assertTrue(text.contains(" won,t."), "Опечатка присутствует");
-
-
     }
 }
