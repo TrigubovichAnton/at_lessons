@@ -20,8 +20,8 @@ import static teach.me.skills.framework.driver_manger.DriverManager.*;
 @Log4j2
 public abstract class BaseTest {
 
-    public String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
-    public String THE_INTERNET_PAGE_URL = "https://the-internet.herokuapp.com/";
+    public static String SWAG_LABS_LOGIN_PAGE_URL = "https://www.saucedemo.com/";
+    public static String THE_INTERNET_PAGE_URL = "https://the-internet.herokuapp.com/";
     public String SWAG_LABS_INVENTORY_PAGE_URL = SWAG_LABS_LOGIN_PAGE_URL + "inventory.html";
 
     public static UserDTO STANDARD_USER = new UserDTO("standard_user", "secret_sauce");
