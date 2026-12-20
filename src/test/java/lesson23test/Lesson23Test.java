@@ -4,7 +4,6 @@ import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import jdk.jfr.Description;
-import lesson19test.BaseTest;
 import lesson19test.OldBaseTest;
 import org.example.bug.bug.project.swag.labs.pages.LoginPage;
 import org.example.bug.bug.project.swag.labs.pages.ProductPage;
@@ -29,8 +28,8 @@ public class Lesson23Test extends OldBaseTest {
         LoginPage loginPage = new LoginPage(driver);
         ProductPage productPage = new ProductPage(driver);
         loginPage.loginByUsernameAndPawword(username, password);
-        productPage.CliclSort();
-        productPage.CliclHightToLow();
+        productPage.cliclSort();
+        productPage.cliclHightToLow();
         String price49 = driver.findElement(By.xpath("(//*[@data-test='inventory-item-price'])[1]")).getText();
         String price29 = driver.findElement(By.xpath("(//*[@data-test='inventory-item-price'])[2]")).getText();
         price49 = price49.replace("$", "");
