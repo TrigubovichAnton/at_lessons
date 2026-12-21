@@ -1,0 +1,40 @@
+TC01 — Search by keyword
+- Type: Functional
+- Estimate: 2 min
+- Test Type: UI
+Description:
+This test case verifies that a user can search Yandex using a valid keyword.
+
+Preconditions:
+1. Browser has access to the Internet.
+2. https://yandex.by/ is open.
+3. Yandex search field is visible.
+Steps:
+1. Click the Yandex search field.
+   Expected result: The search field becomes active.
+2. Enter Minsk.
+   Expected result: Minsk is displayed in the search field.
+3. Press Enter.
+   Expected result:
+   - The Yandex search results page opens.
+   - The search field contains Minsk.
+   - Search results are displayed.
+TC02 — Clear entered search text
+- Type: Functional
+- Estimate: 1 min
+- Test Type: UI
+Description:
+This test case verifies that entered search text can be cleared on the Yandex results page.
+
+Preconditions:
+1. Browser has access to the Internet.
+2. https://yandex.by/ is open.
+3. Yandex search field is visible.
+Steps:
+1. Click the Yandex search field, enter Minsk and press Enter.
+   Expected result: Minsk is displayed in the search field, and the clear control is visible.
+2. Click the clear control.
+   Expected result:
+   - The search field becomes empty.
+   - The clear control is no longer displayed.
+   - The user remains on the Yandex results page.
