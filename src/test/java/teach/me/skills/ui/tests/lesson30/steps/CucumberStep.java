@@ -8,7 +8,7 @@ import org.testng.Assert;
 
 public class CucumberStep {
 
-    @Дано("пользователь открывает сайт {string}")
+    @Дано("GET/api/users")
     public void openUrl(String url) {
         System.out.println(url);
     }
