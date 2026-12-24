@@ -21,7 +21,7 @@ public class Lesson25Test {
     @Test
     public void productTest() {
         log.info("Создание объекта ProductDTO");
-        ProductDTO productByBuildenr = ProductDTO.builder()
+        ProductDTO productByBuilder = ProductDTO.builder()
                 .productName("Sauce labs backpaack")
                 .productDescription("carry.allTheThings() with the sleek")
                 .productPrice("29")
