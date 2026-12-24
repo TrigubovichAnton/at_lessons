@@ -1,6 +1,7 @@
 package lesson31test;
 
 import io.restassured.http.ContentType;
+import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -111,17 +112,32 @@ public class RestAssuredTest {
         Assert.assertEquals(bookingResponse.getFirstname(), "Sally");
         Assert.assertEquals(bookingResponse.getTotalprice(), 138);
         Assert.assertEquals(bookingResponse.getBookingdates().getCheckout(), "2022-08-06");
-BookingResponse bookingResponse1 = BookingResponse.builder()
-        .firstname("Sally")
-        .lastname("Smith")
-        .totalprice(138)
-        .depositpaid(false)
-        .bookingdates(BookingResponse.BookingDates.builder()
-                .checkin("2018-12-15")
-                .checkout("2022-08-06")
-                .build())
-        .build();
-Assert.assertEquals(bookingResponse,bookingResponse1);
+        BookingResponse bookingResponse1 = BookingResponse.builder()
+                .firstname("Sally")
+                .lastname("Smith")
+                .totalprice(138)
+                .depositpaid(false)
+                .bookingdates(BookingResponse.BookingDates.builder()
+                        .checkin("2018-12-15")
+                        .checkout("2022-08-06")
+                        .build())
+                .build();
+        Assert.assertEquals(bookingResponse, bookingResponse1);
     }
 
+    @Test
+    public void apitest() {
+        Response response = given()
+                .baseUri("https://automationexercise.com")
+                .contentType(ContentType.JSON)
+                .when()
+                .get("/api/productsList")
+                .then()
+                .log().all()
+                .statusCode(200)
+                .extract()
+                .response();
+        JsonPath json = new JsonPath(response.htmlPath().getString("body"));
+        json.prettyPrint();
+    }
 }
