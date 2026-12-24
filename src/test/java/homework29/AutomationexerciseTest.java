@@ -1,6 +1,8 @@
 package homework29;
 
+import org.example.bug.bug.project.automation.exercise.dto.ProductDTO;
 import org.example.bug.bug.project.automation.exercise.pages.*;
+import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -15,7 +17,7 @@ public class AutomationexerciseTest {
     CreatedAccountPage createdAccountPage;
     DeletedAccount deletedAccount;
     ProductsPage productsPage;
-
+ItemBlueTopPage itemBlueTopPage;
     @BeforeMethod
     public void init() {
         homePage = new HomePage();
@@ -24,6 +26,7 @@ public class AutomationexerciseTest {
         createdAccountPage = new CreatedAccountPage();
         deletedAccount = new DeletedAccount();
         productsPage = new ProductsPage();
+        itemBlueTopPage = new ItemBlueTopPage();
     }
 
     @Test(testName = "Test Case 1: Register User")
@@ -61,5 +64,26 @@ public class AutomationexerciseTest {
         for (int i = 0; i < productsPage.getSearchedProducts().size(); i++) {
             productsPage.getSearchedProducts().get(i).shouldBe(visible);
         }
+    }
+    @Test (testName = "Test Case 8: Verify All Products and product detail page")
+    public void testCase8 () {
+        homePage.openWebsite();
+        homePage.getButtonProducts().click();
+        productsPage.getTextAllProducts().shouldBe(visible);
+        for (int i = 0; i < productsPage.getSearchedProducts().size(); i++) {
+            productsPage.getSearchedProducts().get(i).shouldBe(visible);
+        }
+        productsPage.getButtonViewProduct().click();
+        ProductDTO expectedBlueTopInfo = ProductDTO.builder()
+                .name("Blue Top")
+                .category("Category: Women > Tops")
+                .price("Rs. 500")
+                .availability(" In Stock")
+                .condition(" New")
+                .brand(" Polo")
+                .build();
+
+        ProductDTO actualBlueTopInfo = itemBlueTopPage.getActualBlueTopInfo();
+        Assert.assertEquals(actualBlueTopInfo,expectedBlueTopInfo,"Несовпадение информации");
     }
 }

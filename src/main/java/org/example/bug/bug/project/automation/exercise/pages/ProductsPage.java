@@ -13,4 +13,6 @@ public class ProductsPage {
     private final SelenideElement buttonSearch = $x("//*[@id='submit_search']");
     private final SelenideElement textSearchedProducts = $x("//*[text()='Searched Products']");
     private final ElementsCollection searchedProducts = $$x("//div[@class='features_items']//*[@class='col-sm-4']");
+    private final SelenideElement buttonViewProduct = $x("//*[@href='/product_details/1']");
+
 }
