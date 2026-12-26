@@ -78,9 +78,9 @@ ItemBlueTopPage itemBlueTopPage;
                 .name("Blue Top")
                 .category("Category: Women > Tops")
                 .price("Rs. 500")
-                .availability(" In Stock")
-                .condition(" New")
-                .brand(" Polo")
+                .availability("Availability: In StockIn Stock Products")
+                .condition("Condition: New")
+                .brand("Brand: Polo")
                 .build();
 
         ProductDTO actualBlueTopInfo = itemBlueTopPage.getActualBlueTopInfo();
