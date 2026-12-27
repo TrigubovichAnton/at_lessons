@@ -11,6 +11,8 @@ import teach.me.skills.project.swag.labs.pages.LoginPage;
 
 import java.util.List;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+
 /**
  * lesson26: тест логина на Swag Labs + тест выпадающего списка на the-internet.
  *
