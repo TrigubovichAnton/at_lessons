@@ -8,6 +8,8 @@ import org.testng.annotations.Test;
 
 import java.util.List;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+
 public class DropdownTest extends BaseTest {
     @Test
     public void dropdownTest(){

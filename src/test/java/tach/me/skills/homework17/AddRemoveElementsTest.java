@@ -7,6 +7,8 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 import java.util.List;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+
 public class AddRemoveElementsTest extends BaseTest {
 
     @Test
