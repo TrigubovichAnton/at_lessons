@@ -8,6 +8,8 @@ import teach.me.skills.project.swag.labs.pages.LoginPage;
 import teach.me.skills.project.swag.labs.pages.ProductsPage;
 import teach.me.skills.ui.tests.BaseTest;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+
 @Epic("Epic: UI тестирование проекта Swag Labs")
 @Feature("Feature: Сервис продуктовой страница")
 @Story("Story: Тестирование функционала фильтрации продуктов")
