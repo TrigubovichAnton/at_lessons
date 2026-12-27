@@ -6,6 +6,8 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import teach.me.skills.ui.tests.BaseTest;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+
 public class SortableDataTablesTest extends BaseTest {
     @Test
     public void sortableDataTables(){
