@@ -6,6 +6,8 @@ import teach.me.skills.ui.tests.BaseTest;
 import teach.me.skills.project.swag.labs.pages.LoginPage;
 import teach.me.skills.project.swag.labs.pages.ProductsPage;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+
 /**
  * Тест проверки товара на странице продуктов Swag Labs (saucedemo.com).
  *
