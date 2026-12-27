@@ -13,6 +13,8 @@ import teach.me.skills.project.swag.labs.pages.ProductsPage;
 
 import java.time.Duration;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+
 /**
  * Тест логаута на Swag Labs (saucedemo.com).
  *
