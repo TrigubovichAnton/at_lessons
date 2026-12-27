@@ -49,9 +49,9 @@ public abstract class BaseTest {
      * в BaseTest, который не наследуется в наследники). Из-за этого сборка тестов падала
      * с "cannot find symbol: method getDriver()". Добавлен общий accessor в базовый класс.
      */
-    public WebDriver getDriver() {
-        return DriverManager.getDriver();
-    }
+//    public static WebDriver getDriver() {
+//        return DriverManager.createDriver();
+//    }
 
 
     @Attachment(value = "Скриншот при падении", type = "image/png", fileExtension = ".png")

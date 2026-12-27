@@ -23,13 +23,13 @@ public class FirefoxDriverFactory extends BaseDriverFactory {
         firefoxOptions.addPreference("browser.download.ui.showAlertOnComplete", false);
 //        firefoxOptions.addArguments("--headless=new");
 
-        if (EnvironmentConfig.frameworkConfig.isBrowserRemote()) {
-            try {
-                return new RemoteWebDriver(new URL(EnvironmentConfig.frameworkConfig.browserRemoteUrl()), firefoxOptions);
-            } catch (MalformedURLException e) {
-                throw new RuntimeException("Неверный URL для Selenium Grid: " + EnvironmentConfig.frameworkConfig.isBrowserRemote(), e);
-            }
-        }
+//        if (EnvironmentConfig.frameworkConfig.isBrowserRemote()) {
+//            try {
+//                return new RemoteWebDriver(new URL(EnvironmentConfig.frameworkConfig.browserRemoteUrl()), firefoxOptions);
+//            } catch (MalformedURLException e) {
+//                throw new RuntimeException("Неверный URL для Selenium Grid: " + EnvironmentConfig.frameworkConfig.isBrowserRemote(), e);
+//            }
+//        }
         return new FirefoxDriver(firefoxOptions);
 
     }

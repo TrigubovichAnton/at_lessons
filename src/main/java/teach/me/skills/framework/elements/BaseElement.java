@@ -20,7 +20,7 @@ public class BaseElement {
     public BaseElement(By locator, String name) {
         this.locator = locator;
         this.name = name;
-        driver = getDriver();
+        this.driver = getDriver();
     }
 
     protected WebDriverWait getWait() {

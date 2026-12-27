@@ -6,6 +6,7 @@ import io.qameta.allure.model.Parameter;
 import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
 import teach.me.skills.framework.elements.ButtonElement;
 import teach.me.skills.framework.elements.InputElement;
 import teach.me.skills.project.swag.labs.dto.UserDTO;
@@ -70,5 +71,10 @@ public class LoginPage extends BasePage {
 
     public void sendKeysPassword(String password) {
         driver.findElement(INPUT_PASSWORD).sendKeys(password);
+    }
+
+    public void assertLoginErrorText(String expectedText){
+        Assert.assertEquals(driver.findElement(By.cssSelector("h3[data-test='error']")).getText(), expectedText);
+
     }
 }

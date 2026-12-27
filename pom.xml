@@ -13,7 +13,7 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <selenium.version>4.51.0</selenium.version>
+        <selenium.version>4.55.0</selenium.version>
         <testng.version>7.11.0</testng.version>
         <allure.version>2.29.0</allure.version>
         <aspectj.version>1.9.26</aspectj.version>
@@ -22,6 +22,12 @@
         <log4j.version>2.20.0</log4j.version>
         <fasterxml.jackson.dataformat.version>2.18.2</fasterxml.jackson.dataformat.version>
         <owner.version>1.0.12</owner.version>
+        <selenide.version>7.19.3</selenide.version>
+        <selenide.testng.version>7.19.3</selenide.testng.version>
+        <version.slf4j>2.0.6</version.slf4j>
+        <cucumber.java.version>7.20.1</cucumber.java.version>
+        <cucumber.testng.version>7.20.1</cucumber.testng.version>
+        <io.rest-assured.version>5.5.0</io.rest-assured.version>
     </properties>
 
     <dependencies>
@@ -55,7 +61,7 @@
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>${lombok.version}</version>
-            <scope>compile</scope>
+<!--            <scope>compile</scope>-->
         </dependency>
         <dependency>
             <groupId>org.aeonbits.owner</groupId>
@@ -72,6 +78,45 @@
             <groupId>com.fasterxml.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-yaml</artifactId>
             <version>${fasterxml.jackson.dataformat.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.codeborne</groupId>
+            <artifactId>selenide</artifactId>
+            <version>${selenide.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${version.slf4j}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.codeborne</groupId>
+            <artifactId>selenide-testng</artifactId>
+            <version>${selenide.testng.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.java.version}</version>
+        </dependency>
+        <!-- Интеграция Cucumber с TestNG -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <version>${cucumber.testng.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>${io.rest-assured.version}</version>
         </dependency>
     </dependencies>
 
