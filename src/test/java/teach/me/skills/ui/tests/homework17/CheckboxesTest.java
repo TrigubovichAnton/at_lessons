@@ -8,6 +8,8 @@ import teach.me.skills.ui.tests.BaseTest;
 
 import java.util.List;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+
 public class CheckboxesTest extends BaseTest {
     @Test
     public void checkboxesTest(){

@@ -6,6 +6,8 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import teach.me.skills.ui.tests.BaseTest;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+
 /**
  * Тест числового поля ввода на https://the-internet.herokuapp.com/inputs
  *
