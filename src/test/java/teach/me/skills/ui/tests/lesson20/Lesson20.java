@@ -13,6 +13,7 @@ import teach.me.skills.ui.tests.BaseTest;
 import java.io.File;
 import java.time.Duration;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
 import static teach.me.skills.framework.driver_manager.DriverManager.getPathToDownloadsFolder;
 
 /**
