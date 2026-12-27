@@ -5,6 +5,8 @@ import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import static teach.me.skills.framework.driver_manager.DriverManager.getDriver;
+
 public class SortableDataTablesTest extends BaseTest {
     @Test
     public void sortableDataTables(){
